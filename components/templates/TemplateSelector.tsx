@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useResumeStore } from "@/lib/store/resumeStore";
 import { TEMPLATES } from "./TemplateRegistry";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 export default function TemplateSelector() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -84,7 +85,7 @@ export default function TemplateSelector() {
             </div>
 
             <div className="text-left">
-              <h4 className="font-bold text-base text-white mb-2 transition-colors">
+              <h4 className="font-bold text-base mb-2 transition-colors">
                 {template.name}
               </h4>
               <p className="text-sm text-gray-200 mb-3 leading-relaxed group-hover:text-gray-100 transition-colors">
@@ -112,7 +113,7 @@ export default function TemplateSelector() {
             {styleConfig.templateId === template.id && (
               <div className="absolute top-4 right-4 w-8 h-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
                 <svg
-                  className="w-5 h-5 text-white"
+                  className="w-5 h-5"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                 >

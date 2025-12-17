@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -76,7 +77,7 @@ export default function GeometricSplit({ data, style }: Props) {
             />
           </div>
 
-          <div className="p-10 text-white relative z-10">
+          <div className="p-10 relative z-10">
             {/* Profile Section with Hexagon */}
             <div className="mb-10">
               <div
@@ -388,7 +389,7 @@ export default function GeometricSplit({ data, style }: Props) {
                       {/* Date badge with geometric shape */}
                       <div className="flex items-center gap-3 mb-3">
                         <div
-                          className="px-4 py-1 text-xs font-bold text-white rounded-r-full"
+                          className="px-4 py-1 text-xs font-bold rounded-r-full"
                           style={{ backgroundColor: colors.accent }}
                         >
                           {exp.startDate} —{" "}
@@ -493,7 +494,7 @@ export default function GeometricSplit({ data, style }: Props) {
 
                     {/* Project number badge */}
                     <div
-                      className="absolute top-3 left-3 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black text-white"
+                      className="absolute top-3 left-3 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
                       style={{ backgroundColor: colors.primary }}
                     >
                       {idx + 1}

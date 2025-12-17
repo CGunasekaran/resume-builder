@@ -4,6 +4,7 @@ import { useState } from "react";
 import GeometricSplit from "./modern/GeometricSplit";
 import AsymmetricGeometric from "./modern/AsymmetricGeometric";
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 const sampleData: ResumeData = {
   personalInfo: {

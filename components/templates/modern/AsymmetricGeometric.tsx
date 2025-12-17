@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from '@/lib/types/resume';
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -49,7 +50,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
 
       <div className="relative z-10 p-12">
         {/* Header in diagonal area */}
-        <header className="mb-16 text-white">
+        <header className="mb-16">
           <div className="flex items-center gap-6">
             {/* Geometric avatar container */}
             <div className="relative">
@@ -108,7 +109,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
               <section>
                 <div className="flex items-center gap-4 mb-4">
                   <div
-                    className="w-12 h-12 flex items-center justify-center font-black text-white text-xl"
+                    className="w-12 h-12 flex items-center justify-center font-black text-xl"
                     style={{
                       backgroundColor: colors.primary,
                       clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
@@ -132,7 +133,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
               <section>
                 <div className="flex items-center gap-4 mb-6">
                   <div
-                    className="w-12 h-12 flex items-center justify-center font-black text-white text-xl"
+                    className="w-12 h-12 flex items-center justify-center font-black text-xl"
                     style={{
                       backgroundColor: colors.primary,
                       clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',

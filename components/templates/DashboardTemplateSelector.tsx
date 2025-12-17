@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useResumeStore } from "@/lib/store/resumeStore";
 import { TEMPLATES } from "./TemplateRegistry";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 export default function DashboardTemplateSelector() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -32,7 +33,7 @@ export default function DashboardTemplateSelector() {
   return (
     <div className="w-full">
       <div className="mb-6">
-        <h3 className="text-xl font-bold text-white mb-4">
+        <h3 className="text-xl font-bold mb-4">
           Quick Template Selection
         </h3>
         <div className="flex gap-2 flex-wrap">
@@ -72,7 +73,7 @@ export default function DashboardTemplateSelector() {
             </div>
 
             <div className="text-left">
-              <h4 className="font-bold text-sm text-white mb-2 transition-colors">
+              <h4 className="font-bold text-sm mb-2 transition-colors">
                 {template.name}
               </h4>
               <p className="text-xs text-gray-200 mb-3 leading-relaxed group-hover:text-gray-100 transition-colors line-clamp-2">
@@ -83,7 +84,7 @@ export default function DashboardTemplateSelector() {
                 {template.bestFor.slice(0, 2).map((tag, idx) => (
                   <span
                     key={idx}
-                    className="text-xs px-2 py-1 rounded-full font-medium bg-white/10 text-gray-100 border border-white/20 group-hover:bg-white/15 group-hover:text-white transition-all"
+                    className="text-xs px-2 py-1 rounded-full font-medium bg-white/10 text-gray-100 border border-white/20 group-hover:bg-white/15 group-hover: transition-all"
                   >
                     {tag}
                   </span>
@@ -101,7 +102,7 @@ export default function DashboardTemplateSelector() {
         <div className="mt-6 text-center">
           <Link
             href="/templates"
-            className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600/20 to-blue-600/20 hover:from-purple-600/30 hover:to-blue-600/30 border border-white/20 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
+            className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-purple-600/20 to-blue-600/20 hover:from-purple-600/30 hover:to-blue-600/30 border border-white/20 font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
           >
             View All Templates ({filteredTemplates.length})
           </Link>

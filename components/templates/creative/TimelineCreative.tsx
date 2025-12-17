@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -74,7 +75,7 @@ export default function TimelineCreative({ data, style }: Props) {
                     {/* Timeline node */}
                     <div className="flex flex-col items-center mb-4">
                       <div
-                        className="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg"
+                        className="w-16 h-16 rounded-full flex items-center justify-center font-bold z-10 shadow-lg"
                         style={{
                           backgroundColor:
                             idx % 2 === 0 ? colors.primary : colors.accent,

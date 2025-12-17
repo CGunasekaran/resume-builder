@@ -6,7 +6,20 @@ interface ContrastTextProps {
   children: ReactNode;
   className?: string;
   style?: React.CSSProperties;
-  as?: keyof JSX.IntrinsicElements;
+  as?:
+    | "div"
+    | "span"
+    | "p"
+    | "h1"
+    | "h2"
+    | "h3"
+    | "h4"
+    | "h5"
+    | "h6"
+    | "section"
+    | "article"
+    | "header"
+    | "footer";
 }
 
 export function ContrastText({
@@ -14,10 +27,12 @@ export function ContrastText({
   children,
   className = "",
   style = {},
-  as: Component = "div",
+  as: Tag = "div",
 }: ContrastTextProps) {
   const colors = getComplementaryColors(backgroundColor);
-  
+
+  const Component = Tag as any;
+
   return (
     <Component
       className={className}
@@ -45,7 +60,7 @@ export function IconBadge({
   style = {},
 }: IconBadgeProps) {
   const colors = getComplementaryColors(backgroundColor);
-  
+
   return (
     <div
       className={className}
@@ -74,7 +89,7 @@ export function HighContrastSection({
   style = {},
 }: HighContrastSectionProps) {
   const colors = getComplementaryColors(backgroundColor);
-  
+
   return (
     <div
       className={className}

@@ -1,5 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { getComplementaryColors } from "@/lib/utils/colorUtils";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -17,7 +18,7 @@ export default function ColorBlockResume({ data, style }: Props) {
     hobbies,
   } = data;
   const { colors, fontSize, fontFamily } = style;
-  
+
   // Get high contrast colors for better readability
   const primaryColors = getComplementaryColors(colors.primary);
 
@@ -40,7 +41,7 @@ export default function ColorBlockResume({ data, style }: Props) {
             className="inline-block px-6 py-3 mb-4"
             style={{ backgroundColor: colors.primary }}
           >
-            <h1 
+            <h1
               className="text-4xl font-black"
               style={{ color: primaryColors.text }}
             >
@@ -57,9 +58,9 @@ export default function ColorBlockResume({ data, style }: Props) {
           {personalInfo.email && (
             <div
               className="p-4"
-              style={{ 
+              style={{
                 backgroundColor: colors.primary,
-                color: primaryColors.text
+                color: primaryColors.text,
               }}
             >
               <div className="text-xs mb-1 opacity-80">Email</div>
@@ -71,9 +72,9 @@ export default function ColorBlockResume({ data, style }: Props) {
           {personalInfo.phone && (
             <div
               className="p-4"
-              style={{ 
+              style={{
                 backgroundColor: colors.accent,
-                color: getComplementaryColors(colors.accent).text
+                color: getComplementaryColors(colors.accent).text,
               }}
             >
               <div className="text-xs mb-1 opacity-80">Phone</div>
@@ -83,9 +84,9 @@ export default function ColorBlockResume({ data, style }: Props) {
           {personalInfo.location && (
             <div
               className="p-4"
-              style={{ 
+              style={{
                 backgroundColor: colors.secondary,
-                color: getComplementaryColors(colors.secondary).text
+                color: getComplementaryColors(colors.secondary).text,
               }}
             >
               <div className="text-xs mb-1 opacity-80">Location</div>
@@ -96,7 +97,7 @@ export default function ColorBlockResume({ data, style }: Props) {
           )}
           {personalInfo.linkedin && (
             <div
-              className="p-4 text-white"
+              className="p-4"
               style={{ backgroundColor: colors.primary }}
             >
               <div className="text-xs mb-1 opacity-80">LinkedIn</div>

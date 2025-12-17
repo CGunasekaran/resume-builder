@@ -2,6 +2,7 @@
 
 import { useResumeStore } from "@/lib/store/resumeStore";
 import { TEMPLATES } from "./TemplateRegistry";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 export default function TemplateRenderer() {
   const resumeData = useResumeStore((state) => state.resumeData);
