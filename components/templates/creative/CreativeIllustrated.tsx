@@ -127,15 +127,9 @@ export default function CreativeIllustrated({ data, style }: Props) {
                           {exp.company}
                         </p>
                       </div>
-                      <div
-                        className="px-4 py-2 rounded-full text-sm font-bold"
-                        style={{
-                          backgroundColor: colors.accent,
-                          color: 'white',
-                        }}
-                      >
+                      <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full text-sm font-bold">
                         {exp.startDate} - {exp.current ? 'Now' : exp.endDate}
-                      </div>
+                      </ContrastText>
                     </div>
                     <ul className="space-y-2">
                       {exp.description.map((desc, descIdx) => (

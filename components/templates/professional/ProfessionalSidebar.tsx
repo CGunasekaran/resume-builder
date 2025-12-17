@@ -19,12 +19,9 @@ export default function ProfessionalSidebar({ data, style }: Props) {
       <aside className="w-[35%] p-8" style={{ backgroundColor: `${colors.primary}10` }}>
         {/* Profile */}
         <div className="mb-8">
-          <div
-            className="w-32 h-32 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl font-bold"
-            style={{ backgroundColor: colors.primary }}
-          >
+          <ContrastText backgroundColor={colors.primary} className="w-32 h-32 rounded-full mx-auto mb-6 flex items-center justify-center text-4xl font-bold">
             {personalInfo.name.split(' ').map(n => n[0]).join('')}
-          </div>
+          </ContrastText>
           <h1 className="text-2xl font-bold text-center mb-2" style={{ color: colors.primary }}>
             {personalInfo.name}
           </h1>

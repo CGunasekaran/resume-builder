@@ -101,7 +101,7 @@ export default function ProfessionalChronological({ data, style }: Props) {
                   {/* Content Column */}
                   <div className="flex-1 pb-8">
                     <div className="mb-3">
-                      <h4 className="text-xl font-bold mb-1">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.accent} as="h4" className="text-xl font-bold mb-1">{exp.position}</ContrastText>
                       <p
                         className="text-lg font-semibold"
                         style={{ color: colors.primary }}
@@ -162,12 +162,9 @@ export default function ProfessionalChronological({ data, style }: Props) {
                     </p>
                   )}
                 </div>
-                <div
-                  className="px-4 py-2 rounded-lg font-bold"
-                  style={{ backgroundColor: colors.secondary, color: "white" }}
-                >
+                <ContrastText backgroundColor={colors.secondary} className="px-4 py-2 rounded-lg font-bold">
                   {edu.graduationDate.split("-")[0]}
-                </div>
+                </ContrastText>
               </div>
             ))}
           </div>

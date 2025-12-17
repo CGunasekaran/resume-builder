@@ -98,7 +98,7 @@ export default function TimelineCreative({ data, style }: Props) {
                         }10`,
                       }}
                     >
-                      <h4 className="font-bold text-sm mb-1">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-sm mb-1">{exp.position}</ContrastText>
                       <p
                         className="text-xs mb-2"
                         style={{ color: colors.secondary }}

@@ -54,12 +54,9 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
               <div key={groupIdx} className="mb-10 last:mb-0">
                 {/* Category with icon */}
                 <div className="flex items-center justify-center gap-3 mb-6">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="w-10 h-10 rounded-full flex items-center justify-center font-bold">
                     {groupIdx + 1}
-                  </div>
+                  </ContrastText>
                   <h4 className="text-2xl font-bold" style={{ color: colors.secondary }}>
                     {skillGroup.category}
                   </h4>

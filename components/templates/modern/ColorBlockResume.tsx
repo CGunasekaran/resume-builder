@@ -41,12 +41,9 @@ export default function ColorBlockResume({ data, style }: Props) {
             className="inline-block px-6 py-3 mb-4"
             style={{ backgroundColor: colors.primary }}
           >
-            <h1
-              className="text-4xl font-black"
-              style={{ color: primaryColors.text }}
-            >
+            <ContrastText backgroundColor={colors.primary} as="h1" className="text-4xl font-black">
               {personalInfo.name}
-            </h1>
+            </ContrastText>
           </div>
           <h2 className="text-2xl ml-6" style={{ color: colors.secondary }}>
             {personalInfo.title}
@@ -117,12 +114,9 @@ export default function ColorBlockResume({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <h3
-                  className="text-2xl font-bold mb-3"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-bold mb-3">
                   PROFILE
-                </h3>
+                </ContrastText>
                 <p className="leading-relaxed">{personalInfo.summary}</p>
               </div>
             </div>
@@ -138,12 +132,9 @@ export default function ColorBlockResume({ data, style }: Props) {
                 style={{ backgroundColor: colors.primary }}
               />
               <div className="flex-1">
-                <h3
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-bold mb-6">
                   EXPERIENCE
-                </h3>
+                </ContrastText>
                 <div className="space-y-6">
                   {experience.map((exp) => (
                     <div key={exp.id}>
@@ -192,12 +183,9 @@ export default function ColorBlockResume({ data, style }: Props) {
                   style={{ backgroundColor: colors.accent }}
                 />
                 <div className="flex-1">
-                  <h3
-                    className="text-xl font-bold mb-4"
-                    style={{ color: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-bold mb-4">
                     SKILLS
-                  </h3>
+                  </ContrastText>
                   <div className="space-y-3">
                     {skills.map((skillGroup, idx) => (
                       <div key={idx}>
@@ -235,12 +223,9 @@ export default function ColorBlockResume({ data, style }: Props) {
                   style={{ backgroundColor: colors.secondary }}
                 />
                 <div className="flex-1">
-                  <h3
-                    className="text-xl font-bold mb-4"
-                    style={{ color: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.secondary} as="h3" className="text-xl font-bold mb-4">
                     EDUCATION
-                  </h3>
+                  </ContrastText>
                   <div className="space-y-4">
                     {education.map((edu) => (
                       <div key={edu.id}>

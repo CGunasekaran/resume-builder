@@ -158,17 +158,9 @@ export default function ModernGradientFlow({ data, style }: Props) {
         <div className="grid grid-cols-2 gap-8">
           {education.length > 0 && (
             <section>
-              <h3
-                className="text-2xl font-black mb-6 uppercase"
-                style={{
-                  background: `linear-gradient(90deg, ${colors.primary}, ${colors.accent})`,
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-2xl font-black mb-6 uppercase">
                 Education
-              </h3>
+              </ContrastText>
               <div className="space-y-4">
                 {education.map((edu) => (
                   <div

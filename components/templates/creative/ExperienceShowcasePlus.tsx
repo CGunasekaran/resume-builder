@@ -104,9 +104,9 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                         <div className="flex-1">
                           <div className="flex items-start justify-between mb-4">
                             <div>
-                              <h4 className="text-4xl font-black mb-3 leading-tight">
+                              <ContrastText backgroundColor={colors.primary} as="h4" className="text-4xl font-black mb-3 leading-tight">
                                 {exp.position}
-                              </h4>
+                              </ContrastText>
                               <p className="text-3xl font-bold mb-2" style={{ color: colors.primary }}>
                                 {exp.company}
                               </p>
@@ -277,9 +277,9 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
       <div className="px-8 pb-8 grid grid-cols-2 gap-6">
         {education.length > 0 && (
           <section>
-            <h3 className="text-lg font-black mb-4" style={{ color: colors.primary }}>
+            <ContrastText backgroundColor={colors.primary} as="h3" className="text-lg font-black mb-4">
               🎓 Education
-            </h3>
+            </ContrastText>
             {education.map((edu) => (
               <div
                 key={edu.id}

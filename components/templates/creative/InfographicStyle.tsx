@@ -220,9 +220,9 @@ export default function InfographicStyle({ data, style }: Props) {
                         >
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <h4 className="font-bold text-lg">
+                              <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">
                                 {exp.position}
-                              </h4>
+                              </ContrastText>
                               <p
                                 className="font-semibold"
                                 style={{ color: colors.primary }}
@@ -230,13 +230,10 @@ export default function InfographicStyle({ data, style }: Props) {
                                 {exp.company}
                               </p>
                             </div>
-                            <span
-                              className="px-3 py-1 rounded-full text-xs font-bold"
-                              style={{ backgroundColor: colors.accent }}
-                            >
+                            <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
                               {exp.startDate} -{" "}
                               {exp.current ? "Now" : exp.endDate}
-                            </span>
+                            </ContrastText>
                           </div>
                           <ul className="space-y-1 text-sm">
                             {exp.description.map((desc, descIdx) => (

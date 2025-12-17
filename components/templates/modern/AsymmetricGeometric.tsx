@@ -54,15 +54,9 @@ export default function AsymmetricGeometric({ data, style }: Props) {
           <div className="flex items-center gap-6">
             {/* Geometric avatar container */}
             <div className="relative">
-              <div
-                className="w-28 h-28 flex items-center justify-center text-3xl font-black"
-                style={{
-                  backgroundColor: colors.accent,
-                  clipPath: 'polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)',
-                }}
-              >
+              <ContrastText backgroundColor={colors.accent} className="w-28 h-28 flex items-center justify-center text-3xl font-black">
                 {personalInfo.name.charAt(0)}
-              </div>
+              </ContrastText>
               {/* Orbiting small circle */}
               <div
                 className="absolute -top-2 -right-2 w-6 h-6 rounded-full"
@@ -108,15 +102,9 @@ export default function AsymmetricGeometric({ data, style }: Props) {
             {personalInfo.summary && (
               <section>
                 <div className="flex items-center gap-4 mb-4">
-                  <div
-                    className="w-12 h-12 flex items-center justify-center font-black text-xl"
-                    style={{
-                      backgroundColor: colors.primary,
-                      clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                    }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex items-center justify-center font-black text-xl">
                     1
-                  </div>
+                  </ContrastText>
                   <h3
                     className="text-2xl font-black uppercase"
                     style={{ color: colors.primary }}
@@ -132,15 +120,9 @@ export default function AsymmetricGeometric({ data, style }: Props) {
             {experience.length > 0 && (
               <section>
                 <div className="flex items-center gap-4 mb-6">
-                  <div
-                    className="w-12 h-12 flex items-center justify-center font-black text-xl"
-                    style={{
-                      backgroundColor: colors.primary,
-                      clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-                    }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex items-center justify-center font-black text-xl">
                     2
-                  </div>
+                  </ContrastText>
                   <h3
                     className="text-2xl font-black uppercase"
                     style={{ color: colors.primary }}
@@ -158,7 +140,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
                         style={{ backgroundColor: colors.accent }}
                       />
 
-                      <h4 className="font-bold text-lg">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.accent} as="h4" className="font-bold text-lg">{exp.position}</ContrastText>
                       <p className="font-semibold" style={{ color: colors.primary }}>
                         {exp.company}
                       </p>
@@ -215,12 +197,9 @@ export default function AsymmetricGeometric({ data, style }: Props) {
             {/* Education */}
             {education.length > 0 && (
               <section>
-                <h3
-                  className="text-xl font-black mb-4 uppercase"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-4 uppercase">
                   Education
-                </h3>
+                </ContrastText>
                 <div className="space-y-4">
                   {education.map((edu) => (
                     <div

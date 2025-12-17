@@ -22,9 +22,9 @@ export default function ProfessionalElegantSingle({ data, style }: Props) {
         </h1>
         <div className="flex items-center justify-center gap-4 mb-6">
           <div className="h-px w-20" style={{ backgroundColor: colors.accent }} />
-          <h2 className="text-xl italic" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-xl italic">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
           <div className="h-px w-20" style={{ backgroundColor: colors.accent }} />
         </div>
         <div className="flex justify-center gap-6 text-sm">

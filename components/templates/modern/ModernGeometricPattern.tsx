@@ -47,28 +47,18 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         <header className="mb-10">
           <div className="flex items-center gap-6 mb-6">
             <div className="relative">
-              <div
-                className="w-24 h-24 flex items-center justify-center text-3xl font-black"
-                style={{
-                  backgroundColor: colors.primary,
-                  clipPath:
-                    "polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)",
-                }}
-              >
+              <ContrastText backgroundColor={colors.primary} className="w-24 h-24 flex items-center justify-center text-3xl font-black">
                 {personalInfo.name.charAt(0)}
-              </div>
+              </ContrastText>
               <div
                 className="absolute -top-2 -right-2 w-6 h-6 rounded-full"
                 style={{ backgroundColor: colors.accent }}
               />
             </div>
             <div className="flex-1">
-              <h1
-                className="text-5xl font-black mb-2"
-                style={{ color: colors.primary }}
-              >
+              <ContrastText backgroundColor={colors.accent} as="h1" className="text-5xl font-black mb-2">
                 {personalInfo.name}
-              </h1>
+              </ContrastText>
               <h2 className="text-2xl" style={{ color: colors.secondary }}>
                 {personalInfo.title}
               </h2>
@@ -96,16 +86,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                 className="flex items-center gap-3 p-3 rounded-lg"
                 style={{ backgroundColor: `${colors.accent}10` }}
               >
-                <div
-                  className="w-10 h-10 flex items-center justify-center"
-                  style={{
-                    backgroundColor: colors.accent,
-                    clipPath:
-                      "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                  }}
-                >
+                <ContrastText backgroundColor={colors.accent} className="w-10 h-10 flex items-center justify-center">
                   ☎
-                </div>
+                </ContrastText>
                 <span className="text-sm">{personalInfo.phone}</span>
               </div>
             )}
@@ -114,12 +97,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                 className="flex items-center gap-3 p-3 rounded-lg"
                 style={{ backgroundColor: `${colors.secondary}10` }}
               >
-                <div
-                  className="w-10 h-10 flex items-center justify-center rounded-full"
-                  style={{ backgroundColor: colors.secondary }}
-                >
+                <ContrastText backgroundColor={colors.secondary} className="w-10 h-10 flex items-center justify-center rounded-full">
                   📍
-                </div>
+                </ContrastText>
                 <span className="text-sm">{personalInfo.location}</span>
               </div>
             )}
@@ -130,16 +110,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         {personalInfo.summary && (
           <section className="mb-8">
             <div className="flex items-start gap-4">
-              <div
-                className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
-                style={{
-                  backgroundColor: colors.primary,
-                  clipPath:
-                    "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                }}
-              >
+              <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
                 1
-              </div>
+              </ContrastText>
               <div className="flex-1">
                 <h3
                   className="text-2xl font-black mb-3 uppercase"
@@ -157,16 +130,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         {experience.length > 0 && (
           <section className="mb-8">
             <div className="flex items-start gap-4 mb-6">
-              <div
-                className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
-                style={{
-                  backgroundColor: colors.primary,
-                  clipPath:
-                    "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                }}
-              >
+              <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
                 2
-              </div>
+              </ContrastText>
               <h3
                 className="text-2xl font-black pt-2 uppercase"
                 style={{ color: colors.primary }}
@@ -184,12 +150,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                   />
                   <div className="flex justify-between items-baseline mb-2">
                     <h4 className="font-bold text-lg">{exp.position}</h4>
-                    <span
-                      className="text-xs px-3 py-1 rounded-full"
-                      style={{ backgroundColor: colors.accent }}
-                    >
+                    <ContrastText backgroundColor={colors.accent} className="text-xs px-3 py-1 rounded-full">
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
-                    </span>
+                    </ContrastText>
                   </div>
                   <p
                     className="font-semibold mb-3"
@@ -216,16 +179,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
           {education.length > 0 && (
             <section>
               <div className="flex items-start gap-4 mb-6">
-                <div
-                  className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
-                  style={{
-                    backgroundColor: colors.secondary,
-                    clipPath:
-                      "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                  }}
-                >
+                <ContrastText backgroundColor={colors.secondary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
                   3
-                </div>
+                </ContrastText>
                 <h3
                   className="text-xl font-black pt-2 uppercase"
                   style={{ color: colors.primary }}
@@ -250,16 +206,9 @@ export default function ModernGeometricPattern({ data, style }: Props) {
           {skills.length > 0 && (
             <section>
               <div className="flex items-start gap-4 mb-6">
-                <div
-                  className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
-                  style={{
-                    backgroundColor: colors.accent,
-                    clipPath:
-                      "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
-                  }}
-                >
+                <ContrastText backgroundColor={colors.accent} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
                   4
-                </div>
+                </ContrastText>
                 <h3
                   className="text-xl font-black pt-2 uppercase"
                   style={{ color: colors.primary }}

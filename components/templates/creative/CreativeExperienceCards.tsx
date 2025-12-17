@@ -116,12 +116,9 @@ export default function CreativeExperienceCards({ data, style }: Props) {
                         
                         {/* Status badge */}
                         {exp.current && (
-                          <div
-                            className="px-4 py-2 rounded-full font-bold text-sm animate-pulse"
-                            style={{ backgroundColor: colors.accent }}
-                          >
+                          <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full font-bold text-sm animate-pulse">
                             ✨ CURRENT
-                          </div>
+                          </ContrastText>
                         )}
                       </div>
 
@@ -229,7 +226,7 @@ export default function CreativeExperienceCards({ data, style }: Props) {
                   key={edu.id}
                   className="bg-white p-4 rounded-xl shadow-sm"
                 >
-                  <h4 className="font-bold">{edu.degree}</h4>
+                  <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold">{edu.degree}</ContrastText>
                   <p className="text-sm" style={{ color: colors.primary }}>
                     {edu.institution}
                   </p>

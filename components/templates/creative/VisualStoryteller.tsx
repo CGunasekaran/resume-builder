@@ -44,12 +44,9 @@ export default function VisualStoryteller({ data, style }: Props) {
       >
         <div className="flex items-start gap-6">
           {/* Large initial letter */}
-          <div
-            className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black"
-            style={{ backgroundColor: colors.primary }}
-          >
+          <ContrastText backgroundColor={colors.primary} className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black">
             {personalInfo.name.charAt(0)}
-          </div>
+          </ContrastText>
 
           <div className="flex-1">
             <h1
@@ -161,12 +158,9 @@ export default function VisualStoryteller({ data, style }: Props) {
                             {exp.company}
                           </p>
                         </div>
-                        <span
-                          className="px-4 py-2 rounded-full text-sm font-bold"
-                          style={{ backgroundColor: colors.accent }}
-                        >
+                        <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full text-sm font-bold">
                           {exp.startDate} - {exp.current ? "Now" : exp.endDate}
-                        </span>
+                        </ContrastText>
                       </div>
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (

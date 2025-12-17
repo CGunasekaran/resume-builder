@@ -27,9 +27,9 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
         />
 
         <div className="relative z-10">
-          <h1 className="text-6xl font-black mb-3" style={{ color: colors.primary }}>
+          <ContrastText backgroundColor={colors.primary} as="h1" className="text-6xl font-black mb-3">
             {personalInfo.name}
-          </h1>
+          </ContrastText>
           <div className="flex items-center gap-4 mb-6">
             <div
               className="h-2 w-20 rounded-full"
@@ -51,12 +51,9 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
       {personalInfo.summary && (
         <section className="mb-12">
           <div className="flex items-start gap-6">
-            <div
-              className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 transform -rotate-6"
-              style={{ backgroundColor: colors.primary, color: 'white' }}
-            >
+            <ContrastText backgroundColor={colors.primary} className="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 transform -rotate-6">
               💫
-            </div>
+            </ContrastText>
             <div className="flex-1">
               <h3 className="text-2xl font-black mb-4" style={{ color: colors.primary }}>
                 Impact Summary
@@ -126,7 +123,7 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
                       </div>
 
                       {/* Position */}
-                      <h4 className="text-2xl font-black mb-2">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.accent} as="h4" className="text-2xl font-black mb-2">{exp.position}</ContrastText>
                       <p className="text-xl font-bold mb-4" style={{ color: colors.primary }}>
                         {exp.company}
                       </p>
@@ -152,12 +149,9 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
                             key={descIdx}
                             className="flex items-start gap-3 p-3 rounded-xl bg-white"
                           >
-                            <div
-                              className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0"
-                              style={{ backgroundColor: colors.accent }}
-                            >
+                            <ContrastText backgroundColor={colors.accent} className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
                               ✓
-                            </div>
+                            </ContrastText>
                             <p className="leading-relaxed text-sm">{desc}</p>
                           </div>
                         ))}
@@ -189,12 +183,9 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
         {education.length > 0 && (
           <section>
             <div className="flex items-center gap-4 mb-6">
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transform -rotate-3"
-                style={{ backgroundColor: colors.secondary, color: 'white' }}
-              >
+              <ContrastText backgroundColor={colors.secondary} className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transform -rotate-3">
                 🎓
-              </div>
+              </ContrastText>
               <h3 className="text-2xl font-black" style={{ color: colors.primary }}>
                 Education
               </h3>
@@ -225,12 +216,9 @@ export default function CreativeImpactTimeline({ data, style }: Props) {
         {skills.length > 0 && (
           <section>
             <div className="flex items-center gap-4 mb-6">
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transform rotate-3"
-                style={{ backgroundColor: colors.accent, color: 'white' }}
-              >
+              <ContrastText backgroundColor={colors.accent} className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl transform rotate-3">
                 ⚡
-              </div>
+              </ContrastText>
               <h3 className="text-2xl font-black" style={{ color: colors.primary }}>
                 Skills
               </h3>

@@ -95,12 +95,9 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <h3
-                  className="text-xl font-black mb-4 uppercase"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-4 uppercase">
                   Core Competencies
-                </h3>
+                </ContrastText>
                 <div className="grid grid-cols-3 gap-3">
                   {skills
                     .flatMap((s) => s.items)
@@ -128,12 +125,9 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1" style={{ width: "calc(100% - 1.5rem)" }}>
-                <h3
-                  className="text-xl font-black mb-6 uppercase"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-6 uppercase">
                   Professional Experience
-                </h3>
+                </ContrastText>
                 <div className="space-y-6">
                   {experience.map((exp) => (
                     <div key={exp.id}>
@@ -182,12 +176,9 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <h3
-                  className="text-xl font-black mb-4 uppercase"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-4 uppercase">
                   Education
-                </h3>
+                </ContrastText>
                 <div className="grid grid-cols-2 gap-6">
                   {education.map((edu) => (
                     <div key={edu.id}>

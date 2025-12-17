@@ -103,12 +103,9 @@ export default function MinimalistElite({ data, style }: Props) {
             {/* Experience */}
             {experience.length > 0 && (
               <section>
-                <h2
-                  className="text-xs uppercase tracking-widest mb-6 font-medium"
-                  style={{ color: colors.primary, letterSpacing: "0.15em" }}
-                >
+                <ContrastText backgroundColor={colors.primary} as="h2" className="text-xs uppercase tracking-widest mb-6 font-medium">
                   Experience
-                </h2>
+                </ContrastText>
                 <div className="space-y-8">
                   {experience.map((exp) => (
                     <div key={exp.id}>

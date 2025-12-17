@@ -203,9 +203,9 @@ export default function CreativePortfolio({ data, style }: Props) {
                         <div className="flex-1 pb-4">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <h4 className="font-bold text-lg">
+                              <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">
                                 {exp.position}
-                              </h4>
+                              </ContrastText>
                               <p
                                 className="font-semibold"
                                 style={{ color: colors.secondary }}
@@ -265,9 +265,9 @@ export default function CreativePortfolio({ data, style }: Props) {
                       className="p-4 rounded-lg border-2 hover:shadow-md transition-shadow"
                       style={{ borderColor: `${colors.primary}30` }}
                     >
-                      <h4 className="font-bold text-base mb-2">
+                      <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-base mb-2">
                         {project.name}
-                      </h4>
+                      </ContrastText>
                       <p className="text-sm mb-3">{project.description}</p>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech, idx) => (
@@ -449,13 +449,9 @@ export default function CreativePortfolio({ data, style }: Props) {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {hobbies.map((hobby, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-2 rounded-full text-sm"
-                      style={{ backgroundColor: colors.accent }}
-                    >
+                    <ContrastText backgroundColor={colors.accent} className="px-3 py-2 rounded-full text-sm">
                       {hobby}
-                    </span>
+                    </ContrastText>
                   ))}
                 </div>
               </section>

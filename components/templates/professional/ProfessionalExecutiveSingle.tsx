@@ -75,9 +75,9 @@ export default function ProfessionalExecutiveSingle({ data, style }: Props) {
       {/* Professional Experience */}
       {experience.length > 0 && (
         <section className="mb-12">
-          <h3 className="text-sm uppercase tracking-widest mb-8 font-bold" style={{ color: colors.primary }}>
+          <ContrastText backgroundColor={colors.primary} as="h3" className="text-sm uppercase tracking-widest mb-8 font-bold">
             Professional Experience
-          </h3>
+          </ContrastText>
           <div className="space-y-10">
             {experience.map((exp) => (
               <div key={exp.id}>

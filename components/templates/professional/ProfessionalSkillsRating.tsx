@@ -27,9 +27,9 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
         </h1>
         <div className="flex items-center gap-4 mb-6">
           <div className="h-1 w-20" style={{ backgroundColor: colors.accent }} />
-          <h2 className="text-2xl" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
         </div>
         <div className="flex gap-8 text-sm">
           {personalInfo.email && <span>{personalInfo.email}</span>}
@@ -56,12 +56,9 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
             {skills.map((skillGroup, groupIdx) => (
               <div key={groupIdx}>
                 <h4 className="text-xl font-bold mb-5 flex items-center gap-3" style={{ color: colors.secondary }}>
-                  <div
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
                     {groupIdx + 1}
-                  </div>
+                  </ContrastText>
                   {skillGroup.category}
                 </h4>
 

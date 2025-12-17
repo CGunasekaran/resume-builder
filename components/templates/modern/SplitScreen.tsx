@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -24,28 +24,37 @@ export default function SplitScreen({ data, style }: Props) {
       style={{ fontFamily: fontFamily }}
     >
       {/* Left Half - Dark */}
-      <div
-        className="w-1/2 p-12"
-        style={{ backgroundColor: colors.primary }}
-      >
+      <div className="w-1/2 p-12" style={{ backgroundColor: colors.primary }}>
         {/* Profile */}
         <div className="mb-10">
           <div className="w-32 h-32 rounded-full bg-white bg-opacity-20 flex items-center justify-center text-5xl font-black mb-6">
             {personalInfo.name.charAt(0)}
           </div>
-          <h1 className="text-4xl font-black mb-2 leading-tight">
+          <ContrastText
+            backgroundColor={colors.primary}
+            as="h1"
+            className="text-4xl font-black mb-2 leading-tight"
+          >
             {personalInfo.name}
-          </h1>
-          <h2 className="text-xl font-light opacity-90">
+          </ContrastText>
+          <ContrastText
+            backgroundColor={colors.primary}
+            as="h2"
+            className="text-xl font-light opacity-90"
+          >
             {personalInfo.title}
-          </h2>
+          </ContrastText>
         </div>
 
         {/* Contact */}
         <section className="mb-10">
-          <h3 className="text-sm uppercase tracking-wider mb-4 font-bold opacity-70">
+          <ContrastText
+            backgroundColor={colors.primary}
+            as="h3"
+            className="text-sm uppercase tracking-wider mb-4 font-bold opacity-70"
+          >
             Contact
-          </h3>
+          </ContrastText>
           <div className="space-y-3 text-sm">
             {personalInfo.email && (
               <div className="flex items-start gap-3">

@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -39,12 +39,25 @@ export default function GradientModern({ data, style }: Props) {
         />
 
         <div className="relative z-10">
-          <h1 className="text-5xl font-black mb-3">{personalInfo.name}</h1>
-          <h2 className="text-2xl font-light mb-6 opacity-95">
+          <ContrastText
+            backgroundColor={colors.primary}
+            as="h1"
+            className="text-5xl font-black mb-3"
+          >
+            {personalInfo.name}
+          </ContrastText>
+          <ContrastText
+            backgroundColor={colors.primary}
+            as="h2"
+            className="text-2xl font-light mb-6 opacity-95"
+          >
             {personalInfo.title}
-          </h2>
+          </ContrastText>
 
-          <div className="flex gap-6 text-sm">
+          <ContrastText
+            backgroundColor={colors.primary}
+            className="flex gap-6 text-sm"
+          >
             {personalInfo.email && (
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-full bg-white bg-opacity-20 flex items-center justify-center">
@@ -69,7 +82,7 @@ export default function GradientModern({ data, style }: Props) {
                 <span>{personalInfo.location}</span>
               </div>
             )}
-          </div>
+          </ContrastText>
         </div>
       </header>
 

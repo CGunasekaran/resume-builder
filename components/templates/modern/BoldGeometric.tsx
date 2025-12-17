@@ -110,12 +110,9 @@ export default function BoldGeometric({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <h3
-                  className="font-bold text-xl mb-3"
-                  style={{ color: colors.primary }}
-                >
+                <ContrastText backgroundColor={colors.accent} as="h3" className="font-bold text-xl mb-3">
                   ABOUT ME
-                </h3>
+                </ContrastText>
                 <p className="leading-relaxed">{personalInfo.summary}</p>
               </div>
             </div>
@@ -129,12 +126,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {experience.length > 0 && (
               <section>
                 <div className="flex items-center gap-3 mb-6">
-                  <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="w-12 h-12 rounded-lg flex items-center justify-center font-bold">
                     💼
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-2xl"
                     style={{ color: colors.primary }}
@@ -149,7 +143,7 @@ export default function BoldGeometric({ data, style }: Props) {
                         className="absolute left-0 top-2 w-4 h-4 rotate-45"
                         style={{ backgroundColor: colors.accent }}
                       />
-                      <h4 className="font-bold text-lg">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.accent} as="h4" className="font-bold text-lg">{exp.position}</ContrastText>
                       <p
                         className="font-semibold"
                         style={{ color: colors.secondary }}
@@ -184,12 +178,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {skills.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-lg flex items-center justify-center font-bold">
                     ⚡
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-lg"
                     style={{ color: colors.primary }}
@@ -228,12 +219,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {education.length > 0 && (
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-lg flex items-center justify-center font-bold">
                     🎓
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-lg"
                     style={{ color: colors.primary }}
@@ -267,12 +255,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {certifications && certifications.length > 0 && (
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-lg flex items-center justify-center font-bold">
                     📜
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-lg"
                     style={{ color: colors.primary }}
@@ -306,12 +291,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {awards && awards.length > 0 && (
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-lg flex items-center justify-center font-bold">
                     🏆
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-lg"
                     style={{ color: colors.primary }}
@@ -345,12 +327,9 @@ export default function BoldGeometric({ data, style }: Props) {
             {hobbies && hobbies.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
-                    style={{ backgroundColor: colors.accent }}
-                  >
+                  <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-lg flex items-center justify-center font-bold">
                     🎨
-                  </div>
+                  </ContrastText>
                   <h3
                     className="font-bold text-lg"
                     style={{ color: colors.primary }}

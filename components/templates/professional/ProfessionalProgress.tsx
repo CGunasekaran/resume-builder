@@ -56,9 +56,9 @@ export default function ProfessionalProgress({ data, style }: Props) {
         {/* Career Progress Timeline */}
         {experience.length > 0 && (
           <section className="mb-10">
-            <h3 className="text-2xl font-black mb-8 uppercase" style={{ color: colors.primary }}>
+            <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-black mb-8 uppercase">
               Career Progress
-            </h3>
+            </ContrastText>
 
             <div className="space-y-8">
               {experience.map((exp, idx) => (

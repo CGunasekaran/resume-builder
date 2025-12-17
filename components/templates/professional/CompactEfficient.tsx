@@ -60,12 +60,9 @@ export default function CompactEfficient({ data, style }: Props) {
           {/* Skills */}
           {skills.length > 0 && (
             <section>
-              <h3
-                className="text-sm font-bold uppercase mb-2 pb-1 border-b"
-                style={{ color: colors.primary, borderColor: colors.primary }}
-              >
+              <ContrastText backgroundColor={colors.primary} as="h3" className="text-sm font-bold uppercase mb-2 pb-1 border-b">
                 Skills
-              </h3>
+              </ContrastText>
               <div className="space-y-2">
                 {skills.map((skillGroup, idx) => (
                   <div key={idx}>
@@ -164,13 +161,9 @@ export default function CompactEfficient({ data, style }: Props) {
               </h3>
               <div className="flex flex-wrap gap-1 text-xs">
                 {hobbies.map((hobby, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2 py-1 rounded"
-                    style={{ backgroundColor: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="px-2 py-1 rounded">
                     {hobby}
-                  </span>
+                  </ContrastText>
                 ))}
               </div>
             </section>

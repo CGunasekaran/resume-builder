@@ -67,12 +67,9 @@ export default function ProfessionalTimeline({ data, style }: Props) {
                   <div>
                     <div className="flex justify-between items-baseline mb-2">
                       <h4 className="text-xl font-bold">{exp.position}</h4>
-                      <span
-                        className="px-4 py-1 rounded-full text-sm font-semibold"
-                        style={{ backgroundColor: colors.accent }}
-                      >
+                      <ContrastText backgroundColor={colors.accent} className="px-4 py-1 rounded-full text-sm font-semibold">
                         {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
-                      </span>
+                      </ContrastText>
                     </div>
                     <p className="text-lg font-semibold mb-3" style={{ color: colors.primary }}>
                       {exp.company}

@@ -73,12 +73,9 @@ export default function ExecutiveModern({ data, style }: Props) {
         {/* Executive Summary */}
         {personalInfo.summary && (
           <section className="mb-12">
-            <h3
-              className="text-sm uppercase tracking-widest mb-4 font-bold"
-              style={{ color: colors.primary }}
-            >
+            <ContrastText backgroundColor={colors.primary} as="h3" className="text-sm uppercase tracking-widest mb-4 font-bold">
               Executive Profile
-            </h3>
+            </ContrastText>
             <p
               className="text-lg leading-relaxed"
               style={{ color: colors.text }}

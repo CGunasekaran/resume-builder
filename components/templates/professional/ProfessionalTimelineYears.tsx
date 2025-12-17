@@ -78,12 +78,9 @@ export default function ProfessionalTimelineYears({ data, style }: Props) {
                           {exp.company}
                         </p>
                         {exp.current && (
-                          <span
-                            className="px-3 py-1 rounded-full text-xs font-bold"
-                            style={{ backgroundColor: colors.accent }}
-                          >
+                          <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
                             CURRENT
-                          </span>
+                          </ContrastText>
                         )}
                       </div>
                       {exp.location && (
@@ -137,12 +134,9 @@ export default function ProfessionalTimelineYears({ data, style }: Props) {
               {education.map((edu) => (
                 <div key={edu.id}>
                   <div className="flex items-start gap-4">
-                    <div
-                      className="w-12 h-12 rounded-lg flex items-center justify-center font-bold flex-shrink-0"
-                      style={{ backgroundColor: colors.secondary }}
-                    >
+                    <ContrastText backgroundColor={colors.secondary} className="w-12 h-12 rounded-lg flex items-center justify-center font-bold flex-shrink-0">
                       {edu.graduationDate.split('-')[0].slice(-2)}
-                    </div>
+                    </ContrastText>
                     <div>
                       <h4 className="font-bold">{edu.degree}</h4>
                       <p style={{ color: colors.primary }}>{edu.institution}</p>

@@ -115,12 +115,9 @@ export default function ExperiencePolaroid({ data, style }: Props) {
                     {/* Content overlay */}
                     <div className="relative z-10 text-center p-6">
                       {exp.current && (
-                        <div
-                          className="inline-block px-6 py-3 rounded-full font-black mb-4 animate-pulse"
-                          style={{ backgroundColor: colors.accent }}
-                        >
+                        <ContrastText backgroundColor={colors.accent} className="inline-block px-6 py-3 rounded-full font-black mb-4 animate-pulse">
                           ⚡ CURRENT ROLE
-                        </div>
+                        </ContrastText>
                       )}
                       <h4
                         className="text-4xl font-black mb-2 leading-tight"
@@ -153,12 +150,9 @@ export default function ExperiencePolaroid({ data, style }: Props) {
                   </div>
 
                   {/* Flip to see details */}
-                  <div
-                    className="absolute bottom-4 right-4 px-4 py-2 text-xs font-bold rounded-full"
-                    style={{ backgroundColor: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="absolute bottom-4 right-4 px-4 py-2 text-xs font-bold rounded-full">
                     Details Below ↓
-                  </div>
+                  </ContrastText>
                 </div>
 
                 {/* Details Card (attached to polaroid) */}
@@ -182,12 +176,9 @@ export default function ExperiencePolaroid({ data, style }: Props) {
                         style={{ backgroundColor: `${colors.primary}05` }}
                       >
                         {/* Polaroid-style number */}
-                        <div
-                          className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-black text-xl shadow-md transform -rotate-3"
-                          style={{ backgroundColor: colors.accent }}
-                        >
+                        <ContrastText backgroundColor={colors.accent} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-black text-xl shadow-md transform -rotate-3">
                           {descIdx + 1}
-                        </div>
+                        </ContrastText>
                         <p className="leading-relaxed pt-2" style={{ fontFamily: 'Arial, sans-serif' }}>
                           {desc}
                         </p>

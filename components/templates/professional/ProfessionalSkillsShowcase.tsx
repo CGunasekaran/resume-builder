@@ -42,9 +42,9 @@ export default function ProfessionalSkillsShowcase({ data, style }: Props) {
       {/* Professional Summary */}
       {personalInfo.summary && (
         <section className="mb-10">
-          <h3 className="text-lg font-bold mb-4 uppercase tracking-wide text-center" style={{ color: colors.primary }}>
+          <ContrastText backgroundColor={colors.primary} as="h3" className="text-lg font-bold mb-4 uppercase tracking-wide text-center">
             Professional Summary
-          </h3>
+          </ContrastText>
           <p className="leading-relaxed text-center max-w-4xl mx-auto">{personalInfo.summary}</p>
         </section>
       )}

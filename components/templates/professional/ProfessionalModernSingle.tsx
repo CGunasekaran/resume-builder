@@ -22,9 +22,9 @@ export default function ProfessionalModernSingle({ data, style }: Props) {
         </h1>
         <div className="flex items-center gap-4 mb-6">
           <div className="h-1 w-20" style={{ backgroundColor: colors.accent }} />
-          <h2 className="text-2xl" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
         </div>
         <div className="flex gap-6 text-sm">
           {personalInfo.email && (
@@ -55,9 +55,9 @@ export default function ProfessionalModernSingle({ data, style }: Props) {
             <div className="flex items-start gap-4">
               <div className="w-1 h-16" style={{ backgroundColor: colors.accent }} />
               <div className="flex-1">
-                <h3 className="text-xl font-bold mb-4 uppercase tracking-wide" style={{ color: colors.primary }}>
+                <ContrastText backgroundColor={colors.primary} as="h3" className="text-xl font-bold mb-4 uppercase tracking-wide">
                   Professional Summary
-                </h3>
+                </ContrastText>
                 <p className="leading-relaxed text-base">{personalInfo.summary}</p>
               </div>
             </div>
@@ -69,9 +69,9 @@ export default function ProfessionalModernSingle({ data, style }: Props) {
           <section className="mb-10">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-1 h-16" style={{ backgroundColor: colors.primary }} />
-              <h3 className="text-xl font-bold pt-4 uppercase tracking-wide" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.primary} as="h3" className="text-xl font-bold pt-4 uppercase tracking-wide">
                 Professional Experience
-              </h3>
+              </ContrastText>
             </div>
 
             <div className="space-y-8 ml-5">
@@ -115,9 +115,9 @@ export default function ProfessionalModernSingle({ data, style }: Props) {
           <section className="mb-10">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-1 h-16" style={{ backgroundColor: colors.secondary }} />
-              <h3 className="text-xl font-bold pt-4 uppercase tracking-wide" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.secondary} as="h3" className="text-xl font-bold pt-4 uppercase tracking-wide">
                 Education
-              </h3>
+              </ContrastText>
             </div>
 
             <div className="space-y-5 ml-5">
@@ -147,9 +147,9 @@ export default function ProfessionalModernSingle({ data, style }: Props) {
           <section>
             <div className="flex items-start gap-4 mb-6">
               <div className="w-1 h-16" style={{ backgroundColor: colors.accent }} />
-              <h3 className="text-xl font-bold pt-4 uppercase tracking-wide" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-bold pt-4 uppercase tracking-wide">
                 Skills & Expertise
-              </h3>
+              </ContrastText>
             </div>
 
             <div className="ml-5 space-y-4">

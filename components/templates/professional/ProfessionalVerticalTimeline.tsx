@@ -28,9 +28,9 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
             className="h-px w-16"
             style={{ backgroundColor: colors.accent }}
           />
-          <h2 className="text-2xl" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
           <div
             className="h-px w-16"
             style={{ backgroundColor: colors.accent }}
@@ -127,17 +127,14 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
                     <div className="mb-4">
                       <div className="flex items-baseline gap-3 mb-2">
                         <h4 className="text-xl font-bold">{exp.position}</h4>
-                        <span
-                          className="px-3 py-1 rounded-full text-xs font-bold"
-                          style={{ backgroundColor: colors.accent }}
-                        >
+                        <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
                           {exp.current
                             ? "Current"
                             : `${calculateDuration(
                                 exp.startDate,
                                 exp.endDate
                               )}`}
-                        </span>
+                        </ContrastText>
                       </div>
                       <p
                         className="text-lg font-semibold mb-1"
@@ -190,12 +187,9 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
                 className="flex items-start gap-6 p-5 rounded-lg"
                 style={{ backgroundColor: `${colors.primary}05` }}
               >
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center text-2xl flex-shrink-0"
-                  style={{ backgroundColor: colors.secondary }}
-                >
+                <ContrastText backgroundColor={colors.secondary} className="w-16 h-16 rounded-full flex items-center justify-center text-2xl flex-shrink-0">
                   🎓
-                </div>
+                </ContrastText>
                 <div className="flex-1">
                   <h4 className="font-bold text-lg mb-1">{edu.degree}</h4>
                   <p

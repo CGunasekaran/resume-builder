@@ -93,12 +93,9 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                         <div className="flex items-center gap-3 mb-3">
                           <h4 className="text-3xl font-black">{exp.position}</h4>
                           {exp.current && (
-                            <div
-                              className="px-4 py-2 rounded-full text-sm font-bold animate-pulse"
-                              style={{ backgroundColor: colors.accent }}
-                            >
+                            <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full text-sm font-bold animate-pulse">
                               🔥 NOW
-                            </div>
+                            </ContrastText>
                           )}
                         </div>
                         
@@ -134,12 +131,9 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                               borderLeft: `4px solid ${colors.accent}`,
                             }}
                           >
-                            <div
-                              className="w-10 h-10 rounded-xl flex items-center justify-center font-black flex-shrink-0"
-                              style={{ backgroundColor: colors.accent }}
-                            >
+                            <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-xl flex items-center justify-center font-black flex-shrink-0">
                               {descIdx + 1}
-                            </div>
+                            </ContrastText>
                             <p className="leading-relaxed pt-2">{desc}</p>
                           </div>
                         ))}
@@ -186,7 +180,7 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                       background: `linear-gradient(135deg, ${colors.primary}10, ${colors.accent}10)`,
                     }}
                   >
-                    <h4 className="font-bold text-lg">{edu.degree}</h4>
+                    <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">{edu.degree}</ContrastText>
                     <p className="font-semibold" style={{ color: colors.primary }}>
                       {edu.institution}
                     </p>

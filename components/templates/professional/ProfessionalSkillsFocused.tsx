@@ -64,12 +64,9 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
                     className="flex items-center gap-4 mb-5 pb-3 border-b-2"
                     style={{ borderColor: colors.accent }}
                   >
-                    <div
-                      className="px-4 py-2 rounded-lg font-bold"
-                      style={{ backgroundColor: colors.primary }}
-                    >
+                    <ContrastText backgroundColor={colors.primary} className="px-4 py-2 rounded-lg font-bold">
                       {skillGroup.category}
-                    </div>
+                    </ContrastText>
                   </div>
 
                   {/* Skills with bars */}
@@ -155,12 +152,9 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
         {/* Experience */}
         {experience.length > 0 && (
           <section className="mb-10">
-            <h3
-              className="text-3xl font-black mb-8 uppercase"
-              style={{ color: colors.primary }}
-            >
+            <ContrastText backgroundColor={colors.primary} as="h1" className="text-3xl font-black mb-8 uppercase">
               Work History
-            </h3>
+            </ContrastText>
             <div className="space-y-8">
               {experience.map((exp) => (
                 <div key={exp.id}>
@@ -176,12 +170,9 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
                         {exp.company}
                       </p>
                     </div>
-                    <div
-                      className="px-4 py-2 rounded-lg text-sm font-bold"
-                      style={{ backgroundColor: colors.accent }}
-                    >
+                    <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-lg text-sm font-bold">
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
-                    </div>
+                    </ContrastText>
                   </div>
                   <ul className="space-y-2">
                     {exp.description.map((desc, idx) => (

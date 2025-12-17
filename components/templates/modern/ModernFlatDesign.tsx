@@ -26,25 +26,25 @@ export default function ModernFlatDesign({ data, style }: Props) {
         <div className="flex gap-8 text-sm">
           {personalInfo.email && (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 flex items-center justify-center" style={{ backgroundColor: colors.primary, color: 'white' }}>
+              <ContrastText backgroundColor={colors.primary} className="w-8 h-8 flex items-center justify-center">
                 @
-              </div>
+              </ContrastText>
               <span>{personalInfo.email}</span>
             </div>
           )}
           {personalInfo.phone && (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 flex items-center justify-center" style={{ backgroundColor: colors.accent, color: 'white' }}>
+              <ContrastText backgroundColor={colors.accent} className="w-8 h-8 flex items-center justify-center">
                 ☎
-              </div>
+              </ContrastText>
               <span>{personalInfo.phone}</span>
             </div>
           )}
           {personalInfo.location && (
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 flex items-center justify-center" style={{ backgroundColor: colors.secondary, color: 'white' }}>
+              <ContrastText backgroundColor={colors.secondary} className="w-8 h-8 flex items-center justify-center">
                 📍
-              </div>
+              </ContrastText>
               <span>{personalInfo.location}</span>
             </div>
           )}
@@ -57,9 +57,9 @@ export default function ModernFlatDesign({ data, style }: Props) {
           <div className="flex items-start gap-4">
             <div className="w-2 h-20" style={{ backgroundColor: colors.primary }} />
             <div>
-              <h3 className="text-2xl font-black mb-4 uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-black mb-4 uppercase">
                 About Me
-              </h3>
+              </ContrastText>
               <p className="leading-relaxed">{personalInfo.summary}</p>
             </div>
           </div>
@@ -71,9 +71,9 @@ export default function ModernFlatDesign({ data, style }: Props) {
         <div className="bg-white rounded-none shadow-sm p-8 mb-6">
           <div className="flex items-start gap-4 mb-6">
             <div className="w-2 h-20" style={{ backgroundColor: colors.accent }} />
-            <h3 className="text-2xl font-black uppercase" style={{ color: colors.primary }}>
+            <ContrastText backgroundColor={colors.accent} as="h3" className="text-2xl font-black uppercase">
               Work Experience
-            </h3>
+            </ContrastText>
           </div>
 
           <div className="space-y-8 pl-6">
@@ -113,9 +113,9 @@ export default function ModernFlatDesign({ data, style }: Props) {
           <div className="bg-white rounded-none shadow-sm p-8">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-2 h-16" style={{ backgroundColor: colors.secondary }} />
-              <h3 className="text-xl font-black uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.primary} as="h3" className="text-xl font-black uppercase">
                 Education
-              </h3>
+              </ContrastText>
             </div>
             <div className="space-y-4 pl-6">
               {education.map((edu) => (
@@ -135,9 +135,9 @@ export default function ModernFlatDesign({ data, style }: Props) {
           <div className="bg-white rounded-none shadow-sm p-8">
             <div className="flex items-start gap-4 mb-6">
               <div className="w-2 h-16" style={{ backgroundColor: colors.accent }} />
-              <h3 className="text-xl font-black uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black uppercase">
                 Skills
-              </h3>
+              </ContrastText>
             </div>
             <div className="space-y-4 pl-6">
               {skills.map((skillGroup, idx) => (
@@ -145,16 +145,9 @@ export default function ModernFlatDesign({ data, style }: Props) {
                   <h4 className="font-semibold text-sm mb-2">{skillGroup.category}</h4>
                   <div className="flex flex-wrap gap-2">
                     {skillGroup.items.map((skill, skillIdx) => (
-                      <span
-                        key={skillIdx}
-                        className="px-3 py-1 text-xs font-medium"
-                        style={{
-                          backgroundColor: colors.primary,
-                          color: 'white',
-                        }}
-                      >
+                      <ContrastText backgroundColor={colors.primary} className="px-3 py-1 text-xs font-medium">
                         {skill}
-                      </span>
+                      </ContrastText>
                     ))}
                   </div>
                 </div>

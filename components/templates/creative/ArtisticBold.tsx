@@ -3,6 +3,7 @@ import {
   getHighContrastTextColor,
   getComplementaryColors,
 } from "@/lib/utils/colorUtils";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -69,15 +70,12 @@ export default function ArtisticBold({ data, style }: Props) {
               {personalInfo.name.split(" ").slice(1).join(" ")}
             </h1>
 
-            <div
+            <ContrastText
+              backgroundColor={colors.accent}
               className="inline-block px-6 py-3 text-2xl font-bold"
-              style={{
-                backgroundColor: colors.accent,
-                color: accentColors.text,
-              }}
             >
               {personalInfo.title}
-            </div>
+            </ContrastText>
           </div>
         </div>
       </header>
@@ -87,15 +85,12 @@ export default function ArtisticBold({ data, style }: Props) {
         <div className="bg-white shadow-2xl rounded-2xl p-6 grid grid-cols-2 gap-4">
           {personalInfo.email && (
             <div className="flex items-center gap-3">
-              <div
+              <ContrastText
+                backgroundColor={colors.accent}
                 className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
-                style={{
-                  backgroundColor: colors.accent,
-                  color: accentColors.text,
-                }}
               >
                 @
-              </div>
+              </ContrastText>
               <div>
                 <div
                   className="text-xs font-bold"
@@ -109,15 +104,12 @@ export default function ArtisticBold({ data, style }: Props) {
           )}
           {personalInfo.phone && (
             <div className="flex items-center gap-3">
-              <div
+              <ContrastText
+                backgroundColor={colors.primary}
                 className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
-                style={{
-                  backgroundColor: colors.primary,
-                  color: headerColors.text,
-                }}
               >
                 ☎
-              </div>
+              </ContrastText>
               <div>
                 <div
                   className="text-xs font-bold"
@@ -131,15 +123,12 @@ export default function ArtisticBold({ data, style }: Props) {
           )}
           {personalInfo.location && (
             <div className="flex items-center gap-3">
-              <div
+              <ContrastText
+                backgroundColor={colors.accent}
                 className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
-                style={{
-                  backgroundColor: colors.accent,
-                  color: accentColors.text,
-                }}
               >
                 📍
-              </div>
+              </ContrastText>
               <div>
                 <div
                   className="text-xs font-bold"

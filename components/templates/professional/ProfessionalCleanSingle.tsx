@@ -36,9 +36,9 @@ export default function ProfessionalCleanSingle({ data, style }: Props) {
       {/* Professional Summary */}
       {personalInfo.summary && (
         <section className="mb-10">
-          <h3 className="text-lg font-bold mb-4 uppercase tracking-wide" style={{ color: colors.primary }}>
+          <ContrastText backgroundColor={colors.primary} as="h3" className="text-lg font-bold mb-4 uppercase tracking-wide">
             Professional Summary
-          </h3>
+          </ContrastText>
           <p className="leading-relaxed text-justify">{personalInfo.summary}</p>
         </section>
       )}

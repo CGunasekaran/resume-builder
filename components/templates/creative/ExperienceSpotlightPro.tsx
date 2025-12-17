@@ -214,12 +214,9 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                           style={{ backgroundColor: `${colors.primary}05` }}
                         >
                           <div className="flex items-center gap-3 mb-5">
-                            <div
-                              className="px-4 py-2 rounded-xl font-bold text-sm"
-                              style={{ backgroundColor: colors.accent }}
-                            >
+                            <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-xl font-bold text-sm">
                               ⭐ KEY ACHIEVEMENTS
-                            </div>
+                            </ContrastText>
                             <div
                               className="px-3 py-1 rounded-full text-xs font-bold"
                               style={{
@@ -356,7 +353,7 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                       borderLeft: `4px solid ${colors.primary}`,
                     }}
                   >
-                    <h4 className="font-bold text-sm">{edu.degree}</h4>
+                    <ContrastText backgroundColor={colors.primary} as="h1" className="font-bold text-sm">{edu.degree}</ContrastText>
                     <p className="text-sm" style={{ color: colors.primary }}>
                       {edu.institution}
                     </p>

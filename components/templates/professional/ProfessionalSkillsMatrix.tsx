@@ -33,9 +33,9 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
             className="h-1 w-24"
             style={{ backgroundColor: colors.accent }}
           />
-          <h2 className="text-2xl" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
         </div>
         <div className="flex gap-8 text-sm">
           {personalInfo.email && <span>{personalInfo.email}</span>}
@@ -73,12 +73,9 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
             {skills.map((skillGroup, groupIdx) => (
               <div key={groupIdx}>
                 <div className="flex items-center gap-4 mb-5">
-                  <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl"
-                    style={{ backgroundColor: colors.primary }}
-                  >
+                  <ContrastText backgroundColor={colors.primary} className="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl">
                     {groupIdx + 1}
-                  </div>
+                  </ContrastText>
                   <h4
                     className="text-xl font-bold"
                     style={{ color: colors.secondary }}
@@ -131,10 +128,7 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
 
                         {/* Level label */}
                         <div className="w-24 text-right">
-                          <span
-                            className="px-3 py-1 rounded-full text-xs font-bold"
-                            style={{ backgroundColor: colors.accent }}
-                          >
+                          <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
                             {proficiency === 5
                               ? "Expert"
                               : proficiency === 4
@@ -142,7 +136,7 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
                               : proficiency === 3
                               ? "Intermediate"
                               : "Proficient"}
-                          </span>
+                          </ContrastText>
                         </div>
                       </div>
                     );

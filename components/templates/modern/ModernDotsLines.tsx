@@ -35,9 +35,9 @@ export default function ModernDotsLines({ data, style }: Props) {
             <div className="h-px flex-1" style={{ backgroundColor: colors.primary }} />
           </div>
 
-          <h1 className="text-6xl font-black mb-3" style={{ color: colors.primary }}>
+          <ContrastText backgroundColor={colors.primary} as="h1" className="text-6xl font-black mb-3">
             {personalInfo.name}
-          </h1>
+          </ContrastText>
           <h2 className="text-2xl mb-6" style={{ color: colors.secondary }}>
             {personalInfo.title}
           </h2>
@@ -69,9 +69,9 @@ export default function ModernDotsLines({ data, style }: Props) {
           <section className="mb-10">
             <div className="flex items-center gap-4 mb-4">
               <div className="w-4 h-4 rounded-full" style={{ backgroundColor: colors.primary }} />
-              <h3 className="text-2xl font-black uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-2xl font-black uppercase">
                 About
-              </h3>
+              </ContrastText>
               <div className="h-px flex-1" style={{ backgroundColor: `${colors.primary}30` }} />
             </div>
             <p className="leading-relaxed pl-8">{personalInfo.summary}</p>
@@ -83,9 +83,9 @@ export default function ModernDotsLines({ data, style }: Props) {
           <section className="mb-10">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-4 h-4 rounded-full" style={{ backgroundColor: colors.accent }} />
-              <h3 className="text-2xl font-black uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-2xl font-black uppercase">
                 Experience
-              </h3>
+              </ContrastText>
               <div className="h-px flex-1" style={{ backgroundColor: `${colors.primary}30` }} />
             </div>
 
@@ -103,7 +103,7 @@ export default function ModernDotsLines({ data, style }: Props) {
                     />
 
                     <div className="flex justify-between items-baseline mb-2">
-                      <h4 className="font-bold text-lg">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.accent} as="h4" className="font-bold text-lg">{exp.position}</ContrastText>
                       <div className="flex items-center gap-2">
                         <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }} />
                         <span className="text-sm" style={{ color: colors.secondary }}>
@@ -135,9 +135,9 @@ export default function ModernDotsLines({ data, style }: Props) {
             <section>
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-4 h-4 rounded-full" style={{ backgroundColor: colors.secondary }} />
-                <h3 className="text-xl font-black uppercase" style={{ color: colors.primary }}>
+                <ContrastText backgroundColor={colors.primary} as="h3" className="text-xl font-black uppercase">
                   Education
-                </h3>
+                </ContrastText>
               </div>
               <div className="space-y-4 pl-8">
                 {education.map((edu) => (
@@ -157,9 +157,9 @@ export default function ModernDotsLines({ data, style }: Props) {
             <section>
               <div className="flex items-center gap-4 mb-4">
                 <div className="w-4 h-4 rounded-full" style={{ backgroundColor: colors.accent }} />
-                <h3 className="text-xl font-black uppercase" style={{ color: colors.primary }}>
+                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black uppercase">
                   Skills
-                </h3>
+                </ContrastText>
               </div>
               <div className="space-y-3 pl-8">
                 {skills.map((skillGroup, idx) => (

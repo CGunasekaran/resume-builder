@@ -234,7 +234,7 @@ export default function TwoColumnModern({ data, style }: Props) {
                     style={{ backgroundColor: colors.primary }}
                   />
                   <div className="mb-2">
-                    <h4 className="font-bold text-base">{exp.position}</h4>
+                    <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-base">{exp.position}</ContrastText>
                     <p
                       className="font-medium"
                       style={{ color: colors.secondary }}

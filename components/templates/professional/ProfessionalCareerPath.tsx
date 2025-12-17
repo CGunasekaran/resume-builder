@@ -22,9 +22,9 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
         </h1>
         <div className="flex items-center gap-4 mb-6">
           <div className="h-1 w-24" style={{ backgroundColor: colors.accent }} />
-          <h2 className="text-2xl" style={{ color: colors.secondary }}>
+          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
             {personalInfo.title}
-          </h2>
+          </ContrastText>
         </div>
         <div className="flex gap-6 text-sm">
           {personalInfo.email && <span>{personalInfo.email}</span>}
@@ -39,9 +39,9 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
           <div className="flex items-start gap-4">
             <div className="w-2 h-20" style={{ backgroundColor: colors.accent }} />
             <div>
-              <h3 className="text-xl font-bold mb-3 uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-bold mb-3 uppercase">
                 Career Overview
-              </h3>
+              </ContrastText>
               <p className="leading-relaxed text-base">{personalInfo.summary}</p>
             </div>
           </div>
@@ -53,9 +53,9 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
         <section className="mb-10">
           <div className="flex items-start gap-4 mb-8">
             <div className="w-2 h-20" style={{ backgroundColor: colors.primary }} />
-            <h3 className="text-xl font-bold pt-6 uppercase" style={{ color: colors.primary }}>
+            <ContrastText backgroundColor={colors.primary} as="h3" className="text-xl font-bold pt-6 uppercase">
               Career Path
-            </h3>
+            </ContrastText>
           </div>
 
           <div className="relative ml-8">
@@ -104,7 +104,7 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
                         borderLeft: `4px solid ${colors.accent}`,
                       }}
                     >
-                      <h4 className="text-xl font-bold mb-2">{exp.position}</h4>
+                      <ContrastText backgroundColor={colors.primary} as="h4" className="text-xl font-bold mb-2">{exp.position}</ContrastText>
                       <p className="text-lg font-semibold mb-4" style={{ color: colors.primary }}>
                         {exp.company}
                         {exp.location && ` • ${exp.location}`}
@@ -136,9 +136,9 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
           <section>
             <div className="flex items-start gap-4 mb-6">
               <div className="w-2 h-16" style={{ backgroundColor: colors.secondary }} />
-              <h3 className="text-xl font-bold pt-4 uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.secondary} as="h3" className="text-xl font-bold pt-4 uppercase">
                 Education
-              </h3>
+              </ContrastText>
             </div>
             <div className="ml-6 space-y-5">
               {education.map((edu) => (
@@ -160,9 +160,9 @@ export default function ProfessionalCareerPath({ data, style }: Props) {
           <section>
             <div className="flex items-start gap-4 mb-6">
               <div className="w-2 h-16" style={{ backgroundColor: colors.accent }} />
-              <h3 className="text-xl font-bold pt-4 uppercase" style={{ color: colors.primary }}>
+              <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-bold pt-4 uppercase">
                 Expertise
-              </h3>
+              </ContrastText>
             </div>
             <div className="ml-6 space-y-4">
               {skills.map((skillGroup, idx) => (
