@@ -134,7 +134,7 @@ export default function ExperienceMagazine({ data, style }: Props) {
                   <div className="col-span-10">
                     <div className="space-y-6">
                       {exp.description.map((desc, descIdx) => (
-                        <div key={descIdx}>
+                        <div key={`${exp.id}-desc-${descIdx}`}>
                           {/* Drop cap for first paragraph */}
                           {descIdx === 0 ? (
                             <div className="flex gap-4">
@@ -247,12 +247,12 @@ export default function ExperienceMagazine({ data, style }: Props) {
               </h3>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx} className="p-5 bg-white">
+                  <div key={`experience-${idx}`} className="p-5 bg-white">
                     <h4 className="font-black mb-3">{skillGroup.category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-3 py-1 text-sm font-bold"
                           style={{
                             backgroundColor: `${colors.primary}20`,

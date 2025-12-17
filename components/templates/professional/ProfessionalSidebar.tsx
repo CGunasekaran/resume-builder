@@ -65,11 +65,11 @@ export default function ProfessionalSidebar({ data, style }: Props) {
             </h3>
             <div className="space-y-4">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`skills-${idx}`}>
                   <h4 className="font-bold text-xs mb-2">{skillGroup.category}</h4>
                   <div className="space-y-2">
                     {skillGroup.items.map((skill, skillIdx) => (
-                      <div key={skillIdx}>
+                      <div key={skill}>
                         <div className="text-xs mb-1">{skill}</div>
                         <div className="h-1.5 bg-white rounded-full overflow-hidden">
                           <div
@@ -142,7 +142,7 @@ export default function ProfessionalSidebar({ data, style }: Props) {
                   </p>
                   <ul className="space-y-1.5">
                     {exp.description.map((desc, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
+                      <li key={`description-${idx}`} className="flex items-start gap-2">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: colors.primary }} />
                         <span className="leading-relaxed">{desc}</span>
                       </li>

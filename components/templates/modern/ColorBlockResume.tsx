@@ -159,7 +159,7 @@ export default function ColorBlockResume({ data, style }: Props) {
                       </p>
                       <ul className="space-y-1 text-sm">
                         {exp.description.map((desc, idx) => (
-                          <li key={idx} className="flex gap-2">
+                          <li key={`description-${idx}`} className="flex gap-2">
                             <span style={{ color: colors.primary }}>▪</span>
                             <span>{desc}</span>
                           </li>
@@ -188,14 +188,14 @@ export default function ColorBlockResume({ data, style }: Props) {
                   </ContrastText>
                   <div className="space-y-3">
                     {skills.map((skillGroup, idx) => (
-                      <div key={idx}>
+                      <div key={`skills-${idx}`}>
                         <h4 className="font-bold text-sm mb-2">
                           {skillGroup.category}
                         </h4>
                         <div className="flex flex-wrap gap-2">
                           {skillGroup.items.map((skill, skillIdx) => (
                             <span
-                              key={skillIdx}
+                              key={skill}
                               className="px-3 py-1 text-xs font-medium"
                               style={{
                                 backgroundColor: `${colors.primary}15`,

@@ -193,7 +193,7 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                     <div className="space-y-4">
                       {exp.description.map((desc, descIdx) => (
                         <div
-                          key={descIdx}
+                          key={`${exp.id}-desc-${descIdx}`}
                           className="relative pl-20 pr-6 py-6 rounded-2xl group hover:shadow-lg transition-all"
                           style={{
                             backgroundColor: `${colors.primary}05`,
@@ -305,7 +305,7 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
             <div className="flex flex-wrap gap-2">
               {skills.flatMap(s => s.items).slice(0, 12).map((skill, idx) => (
                 <span
-                  key={idx}
+                  key={skill}
                   className="px-3 py-2 rounded-lg text-sm font-medium bg-white shadow-sm"
                   style={{
                     border: `2px solid ${colors.primary}30`,

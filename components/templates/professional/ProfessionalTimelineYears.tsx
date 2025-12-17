@@ -97,7 +97,7 @@ export default function ProfessionalTimelineYears({ data, style }: Props) {
                     >
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={descIdx} className="flex items-start gap-3">
+                          <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
                             <div
                               className="mt-2 w-2 h-2 rounded-full flex-shrink-0"
                               style={{ backgroundColor: colors.accent }}
@@ -156,12 +156,12 @@ export default function ProfessionalTimelineYears({ data, style }: Props) {
             </h3>
             <div className="space-y-4">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`experience-${idx}`}>
                   <h4 className="font-bold mb-2 text-sm">{skillGroup.category}</h4>
                   <div className="flex flex-wrap gap-2">
                     {skillGroup.items.map((skill, skillIdx) => (
                       <span
-                        key={skillIdx}
+                        key={skill}
                         className="px-3 py-1 rounded text-xs font-medium"
                         style={{
                           backgroundColor: `${colors.primary}15`,

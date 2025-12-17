@@ -164,7 +164,7 @@ export default function VisualStoryteller({ data, style }: Props) {
                       </div>
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={descIdx} className="flex items-start gap-3">
+                          <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
                             <span
                               className="text-xl"
                               style={{ color: colors.accent }}
@@ -198,12 +198,12 @@ export default function VisualStoryteller({ data, style }: Props) {
               </div>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <h4 className="font-bold mb-2">{skillGroup.category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-3 py-2 rounded-lg text-sm font-medium"
                           style={{
                             backgroundColor: `${colors.primary}15`,

@@ -61,7 +61,7 @@ export default function ProfessionalMinimal({ data, style }: Props) {
                     </p>
                     <ul className="space-y-2">
                       {exp.description.map((desc, idx) => (
-                        <li key={idx} className="leading-relaxed pl-4 relative">
+                        <li key={`description-${idx}`} className="leading-relaxed pl-4 relative">
                           <span className="absolute left-0" style={{ color: colors.primary }}>—</span>
                           {desc}
                         </li>
@@ -103,7 +103,7 @@ export default function ProfessionalMinimal({ data, style }: Props) {
             </h3>
             <div className="space-y-4">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`skills-${idx}`}>
                   <h4 className="font-medium mb-2">{skillGroup.category}</h4>
                   <p className="text-sm leading-relaxed" style={{ color: colors.secondary }}>
                     {skillGroup.items.join(' · ')}

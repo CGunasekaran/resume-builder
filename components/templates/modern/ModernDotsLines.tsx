@@ -116,7 +116,7 @@ export default function ModernDotsLines({ data, style }: Props) {
                     </p>
                     <ul className="space-y-1">
                       {exp.description.map((desc, idx) => (
-                        <li key={idx} className="flex items-start gap-3">
+                        <li key={`description-${idx}`} className="flex items-start gap-3">
                           <div className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: colors.primary }} />
                           <span className="leading-relaxed">{desc}</span>
                         </li>
@@ -163,11 +163,11 @@ export default function ModernDotsLines({ data, style }: Props) {
               </div>
               <div className="space-y-3 pl-8">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`skills-${idx}`}>
                     <h4 className="font-semibold text-sm mb-2">{skillGroup.category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
-                        <div key={skillIdx} className="flex items-center gap-2">
+                        <div key={skill} className="flex items-center gap-2">
                           <div className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: colors.primary }} />
                           <span className="text-sm">{skill}</span>
                         </div>

@@ -198,7 +198,7 @@ export default function ArtisticBold({ data, style }: Props) {
                         </p>
                         <ul className="space-y-2">
                           {exp.description.map((desc, descIdx) => (
-                            <li key={descIdx} className="flex gap-3">
+                            <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-3">
                               <span
                                 className="text-xl font-bold"
                                 style={{ color: colors.accent }}
@@ -230,7 +230,7 @@ export default function ArtisticBold({ data, style }: Props) {
                 </h2>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`experience-${idx}`}>
                       <h3
                         className="text-xs font-bold uppercase mb-2"
                         style={{ color: colors.accent }}
@@ -239,7 +239,7 @@ export default function ArtisticBold({ data, style }: Props) {
                       </h3>
                       <div className="space-y-1">
                         {skillGroup.items.map((skill, skillIdx) => (
-                          <div key={skillIdx} className="text-sm">
+                          <div key={skill} className="text-sm">
                             • {skill}
                           </div>
                         ))}

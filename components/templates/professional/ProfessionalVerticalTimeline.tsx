@@ -154,7 +154,7 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
 
                     <ul className="space-y-2">
                       {exp.description.map((desc, descIdx) => (
-                        <li key={descIdx} className="flex items-start gap-3">
+                        <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
                           <span
                             className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ backgroundColor: colors.accent }}

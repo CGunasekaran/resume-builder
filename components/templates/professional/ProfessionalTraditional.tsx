@@ -59,7 +59,7 @@ export default function ProfessionalTraditional({ data, style }: Props) {
                 </p>
                 <ul className="list-disc list-inside space-y-1">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="leading-relaxed ml-2">{desc}</li>
+                    <li key={`description-${idx}`} className="leading-relaxed ml-2">{desc}</li>
                   ))}
                 </ul>
               </div>
@@ -104,7 +104,7 @@ export default function ProfessionalTraditional({ data, style }: Props) {
           </h3>
           <div className="space-y-2">
             {skills.map((skillGroup, idx) => (
-              <div key={idx}>
+              <div key={`skills-${idx}`}>
                 <span className="font-bold">{skillGroup.category}: </span>
                 <span>{skillGroup.items.join(', ')}</span>
               </div>

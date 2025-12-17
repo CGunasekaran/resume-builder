@@ -173,7 +173,7 @@ export default function CreativeStorytelling({ data, style }: Props) {
                       </p>
                       {exp.description.map((desc, descIdx) => (
                         <div
-                          key={descIdx}
+                          key={`${exp.id}-desc-${descIdx}`}
                           className="flex items-start gap-4 p-4 rounded-xl"
                           style={{ backgroundColor: "white" }}
                         >
@@ -288,7 +288,7 @@ export default function CreativeStorytelling({ data, style }: Props) {
               </div>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <h4 className="font-bold mb-3 flex items-center gap-2">
                       <span className="text-xl">🔹</span>
                       {skillGroup.category}
@@ -296,7 +296,7 @@ export default function CreativeStorytelling({ data, style }: Props) {
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-4 py-2 rounded-full text-sm font-medium"
                           style={{
                             backgroundColor: `${colors.primary}15`,

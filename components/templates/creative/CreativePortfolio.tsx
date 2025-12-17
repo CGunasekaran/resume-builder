@@ -1,6 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { getComplementaryColors } from "@/lib/utils/colorUtils";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -203,7 +203,11 @@ export default function CreativePortfolio({ data, style }: Props) {
                         <div className="flex-1 pb-4">
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">
+                              <ContrastText
+                                backgroundColor={colors.primary}
+                                as="h4"
+                                className="font-bold text-lg"
+                              >
                                 {exp.position}
                               </ContrastText>
                               <p
@@ -226,7 +230,10 @@ export default function CreativePortfolio({ data, style }: Props) {
                           </div>
                           <ul className="space-y-2 mt-3">
                             {exp.description.map((desc, idx) => (
-                              <li key={idx} className="flex items-start gap-2">
+                              <li
+                                key={`description-${idx}`}
+                                className="flex items-start gap-2"
+                              >
                                 <span
                                   className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
                                   style={{ backgroundColor: colors.primary }}
@@ -265,14 +272,18 @@ export default function CreativePortfolio({ data, style }: Props) {
                       className="p-4 rounded-lg border-2 hover:shadow-md transition-shadow"
                       style={{ borderColor: `${colors.primary}30` }}
                     >
-                      <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-base mb-2">
+                      <ContrastText
+                        backgroundColor={colors.primary}
+                        as="h4"
+                        className="font-bold text-base mb-2"
+                      >
                         {project.name}
                       </ContrastText>
                       <p className="text-sm mb-3">{project.description}</p>
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech, idx) => (
                           <span
-                            key={idx}
+                            key={`technologies-${idx}`}
                             className="text-xs px-2 py-1 rounded"
                             style={{
                               backgroundColor: `${colors.accent}15`,
@@ -303,7 +314,7 @@ export default function CreativePortfolio({ data, style }: Props) {
                 </h3>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`skills-${idx}`}>
                       <h4
                         className="font-semibold text-sm mb-2"
                         style={{ color: colors.secondary }}
@@ -313,7 +324,7 @@ export default function CreativePortfolio({ data, style }: Props) {
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, skillIdx) => (
                           <div
-                            key={skillIdx}
+                            key={skill}
                             className="px-3 py-2 rounded text-sm font-medium"
                             style={{
                               backgroundColor: `${colors.primary}10`,
@@ -415,7 +426,7 @@ export default function CreativePortfolio({ data, style }: Props) {
                 <div className="space-y-3">
                   {awards.map((award, idx) => (
                     <div
-                      key={idx}
+                      key={`awards-${idx}`}
                       className="border-l-3 pl-3"
                       style={{ borderColor: colors.accent }}
                     >
@@ -449,7 +460,11 @@ export default function CreativePortfolio({ data, style }: Props) {
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {hobbies.map((hobby, idx) => (
-                    <ContrastText backgroundColor={colors.accent} className="px-3 py-2 rounded-full text-sm">
+                    <ContrastText
+                      key={`hobby-${idx}`}
+                      backgroundColor={colors.accent}
+                      className="px-3 py-2 rounded-full text-sm"
+                    >
                       {hobby}
                     </ContrastText>
                   ))}

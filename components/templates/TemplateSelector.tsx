@@ -96,7 +96,7 @@ export default function TemplateSelector() {
                 <div className="flex flex-wrap gap-2">
                   {template.bestFor.slice(0, 2).map((tag, idx) => (
                     <span
-                      key={idx}
+                      key={`${template.id}-${tag}-${idx}`}
                       className={`text-xs px-3 py-1 rounded-full font-medium transition-all ${
                         styleConfig.templateId === template.id
                           ? "bg-white/20 text-white border border-white/30"

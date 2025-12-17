@@ -62,14 +62,14 @@ export default function TwoColumnModern({ data, style }: Props) {
             </h3>
             <div className="space-y-3">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`skills-${idx}`}>
                   <h4 className="font-semibold text-sm mb-1">
                     {skillGroup.category}
                   </h4>
                   <div className="flex flex-wrap gap-1">
                     {skillGroup.items.map((skill, skillIdx) => (
                       <span
-                        key={skillIdx}
+                        key={skill}
                         className="text-xs px-2 py-1 rounded"
                         style={{
                           backgroundColor: "rgba(255,255,255,0.25)",
@@ -153,7 +153,7 @@ export default function TwoColumnModern({ data, style }: Props) {
             </h3>
             <div className="space-y-3">
               {awards.map((award, idx) => (
-                <div key={idx} className="text-sm">
+                <div key={`awards-${idx}`} className="text-sm">
                   <p className="font-semibold">{award.title}</p>
                   <p className="text-xs opacity-80">{award.issuer}</p>
                   <p className="text-xs opacity-80">{award.date}</p>
@@ -172,7 +172,7 @@ export default function TwoColumnModern({ data, style }: Props) {
             <div className="flex flex-wrap gap-2">
               {hobbies.map((hobby, idx) => (
                 <span
-                  key={idx}
+                  key={`hobbies-${idx}`}
                   className="text-xs px-2 py-1 rounded"
                   style={{
                     backgroundColor: "rgba(255,255,255,0.25)",
@@ -247,7 +247,7 @@ export default function TwoColumnModern({ data, style }: Props) {
                   </div>
                   <ul className="list-disc list-inside space-y-1 text-sm">
                     {exp.description.map((desc, idx) => (
-                      <li key={idx}>{desc}</li>
+                      <li key={`description-${idx}`}>{desc}</li>
                     ))}
                   </ul>
                 </div>

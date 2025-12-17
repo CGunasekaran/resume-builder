@@ -159,7 +159,7 @@ export default function BoldGeometric({ data, style }: Props) {
                       </p>
                       <ul className="space-y-1 text-sm">
                         {exp.description.map((desc, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
+                          <li key={`description-${idx}`} className="flex items-start gap-2">
                             <span style={{ color: colors.accent }}>▸</span>
                             <span>{desc}</span>
                           </li>
@@ -190,14 +190,14 @@ export default function BoldGeometric({ data, style }: Props) {
                 </div>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`skills-${idx}`}>
                       <h4 className="font-semibold text-sm mb-2">
                         {skillGroup.category}
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {skillGroup.items.map((skill, skillIdx) => (
                           <span
-                            key={skillIdx}
+                            key={skill}
                             className="px-3 py-1 text-xs font-medium rounded"
                             style={{
                               backgroundColor: `${colors.primary}15`,
@@ -303,7 +303,7 @@ export default function BoldGeometric({ data, style }: Props) {
                 </div>
                 <div className="space-y-4">
                   {awards.map((award, idx) => (
-                    <div key={idx}>
+                    <div key={`awards-${idx}`}>
                       <h4 className="font-bold text-sm">{award.title}</h4>
                       <p
                         className="text-sm"
@@ -340,7 +340,7 @@ export default function BoldGeometric({ data, style }: Props) {
                 <div className="flex flex-wrap gap-2">
                   {hobbies.map((hobby, idx) => (
                     <span
-                      key={idx}
+                      key={`hobbies-${idx}`}
                       className="px-3 py-1 rounded-lg text-sm"
                       style={{
                         backgroundColor: `${colors.accent}20`,

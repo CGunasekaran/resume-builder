@@ -149,7 +149,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
                       </p>
                       <ul className="space-y-1 text-sm">
                         {exp.description.map((desc, idx) => (
-                          <li key={idx} className="flex items-start gap-2">
+                          <li key={`description-${idx}`} className="flex items-start gap-2">
                             <span style={{ color: colors.accent }}>▸</span>
                             <span>{desc}</span>
                           </li>
@@ -179,7 +179,7 @@ export default function AsymmetricGeometric({ data, style }: Props) {
                       <h4 className="font-bold text-sm mb-2">{skillGroup.category}</h4>
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, idx) => (
-                          <div key={idx} className="flex items-center gap-2">
+                          <div key={`items-${idx}`} className="flex items-center gap-2">
                             <div
                               className="w-2 h-2 rounded-full flex-shrink-0"
                               style={{ backgroundColor: colors.accent }}

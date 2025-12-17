@@ -99,7 +99,7 @@ export default function TechMinimal({ data, style }: Props) {
             style={{ backgroundColor: `${colors.primary}05` }}
           >
             {skills.map((skillGroup, idx) => (
-              <div key={idx} className="mb-2">
+              <div key={`skills-${idx}`} className="mb-2">
                 <span style={{ color: colors.accent }}>
                   {skillGroup.category}:
                 </span>{" "}
@@ -138,7 +138,7 @@ export default function TechMinimal({ data, style }: Props) {
                 </p>
                 <ul className="mt-2 space-y-1 text-sm">
                   {exp.description.map((desc, descIdx) => (
-                    <li key={descIdx} className="flex gap-2">
+                    <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-2">
                       <span style={{ color: colors.primary }}>-</span>
                       <span>{desc}</span>
                     </li>
@@ -230,7 +230,7 @@ export default function TechMinimal({ data, style }: Props) {
             style={{ backgroundColor: `${colors.primary}05` }}
           >
             {awards.map((award, idx) => (
-              <div key={idx} className="mb-3">
+              <div key={`experience-${idx}`} className="mb-3">
                 <div>
                   <span style={{ color: colors.accent }}>"title":</span> "
                   {award.title}",
@@ -264,7 +264,7 @@ export default function TechMinimal({ data, style }: Props) {
           >
             <div className="text-sm">
               {hobbies.map((hobby, idx) => (
-                <span key={idx}>
+                <span key={`hobbies-${idx}`}>
                   <span style={{ color: colors.secondary }}>{hobby}</span>
                   {idx < hobbies.length - 1 && (
                     <span style={{ color: colors.accent }}> | </span>

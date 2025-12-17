@@ -69,7 +69,7 @@ export default function ProfessionalCompact({ data, style }: Props) {
                     </p>
                     <ul className="space-y-0.5 text-xs">
                       {exp.description.map((desc, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5 leading-tight">
+                        <li key={`description-${idx}`} className="flex items-start gap-1.5 leading-tight">
                           <span className="mt-1 w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: colors.primary }} />
                           <span>{desc}</span>
                         </li>
@@ -92,7 +92,7 @@ export default function ProfessionalCompact({ data, style }: Props) {
               </h3>
               <div className="space-y-2">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`skills-${idx}`}>
                     <h4 className="font-bold text-xs mb-1">{skillGroup.category}</h4>
                     <p className="text-xs leading-tight" style={{ color: colors.secondary }}>
                       {skillGroup.items.join(', ')}

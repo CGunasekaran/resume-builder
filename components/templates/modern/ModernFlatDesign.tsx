@@ -95,7 +95,7 @@ export default function ModernFlatDesign({ data, style }: Props) {
                 </div>
                 <ul className="space-y-2">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
+                    <li key={`description-${idx}`} className="flex items-start gap-3">
                       <div className="mt-2 w-2 h-2" style={{ backgroundColor: colors.primary }} />
                       <span className="leading-relaxed">{desc}</span>
                     </li>
@@ -141,7 +141,7 @@ export default function ModernFlatDesign({ data, style }: Props) {
             </div>
             <div className="space-y-4 pl-6">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`skills-${idx}`}>
                   <h4 className="font-semibold text-sm mb-2">{skillGroup.category}</h4>
                   <div className="flex flex-wrap gap-2">
                     {skillGroup.items.map((skill, skillIdx) => (

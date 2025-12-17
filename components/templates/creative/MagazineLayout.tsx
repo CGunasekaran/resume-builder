@@ -141,7 +141,7 @@ export default function MagazineLayout({ data, style }: Props) {
 
                       <div className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <p key={descIdx} className="text-sm leading-relaxed">
+                          <p key={`${exp.id}-desc-${descIdx}`} className="text-sm leading-relaxed">
                             {desc}
                           </p>
                         ))}
@@ -166,7 +166,7 @@ export default function MagazineLayout({ data, style }: Props) {
                 </h3>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`experience-${idx}`}>
                       <div
                         className="font-bold text-xs uppercase mb-2 px-2 py-1 inline-block"
                         style={{
@@ -179,7 +179,7 @@ export default function MagazineLayout({ data, style }: Props) {
                       <div className="space-y-1">
                         {skillGroup.items.map((skill, skillIdx) => (
                           <div
-                            key={skillIdx}
+                            key={skill}
                             className="text-sm flex items-center gap-2"
                           >
                             <div

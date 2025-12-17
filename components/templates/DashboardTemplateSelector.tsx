@@ -83,7 +83,7 @@ export default function DashboardTemplateSelector() {
               <div className="flex flex-wrap gap-1">
                 {template.bestFor.slice(0, 2).map((tag, idx) => (
                   <span
-                    key={idx}
+                    key={`${template.id}-${tag}-${idx}`}
                     className="text-xs px-2 py-1 rounded-full font-medium bg-white/10 text-gray-100 border border-white/20 group-hover:bg-white/15 group-hover: transition-all"
                   >
                     {tag}

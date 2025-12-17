@@ -70,7 +70,7 @@ export default function ClassicElegant({ data, style }: Props) {
                 </div>
                 <ul className="list-none space-y-1 ml-4">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="relative pl-4">
+                    <li key={`description-${idx}`} className="relative pl-4">
                       <span className="absolute left-0">–</span>
                       {desc}
                     </li>
@@ -113,7 +113,7 @@ export default function ClassicElegant({ data, style }: Props) {
           </h2>
           <div className="space-y-2">
             {skills.map((skillGroup, idx) => (
-              <p key={idx}>
+              <p key={`skills-${idx}`}>
                 <span className="font-semibold">{skillGroup.category}:</span>{" "}
                 {skillGroup.items.join(", ")}
               </p>
@@ -147,7 +147,7 @@ export default function ClassicElegant({ data, style }: Props) {
           </h2>
           <ul className="space-y-2">
             {awards.map((award, idx) => (
-              <li key={idx}>
+              <li key={`awards-${idx}`}>
                 <span className="font-semibold">{award.title}</span>,{" "}
                 {award.issuer} ({award.date})
               </li>
@@ -165,7 +165,7 @@ export default function ClassicElegant({ data, style }: Props) {
           <div className="flex flex-wrap gap-3">
             {hobbies.map((hobby, idx) => (
               <span
-                key={idx}
+                key={`hobbies-${idx}`}
                 className="text-gray-700 bg-gray-100 px-3 py-1 rounded"
               >
                 {hobby}

@@ -162,7 +162,7 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                   </p>
                   <ul className="space-y-1 text-sm">
                     {exp.description.map((desc, descIdx) => (
-                      <li key={descIdx} className="flex items-start gap-2">
+                      <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-2">
                         <span style={{ color: colors.accent }}>▸</span>
                         <span>{desc}</span>
                       </li>
@@ -218,14 +218,14 @@ export default function ModernGeometricPattern({ data, style }: Props) {
               </div>
               <div className="space-y-3 pl-16">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <h4 className="font-semibold text-sm mb-2">
                       {skillGroup.category}
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-3 py-1 text-xs font-medium"
                           style={{
                             backgroundColor: `${colors.primary}15`,

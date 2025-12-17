@@ -77,7 +77,7 @@ export default function ATSFriendly({ data, style }: Props) {
             CORE COMPETENCIES
           </h2>
           {skills.map((skillGroup, idx) => (
-            <div key={idx} className="mb-2">
+            <div key={`skills-${idx}`} className="mb-2">
               <span className="font-bold">{skillGroup.category}: </span>
               <span>{skillGroup.items.join(" • ")}</span>
             </div>
@@ -107,7 +107,7 @@ export default function ATSFriendly({ data, style }: Props) {
                 )}
                 <ul className="list-none space-y-1 ml-0">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="flex">
+                    <li key={`description-${idx}`} className="flex">
                       <span className="mr-2">•</span>
                       <span>{desc}</span>
                     </li>
@@ -176,7 +176,7 @@ export default function ATSFriendly({ data, style }: Props) {
           </h2>
           <div className="space-y-2">
             {awards.map((award, idx) => (
-              <div key={idx}>
+              <div key={`awards-${idx}`}>
                 <span className="font-bold">{award.title}</span> -{" "}
                 {award.issuer}, {award.date}
               </div>

@@ -133,7 +133,7 @@ export default function CreativeIllustrated({ data, style }: Props) {
                     </div>
                     <ul className="space-y-2">
                       {exp.description.map((desc, descIdx) => (
-                        <li key={descIdx} className="flex items-start gap-3">
+                        <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
                           <span className="text-xl" style={{ color: colors.accent }}>✓</span>
                           <span className="leading-relaxed">{desc}</span>
                         </li>
@@ -196,7 +196,7 @@ export default function CreativeIllustrated({ data, style }: Props) {
               </div>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <h4 className="font-bold mb-3 flex items-center gap-2">
                       <span className="text-xl">🔹</span>
                       {skillGroup.category}
@@ -204,7 +204,7 @@ export default function CreativeIllustrated({ data, style }: Props) {
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-4 py-2 rounded-full font-medium"
                           style={{
                             backgroundColor: `${colors.primary}15`,

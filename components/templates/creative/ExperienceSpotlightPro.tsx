@@ -231,7 +231,7 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                           <div className="grid grid-cols-1 gap-4">
                             {exp.description.map((desc, descIdx) => (
                               <div
-                                key={descIdx}
+                                key={`${exp.id}-desc-${descIdx}`}
                                 className="flex items-start gap-4 p-5 rounded-xl bg-white shadow-md hover:shadow-lg transition-shadow group/item"
                               >
                                 {/* Achievement Number Badge */}
@@ -377,7 +377,7 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
               </h3>
               <div className="space-y-3">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`skills-${idx}`}>
                     <h4 className="font-bold text-sm mb-2">{skillGroup.category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.slice(0, 4).map((skill, skillIdx) => (

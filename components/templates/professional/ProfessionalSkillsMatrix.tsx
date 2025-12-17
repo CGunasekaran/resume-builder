@@ -177,7 +177,7 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
                 </p>
                 <ul className="space-y-1 text-sm">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
+                    <li key={`description-${idx}`} className="flex items-start gap-2">
                       <span style={{ color: colors.accent }}>▸</span>
                       <span>{desc}</span>
                     </li>

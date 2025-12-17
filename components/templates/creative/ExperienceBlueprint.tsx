@@ -125,7 +125,7 @@ export default function ExperienceBlueprint({ data, style }: Props) {
                     
                     <div className="space-y-4">
                       {exp.description.map((desc, descIdx) => (
-                        <div key={descIdx} className="grid grid-cols-12 gap-4">
+                        <div key={`${exp.id}-desc-${descIdx}`} className="grid grid-cols-12 gap-4">
                           {/* Spec Number */}
                           <div className="col-span-1">
                             <div
@@ -198,12 +198,12 @@ export default function ExperienceBlueprint({ data, style }: Props) {
               <h3 className="text-xl font-bold mb-4">SKILLS</h3>
               <div className="space-y-3">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <div className="text-xs opacity-70 mb-1">CAT-{idx + 1}: {skillGroup.category}</div>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-2 py-1 border border-white text-xs"
                         >
                           {skill}

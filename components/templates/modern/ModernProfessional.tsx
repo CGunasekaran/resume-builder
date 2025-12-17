@@ -128,7 +128,7 @@ export default function ModernProfessional({ data, style }: Props) {
                 >
                   {exp.description.map((desc, idx) => (
                     <li
-                      key={idx}
+                      key={`description-${idx}`}
                       className="leading-relaxed"
                       style={{
                         color: colors.text,
@@ -190,7 +190,7 @@ export default function ModernProfessional({ data, style }: Props) {
           </h3>
           <div className="space-y-2">
             {skills.map((skillGroup, idx) => (
-              <div key={idx}>
+              <div key={`skills-${idx}`}>
                 <span className="font-semibold">{skillGroup.category}: </span>
                 <span>{skillGroup.items.join(", ")}</span>
               </div>
@@ -230,7 +230,7 @@ export default function ModernProfessional({ data, style }: Props) {
           </h3>
           <ul className="space-y-2">
             {awards.map((award, idx) => (
-              <li key={idx}>
+              <li key={`awards-${idx}`}>
                 <span className="font-semibold">{award.title}</span> -{" "}
                 {award.issuer} ({award.date})
               </li>
@@ -251,7 +251,7 @@ export default function ModernProfessional({ data, style }: Props) {
           <div className="flex flex-wrap gap-2">
             {hobbies.map((hobby, idx) => (
               <span
-                key={idx}
+                key={`hobbies-${idx}`}
                 className="inline-flex items-center px-3 py-1 rounded-full text-sm border"
                 style={{ borderColor: colors.primary, color: colors.primary }}
               >

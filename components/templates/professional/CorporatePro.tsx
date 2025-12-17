@@ -200,7 +200,7 @@ export default function CorporatePro({ data, style }: Props) {
                   </div>
                   <ul className="space-y-1 ml-5 list-disc">
                     {exp.description.map((desc, idx) => (
-                      <li key={idx} className="text-sm leading-relaxed">
+                      <li key={`description-${idx}`} className="text-sm leading-relaxed">
                         {desc}
                       </li>
                     ))}
@@ -295,7 +295,7 @@ export default function CorporatePro({ data, style }: Props) {
               </div>
               <div className="space-y-3">
                 {awards.map((award, idx) => (
-                  <div key={idx}>
+                  <div key={`awards-${idx}`}>
                     <h4 className="font-semibold text-sm">{award.title}</h4>
                     <p
                       className="text-sm"
@@ -327,7 +327,7 @@ export default function CorporatePro({ data, style }: Props) {
               <div className="flex flex-wrap gap-2">
                 {hobbies.map((hobby, idx) => (
                   <span
-                    key={idx}
+                    key={`hobbies-${idx}`}
                     className="px-3 py-1 rounded border text-sm"
                     style={{
                       borderColor: corporateColors.primary,

@@ -142,7 +142,7 @@ export default function GradientModern({ data, style }: Props) {
                       </p>
                       <ul className="space-y-1 text-sm">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={descIdx} className="flex gap-2">
+                          <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-2">
                             <span style={{ color: colors.accent }}>●</span>
                             <span>{desc}</span>
                           </li>
@@ -172,13 +172,13 @@ export default function GradientModern({ data, style }: Props) {
                 </h3>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`experience-${idx}`}>
                       <h4 className="font-bold text-sm mb-3">
                         {skillGroup.category}
                       </h4>
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, skillIdx) => (
-                          <div key={skillIdx}>
+                          <div key={skill}>
                             <div className="text-xs mb-1">{skill}</div>
                             <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                               <div

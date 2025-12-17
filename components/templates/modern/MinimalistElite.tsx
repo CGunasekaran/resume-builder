@@ -129,7 +129,7 @@ export default function MinimalistElite({ data, style }: Props) {
                       <ul className="space-y-2">
                         {exp.description.map((desc, idx) => (
                           <li
-                            key={idx}
+                            key={`description-${idx}`}
                             className="text-sm leading-relaxed pl-4 relative"
                             style={{ color: colors.secondary }}
                           >
@@ -173,7 +173,7 @@ export default function MinimalistElite({ data, style }: Props) {
                       <div className="flex flex-wrap gap-2">
                         {project.technologies.map((tech, idx) => (
                           <span
-                            key={idx}
+                            key={`technologies-${idx}`}
                             className="text-xs px-0 py-0"
                             style={{ color: colors.primary }}
                           >
@@ -202,7 +202,7 @@ export default function MinimalistElite({ data, style }: Props) {
                 </h2>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`skills-${idx}`}>
                       <h3
                         className="text-xs font-semibold mb-2"
                         style={{ color: colors.text }}
@@ -212,7 +212,7 @@ export default function MinimalistElite({ data, style }: Props) {
                       <div className="space-y-1">
                         {skillGroup.items.map((skill, skillIdx) => (
                           <div
-                            key={skillIdx}
+                            key={skill}
                             className="text-sm"
                             style={{ color: colors.secondary }}
                           >
@@ -317,7 +317,7 @@ export default function MinimalistElite({ data, style }: Props) {
                 </h2>
                 <div className="space-y-3">
                   {awards.map((award, idx) => (
-                    <div key={idx}>
+                    <div key={`awards-${idx}`}>
                       <h3 className="font-semibold text-sm mb-1">
                         {award.title}
                       </h3>
@@ -351,7 +351,7 @@ export default function MinimalistElite({ data, style }: Props) {
                 <div className="flex flex-wrap gap-1">
                   {hobbies.map((hobby, idx) => (
                     <span
-                      key={idx}
+                      key={`hobbies-${idx}`}
                       className="text-xs px-2 py-1 rounded"
                       style={{
                         backgroundColor: `${colors.primary}10`,

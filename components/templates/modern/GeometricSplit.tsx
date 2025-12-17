@@ -191,7 +191,7 @@ export default function GeometricSplit({ data, style }: Props) {
 
                 <div className="space-y-5 pl-2">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`skills-${idx}`}>
                       <h4 className="font-bold text-sm mb-3 flex items-center gap-2">
                         <div
                           className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-black"
@@ -207,7 +207,7 @@ export default function GeometricSplit({ data, style }: Props) {
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, skillIdx) => (
                           <div
-                            key={skillIdx}
+                            key={skill}
                             className="flex items-center gap-2"
                           >
                             <div className="flex-1">
@@ -421,7 +421,7 @@ export default function GeometricSplit({ data, style }: Props) {
 
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={descIdx} className="flex items-start gap-3">
+                          <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
                             {/* Geometric bullet */}
                             <div
                               className="mt-2 w-2 h-2 flex-shrink-0 transform rotate-45"

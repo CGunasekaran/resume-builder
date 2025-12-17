@@ -147,7 +147,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
                   {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
                 </Text>
                 {exp.description.map((desc, idx) => (
-                  <Text key={idx} style={styles.bulletPoint}>
+                  <Text key={`description-${idx}`} style={styles.bulletPoint}>
                     • {desc}
                   </Text>
                 ))}
@@ -177,7 +177,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Skills</Text>
             {skills.map((skillGroup, idx) => (
-              <View key={idx} style={styles.skillCategory}>
+              <View key={`skills-${idx}`} style={styles.skillCategory}>
                 <Text style={styles.skillCategoryName}>
                   {skillGroup.category}:
                 </Text>

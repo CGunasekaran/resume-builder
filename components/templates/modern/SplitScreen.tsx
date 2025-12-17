@@ -91,13 +91,13 @@ export default function SplitScreen({ data, style }: Props) {
             </h3>
             <div className="space-y-4">
               {skills.map((skillGroup, idx) => (
-                <div key={idx}>
+                <div key={`skills-${idx}`}>
                   <h4 className="font-bold mb-2 text-sm">
                     {skillGroup.category}
                   </h4>
                   <div className="space-y-2">
                     {skillGroup.items.map((skill, skillIdx) => (
-                      <div key={skillIdx} className="flex items-center gap-2">
+                      <div key={skill} className="flex items-center gap-2">
                         <div className="flex-1">
                           <div className="text-sm mb-1">{skill}</div>
                           <div className="h-1 bg-white bg-opacity-20 rounded-full overflow-hidden">
@@ -181,7 +181,7 @@ export default function SplitScreen({ data, style }: Props) {
                   </div>
                   <ul className="space-y-1.5 text-sm">
                     {exp.description.map((desc, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
+                      <li key={`description-${idx}`} className="flex items-start gap-2">
                         <span
                           className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0"
                           style={{ backgroundColor: colors.primary }}

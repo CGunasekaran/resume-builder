@@ -87,7 +87,7 @@ export default function ProfessionalCleanSingle({ data, style }: Props) {
                 </p>
                 <ul className="space-y-2">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
+                    <li key={`description-${idx}`} className="flex items-start gap-3">
                       <span className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: colors.primary }} />
                       <span className="leading-relaxed">{desc}</span>
                     </li>

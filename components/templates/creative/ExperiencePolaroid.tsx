@@ -171,7 +171,7 @@ export default function ExperiencePolaroid({ data, style }: Props) {
                   <div className="space-y-4">
                     {exp.description.map((desc, descIdx) => (
                       <div
-                        key={descIdx}
+                        key={`${exp.id}-desc-${descIdx}`}
                         className="flex items-start gap-4 p-4 rounded-lg hover:shadow-md transition-shadow"
                         style={{ backgroundColor: `${colors.primary}05` }}
                       >
@@ -248,7 +248,7 @@ export default function ExperiencePolaroid({ data, style }: Props) {
               <div className="flex flex-wrap gap-2" style={{ fontFamily: 'Arial, sans-serif' }}>
                 {skills.flatMap(s => s.items).map((skill, idx) => (
                   <span
-                    key={idx}
+                    key={`experience-${idx}`}
                     className="px-3 py-1 bg-white rounded-full shadow-sm text-sm font-medium"
                     style={{ color: colors.primary }}
                   >

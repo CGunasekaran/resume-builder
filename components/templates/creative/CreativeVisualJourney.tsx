@@ -124,7 +124,7 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                       <div className="grid grid-cols-1 gap-4">
                         {exp.description.map((desc, descIdx) => (
                           <div
-                            key={descIdx}
+                            key={`${exp.id}-desc-${descIdx}`}
                             className="flex items-start gap-4 p-5 rounded-2xl hover:shadow-md transition-shadow"
                             style={{
                               backgroundColor: `${colors.primary}05`,
@@ -201,12 +201,12 @@ export default function CreativeVisualJourney({ data, style }: Props) {
               </h3>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`experience-${idx}`}>
                     <h4 className="font-bold mb-3 text-lg">{skillGroup.category}</h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
-                          key={skillIdx}
+                          key={skill}
                           className="px-4 py-2 rounded-xl font-medium"
                           style={{
                             backgroundColor: `${colors.primary}15`,

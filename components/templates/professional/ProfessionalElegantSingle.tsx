@@ -67,7 +67,7 @@ export default function ProfessionalElegantSingle({ data, style }: Props) {
                 </p>
                 <ul className="space-y-2 text-left max-w-3xl mx-auto">
                   {exp.description.map((desc, idx) => (
-                    <li key={idx} className="leading-relaxed">
+                    <li key={`description-${idx}`} className="leading-relaxed">
                       • {desc}
                     </li>
                   ))}
@@ -111,7 +111,7 @@ export default function ProfessionalElegantSingle({ data, style }: Props) {
           </h3>
           <div className="space-y-4">
             {skills.map((skillGroup, idx) => (
-              <div key={idx} className="text-center">
+              <div key={`skills-${idx}`} className="text-center">
                 <h4 className="font-bold mb-2">{skillGroup.category}</h4>
                 <p className="text-sm" style={{ color: colors.secondary }}>
                   {skillGroup.items.join(' • ')}

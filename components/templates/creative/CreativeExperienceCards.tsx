@@ -150,7 +150,7 @@ export default function CreativeExperienceCards({ data, style }: Props) {
                     <div className="space-y-3">
                       {exp.description.map((desc, descIdx) => (
                         <div
-                          key={descIdx}
+                          key={`${exp.id}-desc-${descIdx}`}
                           className="flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors"
                         >
                           <div
@@ -247,7 +247,7 @@ export default function CreativeExperienceCards({ data, style }: Props) {
             </h3>
             <div className="space-y-3">
               {skills.map((skillGroup, idx) => (
-                <div key={idx} className="bg-white p-4 rounded-xl shadow-sm">
+                <div key={`experience-${idx}`} className="bg-white p-4 rounded-xl shadow-sm">
                   <h4 className="font-bold text-sm mb-2">{skillGroup.category}</h4>
                   <div className="flex flex-wrap gap-1">
                     {skillGroup.items.slice(0, 4).map((skill, skillIdx) => (

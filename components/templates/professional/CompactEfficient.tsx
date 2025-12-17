@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -60,18 +60,22 @@ export default function CompactEfficient({ data, style }: Props) {
           {/* Skills */}
           {skills.length > 0 && (
             <section>
-              <ContrastText backgroundColor={colors.primary} as="h3" className="text-sm font-bold uppercase mb-2 pb-1 border-b">
+              <ContrastText
+                backgroundColor={colors.primary}
+                as="h3"
+                className="text-sm font-bold uppercase mb-2 pb-1 border-b"
+              >
                 Skills
               </ContrastText>
               <div className="space-y-2">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx}>
+                  <div key={`skills-${idx}`}>
                     <h4 className="font-bold text-xs mb-1">
                       {skillGroup.category}
                     </h4>
                     <div className="text-xs space-y-0.5">
                       {skillGroup.items.map((skill, skillIdx) => (
-                        <div key={skillIdx}>• {skill}</div>
+                        <div key={skill}>• {skill}</div>
                       ))}
                     </div>
                   </div>
@@ -139,7 +143,7 @@ export default function CompactEfficient({ data, style }: Props) {
               </h3>
               <div className="space-y-2 text-xs">
                 {awards.map((award, idx) => (
-                  <div key={idx}>
+                  <div key={`awards-${idx}`}>
                     <div className="font-bold">{award.title}</div>
                     <div style={{ color: colors.secondary }}>
                       {award.issuer} • {award.date}
@@ -161,7 +165,10 @@ export default function CompactEfficient({ data, style }: Props) {
               </h3>
               <div className="flex flex-wrap gap-1 text-xs">
                 {hobbies.map((hobby, idx) => (
-                  <ContrastText backgroundColor={colors.primary} className="px-2 py-1 rounded">
+                  <ContrastText
+                    backgroundColor={colors.primary}
+                    className="px-2 py-1 rounded"
+                  >
                     {hobby}
                   </ContrastText>
                 ))}
@@ -215,7 +222,7 @@ export default function CompactEfficient({ data, style }: Props) {
                     </div>
                     <ul className="text-xs space-y-0.5 ml-3">
                       {exp.description.map((desc, idx) => (
-                        <li key={idx} className="list-disc">
+                        <li key={`${exp.id}-desc-${idx}`} className="list-disc">
                           {desc}
                         </li>
                       ))}

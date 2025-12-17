@@ -238,7 +238,7 @@ export default function InfographicStyle({ data, style }: Props) {
                           <ul className="space-y-1 text-sm">
                             {exp.description.map((desc, descIdx) => (
                               <li
-                                key={descIdx}
+                                key={`${exp.id}-desc-${descIdx}`}
                                 className="flex items-start gap-2"
                               >
                                 <span style={{ color: colors.accent }}>●</span>
@@ -268,7 +268,7 @@ export default function InfographicStyle({ data, style }: Props) {
                 </h3>
                 <div className="space-y-4">
                   {skills.map((skillGroup, idx) => (
-                    <div key={idx}>
+                    <div key={`experience-${idx}`}>
                       <h4
                         className="text-xs font-bold uppercase mb-2 px-2 py-1 inline-block rounded"
                         style={{
@@ -280,7 +280,7 @@ export default function InfographicStyle({ data, style }: Props) {
                       </h4>
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, skillIdx) => (
-                          <div key={skillIdx}>
+                          <div key={skill}>
                             <div className="text-xs mb-1">{skill}</div>
                             <div
                               className="h-1.5 rounded-full overflow-hidden"

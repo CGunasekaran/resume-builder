@@ -136,7 +136,7 @@ export default function ModernTechStack({ data, style }: Props) {
                     </div>
                     <div className="pl-4">
                       {exp.description.map((desc, descIdx) => (
-                        <div key={descIdx}>
+                        <div key={`${exp.id}-desc-${descIdx}`}>
                           <span className="text-green-400">'{desc}'</span>
                           {descIdx < exp.description.length - 1 ? "," : ""}
                         </div>
@@ -162,13 +162,13 @@ export default function ModernTechStack({ data, style }: Props) {
             <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
               <div className="space-y-3">
                 {skills.map((skillGroup, idx) => (
-                  <div key={idx} className="text-sm">
+                  <div key={`experience-${idx}`} className="text-sm">
                     <div style={{ color: colors.accent }}>
                       {skillGroup.category}:
                     </div>
                     <div className="pl-4">
                       {skillGroup.items.map((skill, skillIdx) => (
-                        <div key={skillIdx}>
+                        <div key={skill}>
                           - <span className="text-green-400">{skill}</span>
                         </div>
                       ))}
