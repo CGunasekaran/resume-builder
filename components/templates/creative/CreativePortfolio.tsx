@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { getComplementaryColors } from "@/lib/utils/colorUtils";
 
 interface Props {
   data: ResumeData;
@@ -17,6 +18,9 @@ export default function CreativePortfolio({ data, style }: Props) {
     hobbies,
   } = data;
   const { colors, fontSize, fontFamily } = style;
+  
+  // Get high contrast colors for better readability
+  const gradientColors = getComplementaryColors(colors.primary);
 
   return (
     <div
@@ -32,7 +36,7 @@ export default function CreativePortfolio({ data, style }: Props) {
         className="relative p-12 pb-16"
         style={{
           background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.accent} 100%)`,
-          color: "#ffffff",
+          color: gradientColors.text,
         }}
       >
         <div className="relative z-10">

@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { getHighContrastTextColor, getComplementaryColors } from "@/lib/utils/colorUtils";
 
 interface Props {
   data: ResumeData;
@@ -16,6 +17,10 @@ export default function ArtisticBold({ data, style }: Props) {
     hobbies,
   } = data;
   const { colors, fontSize, fontFamily } = style;
+  
+  // Get high contrast colors for better readability
+  const headerColors = getComplementaryColors(colors.primary);
+  const accentColors = getComplementaryColors(colors.accent);
 
   return (
     <div
@@ -38,11 +43,20 @@ export default function ArtisticBold({ data, style }: Props) {
         />
 
         <div className="relative z-10">
-          <div className="text-white mb-8">
+          <div className="mb-8" style={{ color: headerColors.text }}>
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-3 h-3 rounded-full bg-white" />
-              <div className="w-3 h-3 rounded-full bg-white opacity-70" />
-              <div className="w-3 h-3 rounded-full bg-white opacity-40" />
+              <div 
+                className="w-3 h-3 rounded-full" 
+                style={{ backgroundColor: headerColors.text }} 
+              />
+              <div 
+                className="w-3 h-3 rounded-full opacity-70" 
+                style={{ backgroundColor: headerColors.text }} 
+              />
+              <div 
+                className="w-3 h-3 rounded-full opacity-40" 
+                style={{ backgroundColor: headerColors.text }} 
+              />
             </div>
 
             <h1 className="text-7xl font-black mb-4 leading-none">
@@ -54,7 +68,10 @@ export default function ArtisticBold({ data, style }: Props) {
 
             <div
               className="inline-block px-6 py-3 text-2xl font-bold"
-              style={{ backgroundColor: colors.accent }}
+              style={{ 
+                backgroundColor: colors.accent,
+                color: accentColors.text
+              }}
             >
               {personalInfo.title}
             </div>
@@ -68,8 +85,11 @@ export default function ArtisticBold({ data, style }: Props) {
           {personalInfo.email && (
             <div className="flex items-center gap-3">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
-                style={{ backgroundColor: colors.accent }}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
+                style={{ 
+                  backgroundColor: colors.accent,
+                  color: accentColors.text
+                }}
               >
                 @
               </div>
@@ -87,8 +107,11 @@ export default function ArtisticBold({ data, style }: Props) {
           {personalInfo.phone && (
             <div className="flex items-center gap-3">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
-                style={{ backgroundColor: colors.primary }}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
+                style={{ 
+                  backgroundColor: colors.primary,
+                  color: headerColors.text
+                }}
               >
                 ☎
               </div>
@@ -106,8 +129,11 @@ export default function ArtisticBold({ data, style }: Props) {
           {personalInfo.location && (
             <div className="flex items-center gap-3">
               <div
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white text-xl"
-                style={{ backgroundColor: colors.accent }}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-xl"
+                style={{ 
+                  backgroundColor: colors.accent,
+                  color: accentColors.text
+                }}
               >
                 📍
               </div>

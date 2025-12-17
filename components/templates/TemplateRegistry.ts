@@ -9,6 +9,8 @@ import SplitScreen from "./modern/SplitScreen";
 import ColorBlockResume from "./modern/ColorBlockResume";
 import TechMinimal from "./modern/TechMinimal";
 import GradientModern from "./modern/GradientModern";
+import GeometricSplit from "./modern/GeometricSplit";
+import AsymmetricGeometric from "./modern/AsymmetricGeometric";
 
 // Creative Templates
 import CreativePortfolio from "./creative/CreativePortfolio";
@@ -207,6 +209,24 @@ export const TEMPLATES: TemplateInfo[] = [
     description: "Tell your career story visually",
     bestFor: ["Creative", "Marketing", "Brand"],
     features: ["Storytelling", "Visual", "Engaging"],
+  },
+  {
+    id: "geometric-split",
+    name: "Geometric Split",
+    category: "modern",
+    component: GeometricSplit,
+    description: "Bold geometric shapes with dramatic split-screen design",
+    bestFor: ["Creative Tech", "Design", "Modern Startups", "Innovation"],
+    features: ["Geometric Shapes", "Split Screen", "Visual Impact", "Modern"],
+  },
+  {
+    id: "asymmetric-geometric",
+    name: "Asymmetric Geometric",
+    category: "modern",
+    component: AsymmetricGeometric,
+    description: "Diagonal split with floating geometric elements",
+    bestFor: ["Creative", "Tech", "Design", "Architecture"],
+    features: ["Asymmetric", "Geometric", "Diagonal", "Bold"],
   },
 ];
 

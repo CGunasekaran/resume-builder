@@ -84,10 +84,10 @@ export default function TemplateSelector() {
             </div>
 
             <div className="text-left">
-              <h4 className="font-bold text-base text-gray-200 mb-2 group-hover:text-white transition-colors">
+              <h4 className="font-bold text-base text-white mb-2 transition-colors">
                 {template.name}
               </h4>
-              <p className="text-sm text-gray-400 mb-3 leading-relaxed group-hover:text-gray-300 transition-colors">
+              <p className="text-sm text-gray-200 mb-3 leading-relaxed group-hover:text-gray-100 transition-colors">
                 {template.description}
               </p>
 
@@ -99,7 +99,7 @@ export default function TemplateSelector() {
                       className={`text-xs px-3 py-1 rounded-full font-medium transition-all ${
                         styleConfig.templateId === template.id
                           ? "bg-white/20 text-white border border-white/30"
-                          : "bg-white/10 text-gray-300 border border-white/20 group-hover:bg-white/15 group-hover:text-white"
+                          : "bg-white/10 text-gray-100 border border-white/20 group-hover:bg-white/15 group-hover:text-white"
                       }`}
                     >
                       {tag}

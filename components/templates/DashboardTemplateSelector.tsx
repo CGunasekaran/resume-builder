@@ -32,7 +32,7 @@ export default function DashboardTemplateSelector() {
   return (
     <div className="w-full">
       <div className="mb-6">
-        <h3 className="text-xl font-bold text-gray-200 mb-4">
+        <h3 className="text-xl font-bold text-white mb-4">
           Quick Template Selection
         </h3>
         <div className="flex gap-2 flex-wrap">
@@ -43,7 +43,7 @@ export default function DashboardTemplateSelector() {
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
                 selectedCategory === category
                   ? "bg-gradient-to-r from-purple-600 to-blue-600 text-white shadow-lg"
-                  : "bg-white/10 backdrop-blur-sm border border-white/20 text-gray-300 hover:bg-white/20 hover:text-white"
+                  : "bg-white/10 backdrop-blur-sm border border-white/20 text-gray-100 hover:bg-white/20 hover:text-white"
               }`}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -72,10 +72,10 @@ export default function DashboardTemplateSelector() {
             </div>
 
             <div className="text-left">
-              <h4 className="font-bold text-sm text-gray-200 mb-2 group-hover:text-white transition-colors">
+              <h4 className="font-bold text-sm text-white mb-2 transition-colors">
                 {template.name}
               </h4>
-              <p className="text-xs text-gray-400 mb-3 leading-relaxed group-hover:text-gray-300 transition-colors line-clamp-2">
+              <p className="text-xs text-gray-200 mb-3 leading-relaxed group-hover:text-gray-100 transition-colors line-clamp-2">
                 {template.description}
               </p>
 
@@ -83,7 +83,7 @@ export default function DashboardTemplateSelector() {
                 {template.bestFor.slice(0, 2).map((tag, idx) => (
                   <span
                     key={idx}
-                    className="text-xs px-2 py-1 rounded-full font-medium bg-white/10 text-gray-300 border border-white/20 group-hover:bg-white/15 group-hover:text-white transition-all"
+                    className="text-xs px-2 py-1 rounded-full font-medium bg-white/10 text-gray-100 border border-white/20 group-hover:bg-white/15 group-hover:text-white transition-all"
                   >
                     {tag}
                   </span>
