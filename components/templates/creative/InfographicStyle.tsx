@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -34,7 +35,7 @@ export default function InfographicStyle({ data, style }: Props) {
         {/* Header with Circle Avatar */}
         <header className="flex items-start gap-8 mb-10">
           <div
-            className="w-32 h-32 rounded-full flex items-center justify-center text-4xl font-black text-white flex-shrink-0"
+            className="w-32 h-32 rounded-full flex items-center justify-center text-4xl font-black flex-shrink-0"
             style={{
               background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`,
             }}
@@ -202,7 +203,7 @@ export default function InfographicStyle({ data, style }: Props) {
                         {/* Year Badge */}
                         <div className="flex-shrink-0">
                           <div
-                            className="w-16 h-16 rounded-full flex flex-col items-center justify-center text-white font-bold border-4 border-white shadow-lg"
+                            className="w-16 h-16 rounded-full flex flex-col items-center justify-center font-bold border-4 border-white shadow-lg"
                             style={{ backgroundColor: colors.primary }}
                           >
                             <div className="text-xs">20</div>
@@ -230,7 +231,7 @@ export default function InfographicStyle({ data, style }: Props) {
                               </p>
                             </div>
                             <span
-                              className="px-3 py-1 rounded-full text-xs font-bold text-white"
+                              className="px-3 py-1 rounded-full text-xs font-bold"
                               style={{ backgroundColor: colors.accent }}
                             >
                               {exp.startDate} -{" "}

@@ -1,5 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { format } from "date-fns";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;

@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -24,7 +25,7 @@ export default function GradientModern({ data, style }: Props) {
     >
       {/* Gradient Header */}
       <header
-        className="p-12 text-white relative overflow-hidden"
+        className="p-12 relative overflow-hidden"
         style={{
           background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.accent} 100%)`,
         }}

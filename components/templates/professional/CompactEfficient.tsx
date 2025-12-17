@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -165,7 +166,7 @@ export default function CompactEfficient({ data, style }: Props) {
                 {hobbies.map((hobby, idx) => (
                   <span
                     key={idx}
-                    className="px-2 py-1 rounded text-white"
+                    className="px-2 py-1 rounded"
                     style={{ backgroundColor: colors.primary }}
                   >
                     {hobby}

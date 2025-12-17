@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -44,7 +45,7 @@ export default function VisualStoryteller({ data, style }: Props) {
         <div className="flex items-start gap-6">
           {/* Large initial letter */}
           <div
-            className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black text-white"
+            className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black"
             style={{ backgroundColor: colors.primary }}
           >
             {personalInfo.name.charAt(0)}
@@ -126,7 +127,7 @@ export default function VisualStoryteller({ data, style }: Props) {
                   {/* Visual timeline */}
                   <div className="flex flex-col items-center">
                     <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center text-white font-bold shadow-lg"
+                      className="w-16 h-16 rounded-full flex items-center justify-center font-bold shadow-lg"
                       style={{
                         backgroundColor:
                           idx % 2 === 0 ? colors.primary : colors.accent,
@@ -161,7 +162,7 @@ export default function VisualStoryteller({ data, style }: Props) {
                           </p>
                         </div>
                         <span
-                          className="px-4 py-2 rounded-full text-sm font-bold text-white"
+                          className="px-4 py-2 rounded-full text-sm font-bold"
                           style={{ backgroundColor: colors.accent }}
                         >
                           {exp.startDate} - {exp.current ? "Now" : exp.endDate}

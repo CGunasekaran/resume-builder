@@ -1,4 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { getComplementaryColors } from "@/lib/utils/colorUtils";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -18,6 +20,9 @@ export default function CreativePortfolio({ data, style }: Props) {
   } = data;
   const { colors, fontSize, fontFamily } = style;
 
+  // Get high contrast colors for better readability
+  const gradientColors = getComplementaryColors(colors.primary);
+
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
@@ -32,7 +37,7 @@ export default function CreativePortfolio({ data, style }: Props) {
         className="relative p-12 pb-16"
         style={{
           background: `linear-gradient(135deg, ${colors.primary} 0%, ${colors.accent} 100%)`,
-          color: "#ffffff",
+          color: gradientColors.text,
         }}
       >
         <div className="relative z-10">
@@ -446,7 +451,7 @@ export default function CreativePortfolio({ data, style }: Props) {
                   {hobbies.map((hobby, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-2 rounded-full text-sm text-white"
+                      className="px-3 py-2 rounded-full text-sm"
                       style={{ backgroundColor: colors.accent }}
                     >
                       {hobby}

@@ -1,4 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { getComplementaryColors } from "@/lib/utils/colorUtils";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -16,6 +18,10 @@ export default function BoldGeometric({ data, style }: Props) {
     hobbies,
   } = data;
   const { colors, fontSize, fontFamily } = style;
+
+  // Get high contrast colors for better readability
+  const primaryColors = getComplementaryColors(colors.primary);
+  const accentColors = getComplementaryColors(colors.accent);
 
   return (
     <div
@@ -39,7 +45,10 @@ export default function BoldGeometric({ data, style }: Props) {
           }}
         />
 
-        <div className="relative z-10 px-12 pt-12 text-white">
+        <div
+          className="relative z-10 px-12 pt-12"
+          style={{ color: primaryColors.text }}
+        >
           <h1 className="font-black text-4xl mb-2 tracking-tight">
             {personalInfo.name}
           </h1>
@@ -121,7 +130,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section>
                 <div className="flex items-center gap-3 mb-6">
                   <div
-                    className="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-12 h-12 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.primary }}
                   >
                     💼
@@ -176,7 +185,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section>
                 <div className="flex items-center gap-2 mb-4">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.accent }}
                   >
                     ⚡
@@ -220,7 +229,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.accent }}
                   >
                     🎓
@@ -259,7 +268,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.accent }}
                   >
                     📜
@@ -298,7 +307,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section className="mb-8">
                 <div className="flex items-center gap-2 mb-4">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.accent }}
                   >
                     🏆
@@ -337,7 +346,7 @@ export default function BoldGeometric({ data, style }: Props) {
               <section>
                 <div className="flex items-center gap-2 mb-4">
                   <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-white"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
                     style={{ backgroundColor: colors.accent }}
                   >
                     🎨

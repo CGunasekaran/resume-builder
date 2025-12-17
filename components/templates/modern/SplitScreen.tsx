@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -24,7 +25,7 @@ export default function SplitScreen({ data, style }: Props) {
     >
       {/* Left Half - Dark */}
       <div
-        className="w-1/2 p-12 text-white"
+        className="w-1/2 p-12"
         style={{ backgroundColor: colors.primary }}
       >
         {/* Profile */}

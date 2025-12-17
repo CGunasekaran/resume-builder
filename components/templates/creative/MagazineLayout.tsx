@@ -1,4 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
 
 interface Props {
   data: ResumeData;
@@ -53,7 +54,7 @@ export default function MagazineLayout({ data, style }: Props) {
               {personalInfo.name.split(" ").slice(1).join(" ")}
             </h1>
             <div
-              className="inline-block px-4 py-2 text-white font-bold"
+              className="inline-block px-4 py-2 font-bold"
               style={{ backgroundColor: colors.primary }}
             >
               {personalInfo.title}
@@ -113,7 +114,7 @@ export default function MagazineLayout({ data, style }: Props) {
                     <article key={exp.id}>
                       {/* Article number */}
                       <div
-                        className="inline-block w-12 h-12 rounded-full flex items-center justify-center font-black text-xl text-white mb-3"
+                        className="inline-block w-12 h-12 rounded-full flex items-center justify-center font-black text-xl mb-3"
                         style={{ backgroundColor: colors.accent }}
                       >
                         {String(idx + 1).padStart(2, "0")}
