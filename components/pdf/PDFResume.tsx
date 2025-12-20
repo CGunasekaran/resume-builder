@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Document,
   Page,
@@ -6,35 +6,35 @@ import {
   View,
   StyleSheet,
   Font,
-} from '@react-pdf/renderer';
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
+} from "@react-pdf/renderer";
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
 
 // Register custom fonts with fallbacks for better PDF rendering
 Font.register({
-  family: 'Inter',
+  family: "Inter",
   fonts: [
-    { 
-      src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2',
-      fontWeight: 'normal'
+    {
+      src: "https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2",
+      fontWeight: "normal",
     },
-    { 
-      src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiA.woff2', 
-      fontWeight: 'bold'
+    {
+      src: "https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiA.woff2",
+      fontWeight: "bold",
     },
   ],
 });
 
 // Fallback font registration
 Font.register({
-  family: 'Roboto',
+  family: "Roboto",
   fonts: [
-    { 
-      src: 'https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2',
-      fontWeight: 'normal'
+    {
+      src: "https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2",
+      fontWeight: "normal",
     },
-    { 
-      src: 'https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlfBBc4AMP6lQ.woff2', 
-      fontWeight: 'bold'
+    {
+      src: "https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlfBBc4AMP6lQ.woff2",
+      fontWeight: "bold",
     },
   ],
 });
@@ -49,9 +49,9 @@ interface Props {
 const createStyles = (styleConfig: StyleConfig) =>
   StyleSheet.create({
     page: {
-      backgroundColor: styleConfig.colors.background || '#ffffff',
+      backgroundColor: styleConfig.colors.background || "#ffffff",
       padding: 40,
-      fontFamily: 'Inter, Roboto, Helvetica, Arial',
+      fontFamily: "Inter, Roboto, Helvetica, Arial",
       lineHeight: 1.6,
     },
     header: {
@@ -62,7 +62,7 @@ const createStyles = (styleConfig: StyleConfig) =>
     },
     name: {
       fontSize: Math.max(styleConfig.fontSize.name, 24),
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: styleConfig.colors.primary,
       marginBottom: 10,
       lineHeight: 1.2,
@@ -73,9 +73,8 @@ const createStyles = (styleConfig: StyleConfig) =>
       marginBottom: 14,
       lineHeight: 1.3,
     },
-    },
     contactRow: {
-      flexDirection: 'row',
+      flexDirection: "row",
       gap: 18,
       fontSize: 11,
       color: styleConfig.colors.text,
@@ -86,9 +85,9 @@ const createStyles = (styleConfig: StyleConfig) =>
     },
     sectionTitle: {
       fontSize: Math.max(styleConfig.fontSize.heading, 14),
-      fontWeight: 'bold',
+      fontWeight: "bold",
       color: styleConfig.colors.primary,
-      textTransform: 'uppercase',
+      textTransform: "uppercase",
       marginBottom: 14,
       letterSpacing: 0.5,
       lineHeight: 1.3,
@@ -98,7 +97,7 @@ const createStyles = (styleConfig: StyleConfig) =>
     },
     jobTitle: {
       fontSize: Math.max(styleConfig.fontSize.subheading, 14),
-      fontWeight: 'bold',
+      fontWeight: "bold",
       marginBottom: 6,
       lineHeight: 1.3,
     },
@@ -127,7 +126,7 @@ const createStyles = (styleConfig: StyleConfig) =>
     },
     skillCategoryName: {
       fontSize: 12,
-      fontWeight: 'bold',
+      fontWeight: "bold",
       marginBottom: 6,
       lineHeight: 1.3,
     },
@@ -135,6 +134,11 @@ const createStyles = (styleConfig: StyleConfig) =>
       fontSize: 11,
       color: styleConfig.colors.secondary,
       lineHeight: 1.4,
+    },
+    summaryText: {
+      fontSize: 12,
+      lineHeight: 1.7,
+      color: styleConfig.colors.text,
     },
   });
 
@@ -162,9 +166,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
         {personalInfo.summary && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Professional Summary</Text>
-            <Text style={{ fontSize: 12, lineHeight: 1.7, color: styleConfig.colors.text }}>
-              {personalInfo.summary}
-            </Text>
+            <Text style={styles.summaryText}>{personalInfo.summary}</Text>
           </View>
         )}
 
@@ -177,7 +179,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
                 <Text style={styles.jobTitle}>{exp.position}</Text>
                 <Text style={styles.company}>{exp.company}</Text>
                 <Text style={styles.dateRange}>
-                  {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                  {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                 </Text>
                 {exp.description.map((desc, idx) => (
                   <Text key={`description-${idx}`} style={styles.bulletPoint}>
@@ -215,7 +217,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
                   {skillGroup.category}:
                 </Text>
                 <Text style={styles.skillsList}>
-                  {skillGroup.items.join(', ')}
+                  {skillGroup.items.join(", ")}
                 </Text>
               </View>
             ))}
