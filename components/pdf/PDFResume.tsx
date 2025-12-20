@@ -9,12 +9,33 @@ import {
 } from '@react-pdf/renderer';
 import { ResumeData, StyleConfig } from '@/lib/types/resume';
 
-// Register custom fonts (optional)
+// Register custom fonts with fallbacks for better PDF rendering
 Font.register({
   family: 'Inter',
   fonts: [
-    { src: 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2' },
-    { src: 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiA.woff2', fontWeight: 700 },
+    { 
+      src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiA.woff2',
+      fontWeight: 'normal'
+    },
+    { 
+      src: 'https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYAZ9hiA.woff2', 
+      fontWeight: 'bold'
+    },
+  ],
+});
+
+// Fallback font registration
+Font.register({
+  family: 'Roboto',
+  fonts: [
+    { 
+      src: 'https://fonts.gstatic.com/s/roboto/v30/KFOmCnqEu92Fr1Mu4mxKKTU1Kg.woff2',
+      fontWeight: 'normal'
+    },
+    { 
+      src: 'https://fonts.gstatic.com/s/roboto/v30/KFOlCnqEu92Fr1MmWUlfBBc4AMP6lQ.woff2', 
+      fontWeight: 'bold'
+    },
   ],
 });
 
@@ -28,80 +49,92 @@ interface Props {
 const createStyles = (styleConfig: StyleConfig) =>
   StyleSheet.create({
     page: {
-      backgroundColor: styleConfig.colors.background,
+      backgroundColor: styleConfig.colors.background || '#ffffff',
       padding: 40,
-      fontFamily: 'Inter',
+      fontFamily: 'Inter, Roboto, Helvetica, Arial',
+      lineHeight: 1.6,
     },
     header: {
-      marginBottom: 20,
-      borderBottomWidth: 3,
+      marginBottom: 24,
+      borderBottomWidth: 2,
       borderBottomColor: styleConfig.colors.primary,
-      paddingBottom: 15,
+      paddingBottom: 16,
     },
     name: {
-      fontSize: styleConfig.fontSize.name,
+      fontSize: Math.max(styleConfig.fontSize.name, 24),
       fontWeight: 'bold',
       color: styleConfig.colors.primary,
-      marginBottom: 8,
+      marginBottom: 10,
+      lineHeight: 1.2,
     },
     title: {
-      fontSize: styleConfig.fontSize.heading,
+      fontSize: Math.max(styleConfig.fontSize.heading, 16),
       color: styleConfig.colors.secondary,
-      marginBottom: 12,
+      marginBottom: 14,
+      lineHeight: 1.3,
+    },
     },
     contactRow: {
       flexDirection: 'row',
-      gap: 15,
-      fontSize: 10,
+      gap: 18,
+      fontSize: 11,
       color: styleConfig.colors.text,
+      lineHeight: 1.4,
     },
     section: {
-      marginBottom: 20,
+      marginBottom: 24,
     },
     sectionTitle: {
-      fontSize: styleConfig.fontSize.heading,
+      fontSize: Math.max(styleConfig.fontSize.heading, 14),
       fontWeight: 'bold',
       color: styleConfig.colors.primary,
       textTransform: 'uppercase',
-      marginBottom: 12,
-      letterSpacing: 1,
+      marginBottom: 14,
+      letterSpacing: 0.5,
+      lineHeight: 1.3,
     },
     experienceItem: {
-      marginBottom: 15,
+      marginBottom: 18,
     },
     jobTitle: {
-      fontSize: styleConfig.fontSize.subheading,
+      fontSize: Math.max(styleConfig.fontSize.subheading, 14),
       fontWeight: 'bold',
-      marginBottom: 4,
+      marginBottom: 6,
+      lineHeight: 1.3,
     },
     company: {
       fontSize: 12,
       color: styleConfig.colors.secondary,
       fontWeight: 600,
-      marginBottom: 2,
+      marginBottom: 4,
+      lineHeight: 1.4,
     },
     dateRange: {
-      fontSize: 10,
+      fontSize: 11,
       color: styleConfig.colors.secondary,
-      marginBottom: 8,
+      marginBottom: 10,
+      lineHeight: 1.4,
     },
     bulletPoint: {
-      fontSize: styleConfig.fontSize.body,
-      marginBottom: 4,
+      fontSize: Math.max(styleConfig.fontSize.body, 11),
+      marginBottom: 6,
       paddingLeft: 15,
       color: styleConfig.colors.text,
+      lineHeight: 1.5,
     },
     skillCategory: {
-      marginBottom: 8,
+      marginBottom: 10,
     },
     skillCategoryName: {
-      fontSize: 11,
+      fontSize: 12,
       fontWeight: 'bold',
-      marginBottom: 4,
+      marginBottom: 6,
+      lineHeight: 1.3,
     },
     skillsList: {
-      fontSize: 10,
+      fontSize: 11,
       color: styleConfig.colors.secondary,
+      lineHeight: 1.4,
     },
   });
 
@@ -129,7 +162,7 @@ export default function PDFResume({ data, style, templateId }: Props) {
         {personalInfo.summary && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Professional Summary</Text>
-            <Text style={{ fontSize: 11, lineHeight: 1.6 }}>
+            <Text style={{ fontSize: 12, lineHeight: 1.7, color: styleConfig.colors.text }}>
               {personalInfo.summary}
             </Text>
           </View>

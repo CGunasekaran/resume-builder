@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -21,7 +21,7 @@ export default function ClassicElegant({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-16 shadow-lg"
-      style={{ fontFamily: "Georgia, serif", color: "#2c3e50" }}
+      style={{ fontFamily: "Georgia, serif", color: "#000000" }}
     >
       {/* Traditional Header */}
       <header className="text-center mb-8 pb-6 border-b-2 border-gray-800">

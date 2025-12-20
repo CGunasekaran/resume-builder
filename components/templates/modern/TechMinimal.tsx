@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -21,16 +21,16 @@ export default function TechMinimal({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-14 shadow-lg"
-      style={{ fontFamily: "'Courier New', monospace", color: colors.text }}
+      style={{ fontFamily: "'Courier New', monospace", color: "#000000" }}
     >
       {/* Terminal-style header */}
       <header className="mb-8 font-mono">
-        <div className="text-sm mb-2" style={{ color: colors.secondary }}>
+        <div className="text-base mb-2" style={{ color: colors.secondary }}>
           $ cat resume.txt
         </div>
         <div className="border-2 p-6" style={{ borderColor: colors.primary }}>
           <h1
-            className="text-3xl font-bold mb-2"
+            className="text-4xl font-bold mb-2"
             style={{ color: colors.primary }}
           >
             {personalInfo.name}
@@ -38,7 +38,10 @@ export default function TechMinimal({ data, style }: Props) {
           <h2 className="text-lg mb-4" style={{ color: colors.secondary }}>
             &gt; {personalInfo.title}
           </h2>
-          <div className="grid grid-cols-2 gap-2 text-sm">
+          <div
+            className="grid grid-cols-2 gap-2 leading-relaxed"
+            style={{ fontSize: "15px", lineHeight: "1.6" }}
+          >
             {personalInfo.email && (
               <div>
                 <span style={{ color: colors.accent }}>email:</span>{" "}
@@ -71,14 +74,18 @@ export default function TechMinimal({ data, style }: Props) {
       {personalInfo.summary && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-3 font-mono"
+            className="text-base mb-3 font-mono"
             style={{ color: colors.primary }}
           >
             $ ./summary.sh
           </h3>
           <p
-            className="pl-4 border-l-4 text-sm leading-relaxed"
-            style={{ borderColor: colors.accent }}
+            className="pl-4 border-l-4"
+            style={{
+              borderColor: colors.accent,
+              lineHeight: 1.7,
+              fontSize: "16px",
+            }}
           >
             {personalInfo.summary}
           </p>
@@ -89,14 +96,18 @@ export default function TechMinimal({ data, style }: Props) {
       {skills.length > 0 && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-3 font-mono"
+            className="text-base mb-3 font-mono"
             style={{ color: colors.primary }}
           >
             $ ls -la ./skills/
           </h3>
           <div
-            className="p-4 rounded text-sm"
-            style={{ backgroundColor: `${colors.primary}05` }}
+            className="p-4 rounded leading-relaxed"
+            style={{
+              backgroundColor: `${colors.primary}05`,
+              lineHeight: 1.6,
+              fontSize: "14px",
+            }}
           >
             {skills.map((skillGroup, idx) => (
               <div key={`skills-${idx}`} className="mb-2">
@@ -116,7 +127,7 @@ export default function TechMinimal({ data, style }: Props) {
       {experience.length > 0 && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-4 font-mono"
+            className="text-base mb-4 font-mono"
             style={{ color: colors.primary }}
           >
             $ git log --experience
@@ -128,17 +139,23 @@ export default function TechMinimal({ data, style }: Props) {
                 className="pl-4 border-l-2"
                 style={{ borderColor: colors.accent }}
               >
-                <div className="text-xs mb-1" style={{ color: colors.accent }}>
+                <div className="text-sm mb-1" style={{ color: colors.accent }}>
                   commit #{experience.length - idx}
                 </div>
-                <h4 className="font-bold text-base">{exp.position}</h4>
-                <p className="text-sm" style={{ color: colors.secondary }}>
+                <h4 className="font-bold text-lg">{exp.position}</h4>
+                <p className="text-base" style={{ color: colors.secondary }}>
                   {exp.company} | {exp.startDate} -{" "}
                   {exp.current ? "Present" : exp.endDate}
                 </p>
-                <ul className="mt-2 space-y-1 text-sm">
+                <ul
+                  className="mt-2 space-y-2 text-base leading-relaxed"
+                  style={{ lineHeight: 1.6 }}
+                >
                   {exp.description.map((desc, descIdx) => (
-                    <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-2">
+                    <li
+                      key={`${exp.id}-desc-${descIdx}`}
+                      className="flex gap-2"
+                    >
                       <span style={{ color: colors.primary }}>-</span>
                       <span>{desc}</span>
                     </li>
@@ -154,14 +171,14 @@ export default function TechMinimal({ data, style }: Props) {
       {education.length > 0 && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-4 font-mono"
+            className="text-base mb-4 font-mono"
             style={{ color: colors.primary }}
           >
             $ cat education.json
           </h3>
           <div
-            className="p-4 rounded text-sm"
-            style={{ backgroundColor: `${colors.primary}05` }}
+            className="p-4 rounded text-base leading-relaxed"
+            style={{ backgroundColor: `${colors.primary}05`, lineHeight: 1.6 }}
           >
             {education.map((edu, idx) => (
               <div key={edu.id} className="mb-3">
@@ -187,14 +204,14 @@ export default function TechMinimal({ data, style }: Props) {
       {certifications && certifications.length > 0 && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-4 font-mono"
+            className="text-base mb-4 font-mono"
             style={{ color: colors.primary }}
           >
             $ ls certifications/
           </h3>
           <div
-            className="p-4 rounded text-sm"
-            style={{ backgroundColor: `${colors.primary}05` }}
+            className="p-4 rounded text-base leading-relaxed"
+            style={{ backgroundColor: `${colors.primary}05`, lineHeight: 1.6 }}
           >
             {certifications.map((cert) => (
               <div key={cert.id} className="mb-3">
@@ -220,14 +237,14 @@ export default function TechMinimal({ data, style }: Props) {
       {awards && awards.length > 0 && (
         <section className="mb-8">
           <h3
-            className="text-sm mb-4 font-mono"
+            className="text-base mb-4 font-mono"
             style={{ color: colors.primary }}
           >
             $ cat awards.json
           </h3>
           <div
-            className="p-4 rounded text-sm"
-            style={{ backgroundColor: `${colors.primary}05` }}
+            className="p-4 rounded text-base leading-relaxed"
+            style={{ backgroundColor: `${colors.primary}05`, lineHeight: 1.6 }}
           >
             {awards.map((award, idx) => (
               <div key={`experience-${idx}`} className="mb-3">
@@ -253,7 +270,7 @@ export default function TechMinimal({ data, style }: Props) {
       {hobbies && hobbies.length > 0 && (
         <section>
           <h3
-            className="text-sm mb-4 font-mono"
+            className="text-base mb-4 font-mono"
             style={{ color: colors.primary }}
           >
             $ echo $INTERESTS
@@ -262,7 +279,10 @@ export default function TechMinimal({ data, style }: Props) {
             className="pl-4 border-l-2"
             style={{ borderColor: colors.accent }}
           >
-            <div className="text-sm">
+            <div
+              className="text-base leading-relaxed"
+              style={{ lineHeight: 1.6 }}
+            >
               {hobbies.map((hobby, idx) => (
                 <span key={`hobbies-${idx}`}>
                   <span style={{ color: colors.secondary }}>{hobby}</span>

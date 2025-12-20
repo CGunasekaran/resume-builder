@@ -18,7 +18,7 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-14 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Header */}
       <header className="mb-10">
@@ -33,7 +33,11 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
             className="h-1 w-24"
             style={{ backgroundColor: colors.accent }}
           />
-          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
+          <ContrastText
+            backgroundColor={colors.accent}
+            as="h2"
+            className="text-2xl"
+          >
             {personalInfo.title}
           </ContrastText>
         </div>
@@ -73,7 +77,10 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
             {skills.map((skillGroup, groupIdx) => (
               <div key={groupIdx}>
                 <div className="flex items-center gap-4 mb-5">
-                  <ContrastText backgroundColor={colors.primary} className="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl">
+                  <ContrastText
+                    backgroundColor={colors.primary}
+                    className="w-12 h-12 rounded-lg flex items-center justify-center font-bold text-xl"
+                  >
                     {groupIdx + 1}
                   </ContrastText>
                   <h4
@@ -128,7 +135,10 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
 
                         {/* Level label */}
                         <div className="w-24 text-right">
-                          <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
+                          <ContrastText
+                            backgroundColor={colors.accent}
+                            className="px-3 py-1 rounded-full text-xs font-bold"
+                          >
                             {proficiency === 5
                               ? "Expert"
                               : proficiency === 4
@@ -177,7 +187,10 @@ export default function ProfessionalSkillsMatrix({ data, style }: Props) {
                 </p>
                 <ul className="space-y-1 text-sm">
                   {exp.description.map((desc, idx) => (
-                    <li key={`description-${idx}`} className="flex items-start gap-2">
+                    <li
+                      key={`description-${idx}`}
+                      className="flex items-start gap-2"
+                    >
                       <span style={{ color: colors.accent }}>▸</span>
                       <span>{desc}</span>
                     </li>

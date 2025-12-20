@@ -1,6 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { getComplementaryColors } from "@/lib/utils/colorUtils";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -25,7 +25,7 @@ export default function ColorBlockResume({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Color Block Header */}
       <div className="grid grid-cols-4 h-4">
@@ -41,7 +41,11 @@ export default function ColorBlockResume({ data, style }: Props) {
             className="inline-block px-6 py-3 mb-4"
             style={{ backgroundColor: colors.primary }}
           >
-            <ContrastText backgroundColor={colors.primary} as="h1" className="text-4xl font-black">
+            <ContrastText
+              backgroundColor={colors.primary}
+              as="h1"
+              className="text-4xl font-black"
+            >
               {personalInfo.name}
             </ContrastText>
           </div>
@@ -93,10 +97,7 @@ export default function ColorBlockResume({ data, style }: Props) {
             </div>
           )}
           {personalInfo.linkedin && (
-            <div
-              className="p-4"
-              style={{ backgroundColor: colors.primary }}
-            >
+            <div className="p-4" style={{ backgroundColor: colors.primary }}>
               <div className="text-xs mb-1 opacity-80">LinkedIn</div>
               <div className="text-sm font-semibold truncate">
                 {personalInfo.linkedin}
@@ -114,7 +115,11 @@ export default function ColorBlockResume({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-bold mb-3">
+                <ContrastText
+                  backgroundColor={colors.primary}
+                  as="h3"
+                  className="text-2xl font-bold mb-3"
+                >
                   PROFILE
                 </ContrastText>
                 <p className="leading-relaxed">{personalInfo.summary}</p>
@@ -132,7 +137,11 @@ export default function ColorBlockResume({ data, style }: Props) {
                 style={{ backgroundColor: colors.primary }}
               />
               <div className="flex-1">
-                <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-bold mb-6">
+                <ContrastText
+                  backgroundColor={colors.primary}
+                  as="h3"
+                  className="text-2xl font-bold mb-6"
+                >
                   EXPERIENCE
                 </ContrastText>
                 <div className="space-y-6">
@@ -183,7 +192,11 @@ export default function ColorBlockResume({ data, style }: Props) {
                   style={{ backgroundColor: colors.accent }}
                 />
                 <div className="flex-1">
-                  <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-bold mb-4">
+                  <ContrastText
+                    backgroundColor={colors.accent}
+                    as="h3"
+                    className="text-xl font-bold mb-4"
+                  >
                     SKILLS
                   </ContrastText>
                   <div className="space-y-3">
@@ -223,7 +236,11 @@ export default function ColorBlockResume({ data, style }: Props) {
                   style={{ backgroundColor: colors.secondary }}
                 />
                 <div className="flex-1">
-                  <ContrastText backgroundColor={colors.secondary} as="h3" className="text-xl font-bold mb-4">
+                  <ContrastText
+                    backgroundColor={colors.secondary}
+                    as="h3"
+                    className="text-xl font-bold mb-4"
+                  >
                     EDUCATION
                   </ContrastText>
                   <div className="space-y-4">

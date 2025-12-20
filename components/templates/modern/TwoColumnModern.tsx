@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -33,8 +33,22 @@ export default function TwoColumnModern({ data, style }: Props) {
       >
         {/* Profile */}
         <div className="mb-8">
-          <h1 className="font-bold text-2xl mb-2">{personalInfo.name}</h1>
-          <h2 className="text-lg opacity-90 mb-4">{personalInfo.title}</h2>
+          <h1
+            className="font-bold mb-2"
+            style={{ fontSize: `${fontSize.name}px`, color: "#ffffff" }}
+          >
+            {personalInfo.name}
+          </h1>
+          <h2
+            className="mb-4"
+            style={{
+              fontSize: `${fontSize.heading}px`,
+              color: "#ffffff",
+              opacity: 0.95,
+            }}
+          >
+            {personalInfo.title}
+          </h2>
         </div>
 
         {/* Contact */}
@@ -42,7 +56,10 @@ export default function TwoColumnModern({ data, style }: Props) {
           <h3 className="font-bold text-sm uppercase mb-3 border-b-2 border-white pb-2">
             Contact
           </h3>
-          <div className="space-y-2 text-sm">
+          <div
+            className="space-y-2"
+            style={{ fontSize: "15px", color: "#ffffff", fontWeight: "500" }}
+          >
             {personalInfo.email && (
               <p className="break-words">{personalInfo.email}</p>
             )}
@@ -70,12 +87,13 @@ export default function TwoColumnModern({ data, style }: Props) {
                     {skillGroup.items.map((skill, skillIdx) => (
                       <span
                         key={skill}
-                        className="text-xs px-2 py-1 rounded"
+                        className="px-2 py-1 rounded"
                         style={{
-                          backgroundColor: "rgba(255,255,255,0.25)",
+                          backgroundColor: "rgba(255,255,255,0.3)",
                           color: "#ffffff",
-                          fontSize: "11px",
-                          fontWeight: "500",
+                          fontSize: "12px",
+                          fontWeight: "600",
+                          border: "1px solid rgba(255,255,255,0.4)",
                         }}
                       >
                         {skill}
@@ -96,28 +114,28 @@ export default function TwoColumnModern({ data, style }: Props) {
             </h3>
             <div className="space-y-4">
               {education.map((edu) => (
-                <div key={edu.id} className="text-sm">
+                <div key={edu.id}>
                   <p
                     className="font-semibold"
-                    style={{ color: "#ffffff", fontSize: "13px" }}
+                    style={{ color: "#ffffff", fontSize: "15px" }}
                   >
                     {edu.degree}
                   </p>
                   <p
                     style={{
                       color: "rgba(255,255,255,0.95)",
-                      fontSize: "12px",
+                      fontSize: "14px",
                     }}
                   >
                     {edu.field}
                   </p>
                   <p
-                    style={{ color: "rgba(255,255,255,0.9)", fontSize: "11px" }}
+                    style={{ color: "rgba(255,255,255,0.9)", fontSize: "13px" }}
                   >
                     {edu.institution}
                   </p>
                   <p
-                    style={{ color: "rgba(255,255,255,0.9)", fontSize: "11px" }}
+                    style={{ color: "rgba(255,255,255,0.9)", fontSize: "13px" }}
                   >
                     {edu.graduationDate}
                   </p>
@@ -135,10 +153,29 @@ export default function TwoColumnModern({ data, style }: Props) {
             </h3>
             <div className="space-y-3">
               {certifications.map((cert) => (
-                <div key={cert.id} className="text-sm">
-                  <p className="font-semibold">{cert.name}</p>
-                  <p className="text-xs opacity-80">{cert.issuer}</p>
-                  <p className="text-xs opacity-80">{cert.date}</p>
+                <div key={cert.id}>
+                  <p
+                    className="font-semibold"
+                    style={{ fontSize: "14px", color: "#ffffff" }}
+                  >
+                    {cert.name}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "13px",
+                      color: "rgba(255,255,255,0.85)",
+                    }}
+                  >
+                    {cert.issuer}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "13px",
+                      color: "rgba(255,255,255,0.85)",
+                    }}
+                  >
+                    {cert.date}
+                  </p>
                 </div>
               ))}
             </div>
@@ -153,10 +190,29 @@ export default function TwoColumnModern({ data, style }: Props) {
             </h3>
             <div className="space-y-3">
               {awards.map((award, idx) => (
-                <div key={`awards-${idx}`} className="text-sm">
-                  <p className="font-semibold">{award.title}</p>
-                  <p className="text-xs opacity-80">{award.issuer}</p>
-                  <p className="text-xs opacity-80">{award.date}</p>
+                <div key={`awards-${idx}`}>
+                  <p
+                    className="font-semibold"
+                    style={{ fontSize: "14px", color: "#ffffff" }}
+                  >
+                    {award.title}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "13px",
+                      color: "rgba(255,255,255,0.85)",
+                    }}
+                  >
+                    {award.issuer}
+                  </p>
+                  <p
+                    style={{
+                      fontSize: "13px",
+                      color: "rgba(255,255,255,0.85)",
+                    }}
+                  >
+                    {award.date}
+                  </p>
                 </div>
               ))}
             </div>
@@ -173,12 +229,13 @@ export default function TwoColumnModern({ data, style }: Props) {
               {hobbies.map((hobby, idx) => (
                 <span
                   key={`hobbies-${idx}`}
-                  className="text-xs px-2 py-1 rounded"
+                  className="px-2 py-1 rounded"
                   style={{
-                    backgroundColor: "rgba(255,255,255,0.25)",
+                    backgroundColor: "rgba(255,255,255,0.3)",
                     color: "#ffffff",
-                    fontSize: "11px",
-                    fontWeight: "500",
+                    fontSize: "12px",
+                    fontWeight: "600",
+                    border: "1px solid rgba(255,255,255,0.4)",
                   }}
                 >
                   {hobby}
@@ -190,7 +247,7 @@ export default function TwoColumnModern({ data, style }: Props) {
       </aside>
 
       {/* Right Content */}
-      <main className="w-[65%] p-8" style={{ color: colors.text }}>
+      <main className="w-[65%] p-8" style={{ color: "#000000" }}>
         {/* Summary */}
         {personalInfo.summary && (
           <section className="mb-8">
@@ -204,8 +261,8 @@ export default function TwoColumnModern({ data, style }: Props) {
               className="leading-relaxed"
               style={{
                 color: colors.text,
-                fontSize: "14px",
-                lineHeight: "1.6",
+                fontSize: "16px",
+                lineHeight: "1.7",
               }}
             >
               {personalInfo.summary}
@@ -234,20 +291,35 @@ export default function TwoColumnModern({ data, style }: Props) {
                     style={{ backgroundColor: colors.primary }}
                   />
                   <div className="mb-2">
-                    <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-base">{exp.position}</ContrastText>
+                    <ContrastText
+                      backgroundColor={colors.primary}
+                      as="h4"
+                      className="font-bold"
+                      style={{ fontSize: `${fontSize.subheading}px` }}
+                    >
+                      {exp.position}
+                    </ContrastText>
                     <p
                       className="font-medium"
-                      style={{ color: colors.secondary }}
+                      style={{ color: colors.secondary, fontSize: "15px" }}
                     >
                       {exp.company}
                     </p>
-                    <p className="text-sm" style={{ color: colors.secondary }}>
+                    <p style={{ color: colors.secondary, fontSize: "14px" }}>
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                     </p>
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-sm">
+                  <ul
+                    className="list-disc list-inside space-y-1"
+                    style={{ fontSize: "14px", lineHeight: "1.6" }}
+                  >
                     {exp.description.map((desc, idx) => (
-                      <li key={`description-${idx}`}>{desc}</li>
+                      <li
+                        key={`description-${idx}`}
+                        style={{ color: colors.text }}
+                      >
+                        {desc}
+                      </li>
                     ))}
                   </ul>
                 </div>

@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -38,16 +38,10 @@ export default function CorporatePro({ data, style }: Props) {
 
       <div className="px-14 py-10">
         <header className="mb-8">
-          <h1
-            className="text-4xl font-bold mb-2"
-            style={{ color: corporateColors.primary }}
-          >
+          <h1 className="text-4xl font-bold mb-2" style={{ color: "#000000" }}>
             {personalInfo.name}
           </h1>
-          <h2
-            className="text-xl mb-4"
-            style={{ color: corporateColors.secondary }}
-          >
+          <h2 className="text-xl mb-4" style={{ color: "#000000" }}>
             {personalInfo.title}
           </h2>
 
@@ -56,47 +50,58 @@ export default function CorporatePro({ data, style }: Props) {
             style={{ backgroundColor: corporateColors.background }}
           >
             {personalInfo.email && (
-              <div className="text-sm">
+              <div style={{ fontSize: "15px" }}>
                 <div
                   className="font-bold mb-1"
-                  style={{ color: corporateColors.primary }}
+                  style={{ color: "#000000", fontSize: "15px" }}
                 >
                   Email
                 </div>
-                <div>{personalInfo.email}</div>
+                <div style={{ fontSize: "14px", color: "#000000" }}>
+                  {personalInfo.email}
+                </div>
               </div>
             )}
             {personalInfo.phone && (
-              <div className="text-sm">
+              <div style={{ fontSize: "15px" }}>
                 <div
                   className="font-bold mb-1"
-                  style={{ color: corporateColors.primary }}
+                  style={{ color: "#000000", fontSize: "15px" }}
                 >
                   Phone
                 </div>
-                <div>{personalInfo.phone}</div>
+                <div style={{ fontSize: "14px", color: "#000000" }}>
+                  {personalInfo.phone}
+                </div>
               </div>
             )}
             {personalInfo.location && (
-              <div className="text-sm">
+              <div style={{ fontSize: "15px" }}>
                 <div
                   className="font-bold mb-1"
-                  style={{ color: corporateColors.primary }}
+                  style={{ color: "#000000", fontSize: "15px" }}
                 >
                   Location
                 </div>
-                <div>{personalInfo.location}</div>
+                <div style={{ fontSize: "14px", color: "#000000" }}>
+                  {personalInfo.location}
+                </div>
               </div>
             )}
             {personalInfo.linkedin && (
-              <div className="text-sm">
+              <div style={{ fontSize: "15px" }}>
                 <div
                   className="font-bold mb-1"
-                  style={{ color: corporateColors.primary }}
+                  style={{ color: "#000000", fontSize: "15px" }}
                 >
                   LinkedIn
                 </div>
-                <div className="truncate">{personalInfo.linkedin}</div>
+                <div
+                  className="truncate"
+                  style={{ fontSize: "14px", color: "#000000" }}
+                >
+                  {personalInfo.linkedin}
+                </div>
               </div>
             )}
           </div>
@@ -111,13 +116,17 @@ export default function CorporatePro({ data, style }: Props) {
                 style={{ backgroundColor: corporateColors.primary }}
               />
               <h3
-                className="text-lg font-bold uppercase"
-                style={{ color: corporateColors.primary }}
+                className="font-bold uppercase"
+                style={{ color: "#000000", fontSize: "18px" }}
               >
                 Executive Summary
               </h3>
             </div>
-            <p className="leading-relaxed">{personalInfo.summary}</p>
+            <p
+              style={{ fontSize: "16px", lineHeight: "1.7", color: "#000000" }}
+            >
+              {personalInfo.summary}
+            </p>
           </section>
         )}
 
@@ -130,8 +139,8 @@ export default function CorporatePro({ data, style }: Props) {
                 style={{ backgroundColor: corporateColors.primary }}
               />
               <h3
-                className="text-lg font-bold uppercase"
-                style={{ color: corporateColors.primary }}
+                className="font-bold uppercase"
+                style={{ color: "#000000", fontSize: "18px" }}
               >
                 Core Competencies
               </h3>
@@ -148,7 +157,15 @@ export default function CorporatePro({ data, style }: Props) {
                       borderColor: corporateColors.accent,
                     }}
                   >
-                    <span className="text-sm font-medium">{skill}</span>
+                    <span
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: "500",
+                        color: "#000000",
+                      }}
+                    >
+                      {skill}
+                    </span>
                   </div>
                 ))}
             </div>
@@ -164,8 +181,8 @@ export default function CorporatePro({ data, style }: Props) {
                 style={{ backgroundColor: corporateColors.primary }}
               />
               <h3
-                className="text-lg font-bold uppercase"
-                style={{ color: corporateColors.primary }}
+                className="font-bold uppercase"
+                style={{ color: "#000000", fontSize: "18px" }}
               >
                 Professional Experience
               </h3>
@@ -175,23 +192,39 @@ export default function CorporatePro({ data, style }: Props) {
                 <div key={exp.id}>
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <h4 className="text-lg font-bold">{exp.position}</h4>
+                      <h4
+                        style={{
+                          fontSize: "16px",
+                          fontWeight: "700",
+                          color: "#000000",
+                        }}
+                      >
+                        {exp.position}
+                      </h4>
                       <p
                         className="font-semibold"
-                        style={{ color: corporateColors.accent }}
+                        style={{
+                          color: "#000000",
+                          fontSize: "15px",
+                        }}
                       >
                         {exp.company}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-sm">
+                      <p
+                        className="font-semibold"
+                        style={{ fontSize: "14px", color: "#000000" }}
+                      >
                         {exp.startDate} -{" "}
                         {exp.current ? "Present" : exp.endDate}
                       </p>
                       {exp.location && (
                         <p
-                          className="text-sm"
-                          style={{ color: corporateColors.secondary }}
+                          style={{
+                            fontSize: "14px",
+                            color: "#000000",
+                          }}
                         >
                           {exp.location}
                         </p>
@@ -200,7 +233,14 @@ export default function CorporatePro({ data, style }: Props) {
                   </div>
                   <ul className="space-y-1 ml-5 list-disc">
                     {exp.description.map((desc, idx) => (
-                      <li key={`description-${idx}`} className="text-sm leading-relaxed">
+                      <li
+                        key={`description-${idx}`}
+                        style={{
+                          fontSize: "14px",
+                          lineHeight: "1.6",
+                          color: "#000000",
+                        }}
+                      >
                         {desc}
                       </li>
                     ))}
@@ -221,8 +261,8 @@ export default function CorporatePro({ data, style }: Props) {
                   style={{ backgroundColor: corporateColors.primary }}
                 />
                 <h3
-                  className="text-lg font-bold uppercase"
-                  style={{ color: corporateColors.primary }}
+                  className="font-bold uppercase"
+                  style={{ color: "#000000", fontSize: "18px" }}
                 >
                   Education
                 </h3>
@@ -230,14 +270,28 @@ export default function CorporatePro({ data, style }: Props) {
               <div className="space-y-4">
                 {education.map((edu) => (
                   <div key={edu.id}>
-                    <h4 className="font-bold">{edu.degree}</h4>
-                    <p style={{ color: corporateColors.secondary }}>
+                    <h4
+                      className="font-bold"
+                      style={{ fontSize: "15px", color: "#000000" }}
+                    >
+                      {edu.degree}
+                    </h4>
+                    <p
+                      style={{
+                        color: "#000000",
+                        fontSize: "14px",
+                      }}
+                    >
                       {edu.field}
                     </p>
-                    <p className="text-sm">{edu.institution}</p>
+                    <p style={{ fontSize: "14px", color: "#000000" }}>
+                      {edu.institution}
+                    </p>
                     <p
-                      className="text-sm"
-                      style={{ color: corporateColors.secondary }}
+                      style={{
+                        fontSize: "14px",
+                        color: "#000000",
+                      }}
                     >
                       {edu.graduationDate}
                     </p>
@@ -256,8 +310,8 @@ export default function CorporatePro({ data, style }: Props) {
                   style={{ backgroundColor: corporateColors.primary }}
                 />
                 <h3
-                  className="text-lg font-bold uppercase"
-                  style={{ color: corporateColors.primary }}
+                  className="font-bold uppercase"
+                  style={{ color: "#000000", fontSize: "18px" }}
                 >
                   Certifications
                 </h3>
@@ -265,10 +319,17 @@ export default function CorporatePro({ data, style }: Props) {
               <div className="space-y-3">
                 {certifications.map((cert) => (
                   <div key={cert.id}>
-                    <h4 className="font-semibold text-sm">{cert.name}</h4>
+                    <h4
+                      className="font-semibold"
+                      style={{ fontSize: "14px", color: "#000000" }}
+                    >
+                      {cert.name}
+                    </h4>
                     <p
-                      className="text-sm"
-                      style={{ color: corporateColors.secondary }}
+                      style={{
+                        fontSize: "14px",
+                        color: "#000000",
+                      }}
                     >
                       {cert.issuer} • {cert.date}
                     </p>
@@ -287,8 +348,8 @@ export default function CorporatePro({ data, style }: Props) {
                   style={{ backgroundColor: corporateColors.primary }}
                 />
                 <h3
-                  className="text-lg font-bold uppercase"
-                  style={{ color: corporateColors.primary }}
+                  className="font-bold uppercase"
+                  style={{ color: "#000000", fontSize: "18px" }}
                 >
                   Awards & Honors
                 </h3>
@@ -296,10 +357,17 @@ export default function CorporatePro({ data, style }: Props) {
               <div className="space-y-3">
                 {awards.map((award, idx) => (
                   <div key={`awards-${idx}`}>
-                    <h4 className="font-semibold text-sm">{award.title}</h4>
+                    <h4
+                      className="font-semibold"
+                      style={{ fontSize: "14px", color: "#000000" }}
+                    >
+                      {award.title}
+                    </h4>
                     <p
-                      className="text-sm"
-                      style={{ color: corporateColors.secondary }}
+                      style={{
+                        fontSize: "14px",
+                        color: "#000000",
+                      }}
                     >
                       {award.issuer} • {award.date}
                     </p>
@@ -319,7 +387,7 @@ export default function CorporatePro({ data, style }: Props) {
                 />
                 <h3
                   className="text-lg font-bold uppercase"
-                  style={{ color: corporateColors.primary }}
+                  style={{ color: "#000000" }}
                 >
                   Interests
                 </h3>
@@ -328,10 +396,11 @@ export default function CorporatePro({ data, style }: Props) {
                 {hobbies.map((hobby, idx) => (
                   <span
                     key={`hobbies-${idx}`}
-                    className="px-3 py-1 rounded border text-sm"
+                    className="px-3 py-1 rounded border"
                     style={{
                       borderColor: corporateColors.primary,
-                      color: corporateColors.primary,
+                      color: "#000000",
+                      fontSize: "14px",
                     }}
                   >
                     {hobby}

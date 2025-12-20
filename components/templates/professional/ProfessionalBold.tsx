@@ -13,7 +13,7 @@ export default function ProfessionalBold({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Bold Header Section */}
       <header className="bg-gray-900 p-10">
@@ -95,7 +95,11 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-4 uppercase">
+                <ContrastText
+                  backgroundColor={colors.accent}
+                  as="h3"
+                  className="text-xl font-black mb-4 uppercase"
+                >
                   Core Competencies
                 </ContrastText>
                 <div className="grid grid-cols-3 gap-3">
@@ -125,7 +129,11 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1" style={{ width: "calc(100% - 1.5rem)" }}>
-                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-6 uppercase">
+                <ContrastText
+                  backgroundColor={colors.accent}
+                  as="h3"
+                  className="text-xl font-black mb-6 uppercase"
+                >
                   Professional Experience
                 </ContrastText>
                 <div className="space-y-6">
@@ -150,7 +158,10 @@ export default function ProfessionalBold({ data, style }: Props) {
                       </div>
                       <ul className="space-y-2 mt-3">
                         {exp.description.map((desc, idx) => (
-                          <li key={`description-${idx}`} className="flex items-start gap-3">
+                          <li
+                            key={`description-${idx}`}
+                            className="flex items-start gap-3"
+                          >
                             <span
                               className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                               style={{ backgroundColor: colors.accent }}
@@ -176,7 +187,11 @@ export default function ProfessionalBold({ data, style }: Props) {
                 style={{ backgroundColor: colors.accent }}
               />
               <div className="flex-1">
-                <ContrastText backgroundColor={colors.accent} as="h3" className="text-xl font-black mb-4 uppercase">
+                <ContrastText
+                  backgroundColor={colors.accent}
+                  as="h3"
+                  className="text-xl font-black mb-4 uppercase"
+                >
                   Education
                 </ContrastText>
                 <div className="grid grid-cols-2 gap-6">

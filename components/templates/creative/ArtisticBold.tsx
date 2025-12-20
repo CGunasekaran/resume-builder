@@ -29,7 +29,7 @@ export default function ArtisticBold({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg overflow-hidden"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Bold Artistic Header */}
       <header
@@ -98,7 +98,9 @@ export default function ArtisticBold({ data, style }: Props) {
                 >
                   EMAIL
                 </div>
-                <div className="text-sm">{personalInfo.email}</div>
+                <div className="text-sm" style={{ color: "#000000" }}>
+                  {personalInfo.email}
+                </div>
               </div>
             </div>
           )}
@@ -117,7 +119,9 @@ export default function ArtisticBold({ data, style }: Props) {
                 >
                   PHONE
                 </div>
-                <div className="text-sm">{personalInfo.phone}</div>
+                <div className="text-sm" style={{ color: "#000000" }}>
+                  {personalInfo.phone}
+                </div>
               </div>
             </div>
           )}
@@ -136,7 +140,9 @@ export default function ArtisticBold({ data, style }: Props) {
                 >
                   LOCATION
                 </div>
-                <div className="text-sm">{personalInfo.location}</div>
+                <div className="text-sm" style={{ color: "#000000" }}>
+                  {personalInfo.location}
+                </div>
               </div>
             </div>
           )}
@@ -180,7 +186,10 @@ export default function ArtisticBold({ data, style }: Props) {
                         {String(idx + 1).padStart(2, "0")}
                       </div>
                       <div className="relative z-10">
-                        <h3 className="text-2xl font-bold mb-1">
+                        <h3
+                          className="text-2xl font-bold mb-1"
+                          style={{ color: "#000000" }}
+                        >
                           {exp.position}
                         </h3>
                         <p
@@ -198,14 +207,22 @@ export default function ArtisticBold({ data, style }: Props) {
                         </p>
                         <ul className="space-y-2">
                           {exp.description.map((desc, descIdx) => (
-                            <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-3">
+                            <li
+                              key={`${exp.id}-desc-${descIdx}`}
+                              className="flex gap-3"
+                            >
                               <span
                                 className="text-xl font-bold"
                                 style={{ color: colors.accent }}
                               >
                                 →
                               </span>
-                              <span className="text-sm">{desc}</span>
+                              <span
+                                className="text-sm"
+                                style={{ color: "#000000" }}
+                              >
+                                {desc}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -239,7 +256,11 @@ export default function ArtisticBold({ data, style }: Props) {
                       </h3>
                       <div className="space-y-1">
                         {skillGroup.items.map((skill, skillIdx) => (
-                          <div key={skill} className="text-sm">
+                          <div
+                            key={skill}
+                            className="text-sm"
+                            style={{ color: "#000000" }}
+                          >
                             • {skill}
                           </div>
                         ))}
@@ -262,7 +283,12 @@ export default function ArtisticBold({ data, style }: Props) {
                 <div className="space-y-4">
                   {education.map((edu) => (
                     <div key={edu.id}>
-                      <h3 className="font-bold text-sm">{edu.degree}</h3>
+                      <h3
+                        className="font-bold text-sm"
+                        style={{ color: "#000000" }}
+                      >
+                        {edu.degree}
+                      </h3>
                       <p
                         className="text-sm"
                         style={{ color: colors.secondary }}

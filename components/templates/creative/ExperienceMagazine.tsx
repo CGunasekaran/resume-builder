@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -13,7 +13,7 @@ export default function ExperienceMagazine({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Magazine Cover Header */}
       <header className="relative h-64 overflow-hidden">
@@ -30,16 +30,25 @@ export default function ExperienceMagazine({ data, style }: Props) {
         {/* Content */}
         <div className="relative z-10 p-12 h-full flex flex-col justify-between">
           <div>
-            <div className="text-sm font-bold mb-2 tracking-widest">PROFESSIONAL PORTFOLIO</div>
+            <div className="text-sm font-bold mb-2 tracking-widest">
+              PROFESSIONAL PORTFOLIO
+            </div>
             <h1 className="text-7xl font-black leading-none mb-4">
-              {personalInfo.name.split(' ')[0]}<br />
-              {personalInfo.name.split(' ')[1]}
+              {personalInfo.name.split(" ")[0]}
+              <br />
+              {personalInfo.name.split(" ")[1]}
             </h1>
             <div
               className="w-32 h-2 rounded-full mb-4"
               style={{ backgroundColor: colors.accent }}
             />
-            <ContrastText backgroundColor={colors.primary} as="h2" className="text-2xl font-light">{personalInfo.title}</ContrastText>
+            <ContrastText
+              backgroundColor={colors.primary}
+              as="h2"
+              className="text-2xl font-light"
+            >
+              {personalInfo.title}
+            </ContrastText>
           </div>
 
           <div className="flex gap-8 text-sm">
@@ -52,14 +61,26 @@ export default function ExperienceMagazine({ data, style }: Props) {
 
       {/* Pull Quote - Summary */}
       {personalInfo.summary && (
-        <section className="p-12 border-l-8 ml-12" style={{ borderColor: colors.accent }}>
-          <div className="text-4xl font-black mb-4" style={{ color: colors.accent }}>
+        <section
+          className="p-12 border-l-8 ml-12"
+          style={{ borderColor: colors.accent }}
+        >
+          <div
+            className="text-4xl font-black mb-4"
+            style={{ color: colors.accent }}
+          >
             "
           </div>
-          <p className="text-2xl italic leading-relaxed mb-4" style={{ color: colors.primary }}>
+          <p
+            className="text-2xl italic leading-relaxed mb-4"
+            style={{ color: colors.primary }}
+          >
             {personalInfo.summary}
           </p>
-          <div className="text-4xl font-black text-right" style={{ color: colors.accent }}>
+          <div
+            className="text-4xl font-black text-right"
+            style={{ color: colors.accent }}
+          >
             "
           </div>
         </section>
@@ -70,10 +91,16 @@ export default function ExperienceMagazine({ data, style }: Props) {
         <section className="p-12">
           <div className="mb-12">
             <div className="flex items-end gap-6 mb-4">
-              <h3 className="text-8xl font-black leading-none" style={{ color: colors.primary }}>
+              <h3
+                className="text-8xl font-black leading-none"
+                style={{ color: colors.primary }}
+              >
                 FEATURE
               </h3>
-              <div className="pb-4 text-3xl font-bold" style={{ color: colors.secondary }}>
+              <div
+                className="pb-4 text-3xl font-bold"
+                style={{ color: colors.secondary }}
+              >
                 Articles
               </div>
             </div>
@@ -91,28 +118,43 @@ export default function ExperienceMagazine({ data, style }: Props) {
                     style={{ backgroundColor: colors.accent }}
                   >
                     <span className="skew-x-[5deg] inline-block">
-                      STORY #{idx + 1} • {exp.current ? 'ONGOING' : 'COMPLETED'}
+                      STORY #{idx + 1} • {exp.current ? "ONGOING" : "COMPLETED"}
                     </span>
                   </div>
 
                   {/* Headline */}
-                  <ContrastText backgroundColor={colors.primary} as="h4" className="text-6xl font-black leading-tight mb-4">
+                  <ContrastText
+                    backgroundColor={colors.primary}
+                    as="h4"
+                    className="text-6xl font-black leading-tight mb-4"
+                  >
                     {exp.position}
                   </ContrastText>
 
                   {/* Byline */}
                   <div className="flex items-center gap-6 text-lg">
-                    <div className="font-black" style={{ color: colors.primary }}>
+                    <div
+                      className="font-black"
+                      style={{ color: colors.primary }}
+                    >
                       AT {exp.company.toUpperCase()}
                     </div>
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }} />
+                    <div
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: colors.accent }}
+                    />
                     <div style={{ color: colors.secondary }}>
-                      {exp.startDate} - {exp.current ? 'PRESENT' : exp.endDate}
+                      {exp.startDate} - {exp.current ? "PRESENT" : exp.endDate}
                     </div>
                     {exp.location && (
                       <>
-                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }} />
-                        <div style={{ color: colors.secondary }}>{exp.location}</div>
+                        <div
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: colors.accent }}
+                        />
+                        <div style={{ color: colors.secondary }}>
+                          {exp.location}
+                        </div>
                       </>
                     )}
                   </div>
@@ -138,17 +180,27 @@ export default function ExperienceMagazine({ data, style }: Props) {
                           {/* Drop cap for first paragraph */}
                           {descIdx === 0 ? (
                             <div className="flex gap-4">
-                              <ContrastText backgroundColor={colors.primary} className="w-16 h-16 flex items-center justify-center text-3xl font-black flex-shrink-0">
+                              <ContrastText
+                                backgroundColor={colors.primary}
+                                className="w-16 h-16 flex items-center justify-center text-3xl font-black flex-shrink-0"
+                              >
                                 {descIdx + 1}
                               </ContrastText>
-                              <p className="text-lg leading-relaxed pt-2">{desc}</p>
+                              <p className="text-lg leading-relaxed pt-2">
+                                {desc}
+                              </p>
                             </div>
                           ) : (
                             <div className="flex gap-4">
-                              <ContrastText backgroundColor={colors.accent} className="w-16 h-16 flex items-center justify-center text-2xl font-black flex-shrink-0">
+                              <ContrastText
+                                backgroundColor={colors.accent}
+                                className="w-16 h-16 flex items-center justify-center text-2xl font-black flex-shrink-0"
+                              >
                                 {descIdx + 1}
                               </ContrastText>
-                              <p className="text-lg leading-relaxed pt-3">{desc}</p>
+                              <p className="text-lg leading-relaxed pt-3">
+                                {desc}
+                              </p>
                             </div>
                           )}
                         </div>
@@ -163,35 +215,51 @@ export default function ExperienceMagazine({ data, style }: Props) {
                         borderColor: colors.accent,
                       }}
                     >
-                      <div className="font-black text-sm mb-3" style={{ color: colors.accent }}>
+                      <div
+                        className="font-black text-sm mb-3"
+                        style={{ color: colors.accent }}
+                      >
                         KEY TAKEAWAY
                       </div>
-                      <p className="font-bold text-xl" style={{ color: colors.primary }}>
-                        {exp.description.length} major contributions delivered across {exp.current ? 'ongoing' : 'completed'} tenure
+                      <p
+                        className="font-bold text-xl"
+                        style={{ color: colors.primary }}
+                      >
+                        {exp.description.length} major contributions delivered
+                        across {exp.current ? "ongoing" : "completed"} tenure
                       </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Article Footer */}
-                <div className="mt-8 pt-8 border-t-2" style={{ borderColor: `${colors.primary}20` }}>
+                <div
+                  className="mt-8 pt-8 border-t-2"
+                  style={{ borderColor: `${colors.primary}20` }}
+                >
                   <div className="flex justify-between items-center">
                     <div className="flex gap-3">
-                      {skills.flatMap(s => s.items).slice(0, 5).map((skill, skillIdx) => (
-                        <span
-                          key={skillIdx}
-                          className="px-4 py-2 font-bold text-sm"
-                          style={{
-                            backgroundColor: `${colors.primary}15`,
-                            color: colors.primary,
-                          }}
-                        >
-                          #{skill}
-                        </span>
-                      ))}
+                      {skills
+                        .flatMap((s) => s.items)
+                        .slice(0, 5)
+                        .map((skill, skillIdx) => (
+                          <span
+                            key={skillIdx}
+                            className="px-4 py-2 font-bold text-sm"
+                            style={{
+                              backgroundColor: `${colors.primary}15`,
+                              color: colors.primary,
+                            }}
+                          >
+                            #{skill}
+                          </span>
+                        ))}
                     </div>
                     {exp.current && (
-                      <ContrastText backgroundColor={colors.accent} className="px-6 py-3 font-black">
+                      <ContrastText
+                        backgroundColor={colors.accent}
+                        className="px-6 py-3 font-black"
+                      >
                         ⭐ CURRENT POSITION
                       </ContrastText>
                     )}
@@ -201,9 +269,17 @@ export default function ExperienceMagazine({ data, style }: Props) {
                 {/* Page separator */}
                 {idx < experience.length - 1 && (
                   <div className="my-12 flex items-center gap-4">
-                    <div className="flex-1 h-px" style={{ backgroundColor: colors.primary }} />
-                    <div className="text-4xl" style={{ color: colors.accent }}>✦</div>
-                    <div className="flex-1 h-px" style={{ backgroundColor: colors.primary }} />
+                    <div
+                      className="flex-1 h-px"
+                      style={{ backgroundColor: colors.primary }}
+                    />
+                    <div className="text-4xl" style={{ color: colors.accent }}>
+                      ✦
+                    </div>
+                    <div
+                      className="flex-1 h-px"
+                      style={{ backgroundColor: colors.primary }}
+                    />
                   </div>
                 )}
               </article>
@@ -217,7 +293,10 @@ export default function ExperienceMagazine({ data, style }: Props) {
         <div className="grid grid-cols-2 gap-12">
           {education.length > 0 && (
             <section>
-              <h3 className="text-3xl font-black mb-6" style={{ color: colors.primary }}>
+              <h3
+                className="text-3xl font-black mb-6"
+                style={{ color: colors.primary }}
+              >
                 CREDENTIALS
               </h3>
               <div className="space-y-4">
@@ -232,7 +311,8 @@ export default function ExperienceMagazine({ data, style }: Props) {
                       {edu.institution}
                     </p>
                     <p style={{ color: colors.secondary }}>
-                      {edu.field && `${edu.field} • `}{edu.graduationDate}
+                      {edu.field && `${edu.field} • `}
+                      {edu.graduationDate}
                     </p>
                   </div>
                 ))}
@@ -242,7 +322,10 @@ export default function ExperienceMagazine({ data, style }: Props) {
 
           {skills.length > 0 && (
             <section>
-              <h3 className="text-3xl font-black mb-6" style={{ color: colors.primary }}>
+              <h3
+                className="text-3xl font-black mb-6"
+                style={{ color: colors.primary }}
+              >
                 EXPERTISE
               </h3>
               <div className="space-y-4">

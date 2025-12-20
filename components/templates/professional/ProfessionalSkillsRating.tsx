@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -18,16 +18,26 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-14 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Header */}
       <header className="mb-10">
-        <h1 className="text-6xl font-bold mb-3" style={{ color: colors.primary }}>
+        <h1
+          className="text-6xl font-bold mb-3"
+          style={{ color: colors.primary }}
+        >
           {personalInfo.name}
         </h1>
         <div className="flex items-center gap-4 mb-6">
-          <div className="h-1 w-20" style={{ backgroundColor: colors.accent }} />
-          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
+          <div
+            className="h-1 w-20"
+            style={{ backgroundColor: colors.accent }}
+          />
+          <ContrastText
+            backgroundColor={colors.accent}
+            as="h2"
+            className="text-2xl"
+          >
             {personalInfo.title}
           </ContrastText>
         </div>
@@ -48,15 +58,24 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
       {/* Skills with Star Ratings */}
       {skills.length > 0 && (
         <section className="mb-10">
-          <h3 className="text-2xl font-bold mb-8 uppercase" style={{ color: colors.primary }}>
+          <h3
+            className="text-2xl font-bold mb-8 uppercase"
+            style={{ color: colors.primary }}
+          >
             Professional Skills
           </h3>
 
           <div className="space-y-8">
             {skills.map((skillGroup, groupIdx) => (
               <div key={groupIdx}>
-                <h4 className="text-xl font-bold mb-5 flex items-center gap-3" style={{ color: colors.secondary }}>
-                  <ContrastText backgroundColor={colors.accent} className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
+                <h4
+                  className="text-xl font-bold mb-5 flex items-center gap-3"
+                  style={{ color: colors.secondary }}
+                >
+                  <ContrastText
+                    backgroundColor={colors.accent}
+                    className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+                  >
                     {groupIdx + 1}
                   </ContrastText>
                   {skillGroup.category}
@@ -77,7 +96,7 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
                             <svg
                               key={star}
                               className="w-5 h-5"
-                              fill={star <= rating ? colors.accent : 'none'}
+                              fill={star <= rating ? colors.accent : "none"}
                               stroke={colors.accent}
                               strokeWidth="1"
                               viewBox="0 0 24 24"
@@ -115,7 +134,10 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
       {/* Experience */}
       {experience.length > 0 && (
         <section className="mb-10">
-          <h3 className="text-2xl font-bold mb-6 uppercase" style={{ color: colors.primary }}>
+          <h3
+            className="text-2xl font-bold mb-6 uppercase"
+            style={{ color: colors.primary }}
+          >
             Experience
           </h3>
           <div className="space-y-6">
@@ -123,16 +145,25 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
               <div key={exp.id}>
                 <div className="flex justify-between items-baseline mb-2">
                   <h4 className="text-xl font-bold">{exp.position}</h4>
-                  <span className="text-sm font-semibold" style={{ color: colors.secondary }}>
-                    {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: colors.secondary }}
+                  >
+                    {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                   </span>
                 </div>
-                <p className="text-lg font-semibold mb-3" style={{ color: colors.primary }}>
+                <p
+                  className="text-lg font-semibold mb-3"
+                  style={{ color: colors.primary }}
+                >
                   {exp.company}
                 </p>
                 <ul className="space-y-1">
                   {exp.description.map((desc, idx) => (
-                    <li key={`description-${idx}`} className="flex items-start gap-2">
+                    <li
+                      key={`description-${idx}`}
+                      className="flex items-start gap-2"
+                    >
                       <span style={{ color: colors.accent }}>▸</span>
                       <span>{desc}</span>
                     </li>
@@ -147,7 +178,10 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
       {/* Education */}
       {education.length > 0 && (
         <section>
-          <h3 className="text-2xl font-bold mb-6 uppercase" style={{ color: colors.primary }}>
+          <h3
+            className="text-2xl font-bold mb-6 uppercase"
+            style={{ color: colors.primary }}
+          >
             Education
           </h3>
           <div className="space-y-4">
@@ -156,7 +190,8 @@ export default function ProfessionalSkillsRating({ data, style }: Props) {
                 <h4 className="font-bold text-lg">{edu.degree}</h4>
                 <p style={{ color: colors.primary }}>{edu.institution}</p>
                 <p className="text-sm" style={{ color: colors.secondary }}>
-                  {edu.field && `${edu.field} • `}{edu.graduationDate}
+                  {edu.field && `${edu.field} • `}
+                  {edu.graduationDate}
                 </p>
               </div>
             ))}

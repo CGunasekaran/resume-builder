@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -25,7 +25,7 @@ export default function MinimalistElite({ data, style }: Props) {
       style={{
         fontFamily: fontFamily,
         fontSize: `${fontSize.body}px`,
-        color: colors.text,
+        color: "#000000",
       }}
     >
       {/* Ultra-minimal header */}
@@ -103,7 +103,11 @@ export default function MinimalistElite({ data, style }: Props) {
             {/* Experience */}
             {experience.length > 0 && (
               <section>
-                <ContrastText backgroundColor={colors.primary} as="h2" className="text-xs uppercase tracking-widest mb-6 font-medium">
+                <ContrastText
+                  backgroundColor={colors.primary}
+                  as="h2"
+                  className="text-xs uppercase tracking-widest mb-6 font-medium"
+                >
                   Experience
                 </ContrastText>
                 <div className="space-y-8">

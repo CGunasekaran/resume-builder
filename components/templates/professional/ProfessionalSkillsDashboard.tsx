@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -13,11 +13,17 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-12 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Header */}
-      <header className="mb-10 text-center pb-8 border-b-2" style={{ borderColor: colors.primary }}>
-        <h1 className="text-5xl font-bold mb-3" style={{ color: colors.primary }}>
+      <header
+        className="mb-10 text-center pb-8 border-b-2"
+        style={{ borderColor: colors.primary }}
+      >
+        <h1
+          className="text-5xl font-bold mb-3"
+          style={{ color: colors.primary }}
+        >
           {personalInfo.name}
         </h1>
         <h2 className="text-2xl mb-6" style={{ color: colors.secondary }}>
@@ -35,17 +41,25 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
       {/* Summary */}
       {personalInfo.summary && (
         <section className="mb-10">
-          <h3 className="text-lg font-bold mb-4 uppercase tracking-wide text-center" style={{ color: colors.primary }}>
+          <h3
+            className="text-lg font-bold mb-4 uppercase tracking-wide text-center"
+            style={{ color: colors.primary }}
+          >
             Professional Profile
           </h3>
-          <p className="leading-relaxed text-center max-w-4xl mx-auto">{personalInfo.summary}</p>
+          <p className="leading-relaxed text-center max-w-4xl mx-auto">
+            {personalInfo.summary}
+          </p>
         </section>
       )}
 
       {/* Skills Dashboard */}
       {skills.length > 0 && (
         <section className="mb-10">
-          <h3 className="text-lg font-bold mb-8 uppercase tracking-wide text-center" style={{ color: colors.primary }}>
+          <h3
+            className="text-lg font-bold mb-8 uppercase tracking-wide text-center"
+            style={{ color: colors.primary }}
+          >
             Skills Dashboard
           </h3>
 
@@ -54,10 +68,16 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
               <div key={groupIdx} className="mb-10 last:mb-0">
                 {/* Category with icon */}
                 <div className="flex items-center justify-center gap-3 mb-6">
-                  <ContrastText backgroundColor={colors.primary} className="w-10 h-10 rounded-full flex items-center justify-center font-bold">
+                  <ContrastText
+                    backgroundColor={colors.primary}
+                    className="w-10 h-10 rounded-full flex items-center justify-center font-bold"
+                  >
                     {groupIdx + 1}
                   </ContrastText>
-                  <h4 className="text-2xl font-bold" style={{ color: colors.secondary }}>
+                  <h4
+                    className="text-2xl font-bold"
+                    style={{ color: colors.secondary }}
+                  >
                     {skillGroup.category}
                   </h4>
                 </div>
@@ -65,9 +85,9 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
                 {/* Skills in cards with progress */}
                 <div className="grid grid-cols-3 gap-6">
                   {skillGroup.items.map((skill, idx) => {
-                    const score = 7 + Math.floor(Math.random() * 3);
+                    const score = 7 + ((idx * 2) % 3);
                     const percentage = (score / 10) * 100;
-                    
+
                     return (
                       <div
                         key={idx}
@@ -100,13 +120,18 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
                               stroke={colors.primary}
                               strokeWidth="8"
                               fill="none"
-                              strokeDasharray={`${(percentage / 100) * 251} 251`}
+                              strokeDasharray={`${
+                                (percentage / 100) * 251
+                              } 251`}
                               strokeLinecap="round"
                             />
                           </svg>
                           {/* Score in center */}
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <span className="text-3xl font-black" style={{ color: colors.primary }}>
+                            <span
+                              className="text-3xl font-black"
+                              style={{ color: colors.primary }}
+                            >
                               {score}
                             </span>
                           </div>
@@ -138,7 +163,10 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
       {/* Experience */}
       {experience.length > 0 && (
         <section className="mb-10">
-          <h3 className="text-lg font-bold mb-6 uppercase tracking-wide text-center" style={{ color: colors.primary }}>
+          <h3
+            className="text-lg font-bold mb-6 uppercase tracking-wide text-center"
+            style={{ color: colors.primary }}
+          >
             Professional Experience
           </h3>
           <div className="max-w-4xl mx-auto space-y-6">
@@ -146,16 +174,25 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
               <div key={exp.id}>
                 <div className="flex justify-between items-baseline mb-2">
                   <h4 className="text-xl font-bold">{exp.position}</h4>
-                  <span className="text-sm font-semibold" style={{ color: colors.secondary }}>
-                    {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                  <span
+                    className="text-sm font-semibold"
+                    style={{ color: colors.secondary }}
+                  >
+                    {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                   </span>
                 </div>
-                <p className="text-lg font-semibold mb-3" style={{ color: colors.primary }}>
+                <p
+                  className="text-lg font-semibold mb-3"
+                  style={{ color: colors.primary }}
+                >
                   {exp.company}
                 </p>
                 <ul className="space-y-1">
                   {exp.description.map((desc, idx) => (
-                    <li key={`description-${idx}`} className="flex items-start gap-2">
+                    <li
+                      key={`description-${idx}`}
+                      className="flex items-start gap-2"
+                    >
                       <span style={{ color: colors.accent }}>•</span>
                       <span>{desc}</span>
                     </li>
@@ -170,7 +207,10 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
       {/* Education */}
       {education.length > 0 && (
         <section>
-          <h3 className="text-lg font-bold mb-6 uppercase tracking-wide text-center" style={{ color: colors.primary }}>
+          <h3
+            className="text-lg font-bold mb-6 uppercase tracking-wide text-center"
+            style={{ color: colors.primary }}
+          >
             Education
           </h3>
           <div className="max-w-3xl mx-auto space-y-4">
@@ -179,7 +219,8 @@ export default function ProfessionalSkillsDashboard({ data, style }: Props) {
                 <h4 className="font-bold text-lg">{edu.degree}</h4>
                 <p style={{ color: colors.primary }}>{edu.institution}</p>
                 <p className="text-sm" style={{ color: colors.secondary }}>
-                  {edu.field && `${edu.field} • `}{edu.graduationDate}
+                  {edu.field && `${edu.field} • `}
+                  {edu.graduationDate}
                 </p>
               </div>
             ))}

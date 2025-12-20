@@ -13,13 +13,13 @@ export default function ModernTechStack({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-slate-900 p-10 shadow-lg"
-      style={{ fontFamily: "'Fira Code', monospace" }}
+      style={{ fontFamily: "'Fira Code', monospace", color: "#000000" }}
     >
       {/* Terminal-style Header */}
       <header className="mb-8">
         <ContrastText
           backgroundColor="#0f172a"
-          className="mb-4 text-sm"
+          className="mb-4 text-base"
           style={{ color: colors.accent }}
         >
           <span className="opacity-60">user@resume:~$</span> cat profile.json
@@ -27,7 +27,7 @@ export default function ModernTechStack({ data, style }: Props) {
         <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
           <ContrastText
             backgroundColor="#1e293b"
-            className="text-sm mb-2"
+            className="text-base mb-2"
             style={{ color: colors.accent }}
           >
             {"{"}
@@ -70,7 +70,7 @@ export default function ModernTechStack({ data, style }: Props) {
             </div>
             <div>{"}"},</div>
           </div>
-          <div className="text-sm" style={{ color: colors.accent }}>
+          <div className="text-base" style={{ color: colors.accent }}>
             {"}"}
           </div>
         </div>
@@ -83,10 +83,15 @@ export default function ModernTechStack({ data, style }: Props) {
             <span className="opacity-60">user@resume:~$</span> cat about.md
           </div>
           <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
-            <div className="text-sm opacity-60 mb-2">
+            <div className="text-base opacity-60 mb-2">
               // Professional Summary
             </div>
-            <p className="leading-relaxed text-sm">{personalInfo.summary}</p>
+            <p
+              className="leading-relaxed text-base"
+              style={{ lineHeight: 1.6 }}
+            >
+              {personalInfo.summary}
+            </p>
           </div>
         </section>
       )}
@@ -94,24 +99,27 @@ export default function ModernTechStack({ data, style }: Props) {
       {/* Experience as Code Blocks */}
       {experience.length > 0 && (
         <section className="mb-8">
-          <div className="text-sm mb-2" style={{ color: colors.accent }}>
+          <div className="text-base mb-2" style={{ color: colors.accent }}>
             <span className="opacity-60">user@resume:~$</span> cat experience.js
           </div>
           <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">
             <div className="space-y-6">
               {experience.map((exp, idx) => (
                 <div key={exp.id}>
-                  <div className="text-sm opacity-60 mb-2">
+                  <div className="text-base opacity-60 mb-2">
                     {"// Experience #" + (idx + 1)}
                   </div>
-                  <div className="text-sm mb-2">
+                  <div className="text-base mb-2">
                     <span className="text-purple-400">const</span>{" "}
                     <span style={{ color: colors.accent }}>
                       experience{idx + 1}
                     </span>{" "}
                     = {"{"}
                   </div>
-                  <div className="pl-4 space-y-1 text-sm">
+                  <div
+                    className="pl-4 space-y-1 text-base leading-relaxed"
+                    style={{ lineHeight: 1.6 }}
+                  >
                     <div>
                       <span style={{ color: colors.accent }}>position:</span>{" "}
                       <span className="text-green-400">'{exp.position}'</span>,
@@ -144,7 +152,7 @@ export default function ModernTechStack({ data, style }: Props) {
                     </div>
                     <div>]</div>
                   </div>
-                  <div className="text-sm">{"};"}</div>
+                  <div className="text-base">{"};"};</div>
                 </div>
               ))}
             </div>
@@ -156,7 +164,7 @@ export default function ModernTechStack({ data, style }: Props) {
       <div className="grid grid-cols-2 gap-6">
         {skills.length > 0 && (
           <section>
-            <div className="text-sm mb-2" style={{ color: colors.accent }}>
+            <div className="text-base mb-2" style={{ color: colors.accent }}>
               <span className="opacity-60">user@resume:~$</span> cat skills.yml
             </div>
             <div className="bg-slate-800 rounded-lg p-6 border border-slate-700">

@@ -13,7 +13,7 @@ export default function ModernGradientFlow({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg overflow-hidden"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Gradient Header */}
       <header
@@ -139,7 +139,10 @@ export default function ModernGradientFlow({ data, style }: Props) {
                   </div>
                   <ul className="space-y-2">
                     {exp.description.map((desc, descIdx) => (
-                      <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
+                      <li
+                        key={`${exp.id}-desc-${descIdx}`}
+                        className="flex items-start gap-3"
+                      >
                         <div
                           className="mt-2 w-2 h-2 rounded-full flex-shrink-0"
                           style={{ backgroundColor: colors.accent }}
@@ -158,7 +161,11 @@ export default function ModernGradientFlow({ data, style }: Props) {
         <div className="grid grid-cols-2 gap-8">
           {education.length > 0 && (
             <section>
-              <ContrastText backgroundColor={colors.accent} as="h3" className="text-2xl font-black mb-6 uppercase">
+              <ContrastText
+                backgroundColor={colors.accent}
+                as="h3"
+                className="text-2xl font-black mb-6 uppercase"
+              >
                 Education
               </ContrastText>
               <div className="space-y-4">

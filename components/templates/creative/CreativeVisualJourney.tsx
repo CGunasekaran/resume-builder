@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -10,19 +10,19 @@ export default function CreativeVisualJourney({ data, style }: Props) {
   const { personalInfo, experience, education, skills } = data;
   const { colors, fontSize, fontFamily } = style;
 
-  const icons = ['🚀', '⭐', '💡', '🎯', '🏆', '🌟', '✨', '💫'];
+  const icons = ["🚀", "⭐", "💡", "🎯", "🏆", "🌟", "✨", "💫"];
 
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Hero Header */}
       <header
         className="relative p-12 overflow-hidden"
         style={{
           background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`,
-          color: 'white',
+          color: "white",
         }}
       >
         {/* Background pattern */}
@@ -59,7 +59,9 @@ export default function CreativeVisualJourney({ data, style }: Props) {
               }}
             >
               <div className="text-5xl mb-4">💬</div>
-              <p className="text-xl leading-relaxed font-medium">{personalInfo.summary}</p>
+              <p className="text-xl leading-relaxed font-medium">
+                {personalInfo.summary}
+              </p>
             </div>
           </section>
         )}
@@ -67,7 +69,10 @@ export default function CreativeVisualJourney({ data, style }: Props) {
         {/* The Journey - Experience */}
         {experience.length > 0 && (
           <section className="mb-12">
-            <h3 className="text-4xl font-black text-center mb-12" style={{ color: colors.primary }}>
+            <h3
+              className="text-4xl font-black text-center mb-12"
+              style={{ color: colors.primary }}
+            >
               My Professional Journey
             </h3>
 
@@ -91,16 +96,24 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                       {/* Header */}
                       <div className="mb-4">
                         <div className="flex items-center gap-3 mb-3">
-                          <h4 className="text-3xl font-black">{exp.position}</h4>
+                          <h4 className="text-3xl font-black">
+                            {exp.position}
+                          </h4>
                           {exp.current && (
-                            <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full text-sm font-bold animate-pulse">
+                            <ContrastText
+                              backgroundColor={colors.accent}
+                              className="px-4 py-2 rounded-full text-sm font-bold animate-pulse"
+                            >
                               🔥 NOW
                             </ContrastText>
                           )}
                         </div>
-                        
+
                         <div className="flex items-center gap-4 flex-wrap">
-                          <p className="text-2xl font-bold" style={{ color: colors.primary }}>
+                          <p
+                            className="text-2xl font-bold"
+                            style={{ color: colors.primary }}
+                          >
                             {exp.company}
                           </p>
                           <div
@@ -110,10 +123,14 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                               color: colors.secondary,
                             }}
                           >
-                            {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                            {exp.startDate} -{" "}
+                            {exp.current ? "Present" : exp.endDate}
                           </div>
                           {exp.location && (
-                            <div className="text-sm" style={{ color: colors.secondary }}>
+                            <div
+                              className="text-sm"
+                              style={{ color: colors.secondary }}
+                            >
                               📍 {exp.location}
                             </div>
                           )}
@@ -131,7 +148,10 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                               borderLeft: `4px solid ${colors.accent}`,
                             }}
                           >
-                            <ContrastText backgroundColor={colors.accent} className="w-10 h-10 rounded-xl flex items-center justify-center font-black flex-shrink-0">
+                            <ContrastText
+                              backgroundColor={colors.accent}
+                              className="w-10 h-10 rounded-xl flex items-center justify-center font-black flex-shrink-0"
+                            >
                               {descIdx + 1}
                             </ContrastText>
                             <p className="leading-relaxed pt-2">{desc}</p>
@@ -151,9 +171,18 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                         }}
                       />
                       <div className="flex gap-2">
-                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.primary }} />
-                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.accent }} />
-                        <div className="w-2 h-2 rounded-full" style={{ backgroundColor: colors.secondary }} />
+                        <div
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: colors.primary }}
+                        />
+                        <div
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: colors.accent }}
+                        />
+                        <div
+                          className="w-2 h-2 rounded-full"
+                          style={{ backgroundColor: colors.secondary }}
+                        />
                       </div>
                     </div>
                   )}
@@ -167,7 +196,10 @@ export default function CreativeVisualJourney({ data, style }: Props) {
         <div className="grid grid-cols-2 gap-10">
           {education.length > 0 && (
             <section>
-              <h3 className="text-2xl font-black mb-6 flex items-center gap-3" style={{ color: colors.primary }}>
+              <h3
+                className="text-2xl font-black mb-6 flex items-center gap-3"
+                style={{ color: colors.primary }}
+              >
                 <span className="text-3xl">🎓</span>
                 Education
               </h3>
@@ -180,12 +212,22 @@ export default function CreativeVisualJourney({ data, style }: Props) {
                       background: `linear-gradient(135deg, ${colors.primary}10, ${colors.accent}10)`,
                     }}
                   >
-                    <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">{edu.degree}</ContrastText>
-                    <p className="font-semibold" style={{ color: colors.primary }}>
+                    <ContrastText
+                      backgroundColor={colors.primary}
+                      as="h4"
+                      className="font-bold text-lg"
+                    >
+                      {edu.degree}
+                    </ContrastText>
+                    <p
+                      className="font-semibold"
+                      style={{ color: colors.primary }}
+                    >
                       {edu.institution}
                     </p>
                     <p style={{ color: colors.secondary }}>
-                      {edu.field && `${edu.field} • `}{edu.graduationDate}
+                      {edu.field && `${edu.field} • `}
+                      {edu.graduationDate}
                     </p>
                   </div>
                 ))}
@@ -195,14 +237,19 @@ export default function CreativeVisualJourney({ data, style }: Props) {
 
           {skills.length > 0 && (
             <section>
-              <h3 className="text-2xl font-black mb-6 flex items-center gap-3" style={{ color: colors.primary }}>
+              <h3
+                className="text-2xl font-black mb-6 flex items-center gap-3"
+                style={{ color: colors.primary }}
+              >
                 <span className="text-3xl">⚡</span>
                 Skills
               </h3>
               <div className="space-y-4">
                 {skills.map((skillGroup, idx) => (
                   <div key={`experience-${idx}`}>
-                    <h4 className="font-bold mb-3 text-lg">{skillGroup.category}</h4>
+                    <h4 className="font-bold mb-3 text-lg">
+                      {skillGroup.category}
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span

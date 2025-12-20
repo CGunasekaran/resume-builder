@@ -2,7 +2,7 @@
 
 import { useResumeStore } from "@/lib/store/resumeStore";
 import { TEMPLATES } from "./TemplateRegistry";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 export default function TemplateRenderer() {
   const resumeData = useResumeStore((state) => state.resumeData);
@@ -47,10 +47,9 @@ export default function TemplateRenderer() {
           box-sizing: border-box;
         }
 
-        /* Ensure minimum font sizes for readability */
+        /* Ensure minimum font sizes for readability - removed global override to allow template customization */
         #resume-preview {
-          font-size: 14px !important;
-          line-height: 1.4 !important;
+          /* Removed font-size and line-height !important overrides */
         }
 
         #resume-preview h1 {
@@ -77,11 +76,11 @@ export default function TemplateRenderer() {
           font-weight: 500 !important;
         }
 
+        /* Removed global overrides - let templates control their own typography */
         #resume-preview p,
         #resume-preview span,
         #resume-preview div {
-          font-size: 14px !important;
-          line-height: 1.4 !important;
+          /* Removed font-size and line-height !important overrides */
         }
 
         #resume-preview .text-xs {
@@ -89,31 +88,31 @@ export default function TemplateRenderer() {
         }
 
         #resume-preview .text-sm {
-          font-size: 13px !important;
-        }
-
-        #resume-preview .text-base {
           font-size: 14px !important;
         }
 
-        #resume-preview .text-lg {
+        #resume-preview .text-base {
           font-size: 16px !important;
         }
 
-        #resume-preview .text-xl {
+        #resume-preview .text-lg {
           font-size: 18px !important;
         }
 
+        #resume-preview .text-xl {
+          font-size: 20px !important;
+        }
+
         #resume-preview .text-2xl {
-          font-size: 22px !important;
+          font-size: 24px !important;
         }
 
         #resume-preview .text-3xl {
-          font-size: 26px !important;
+          font-size: 30px !important;
         }
 
         #resume-preview .text-4xl {
-          font-size: 32px !important;
+          font-size: 36px !important;
         }
 
         /* Improve text contrast for better readability */

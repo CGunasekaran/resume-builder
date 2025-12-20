@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -13,13 +13,19 @@ export default function ProfessionalCompact({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-10 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text, fontSize: '10pt' }}
+      style={{ fontFamily: fontFamily, color: "#000000", fontSize: "10pt" }}
     >
       {/* Compact Header */}
-      <header className="mb-6 pb-4 border-b-2" style={{ borderColor: colors.primary }}>
+      <header
+        className="mb-6 pb-4 border-b-2"
+        style={{ borderColor: colors.primary }}
+      >
         <div className="flex justify-between items-start">
           <div>
-            <h1 className="text-4xl font-bold mb-1" style={{ color: colors.primary }}>
+            <h1
+              className="text-4xl font-bold mb-1"
+              style={{ color: colors.primary }}
+            >
               {personalInfo.name}
             </h1>
             <h2 className="text-lg" style={{ color: colors.secondary }}>
@@ -38,7 +44,10 @@ export default function ProfessionalCompact({ data, style }: Props) {
       {/* Summary */}
       {personalInfo.summary && (
         <section className="mb-5">
-          <h3 className="text-xs uppercase tracking-wide font-bold mb-2" style={{ color: colors.primary }}>
+          <h3
+            className="text-xs uppercase tracking-wide font-bold mb-2"
+            style={{ color: colors.primary }}
+          >
             Professional Summary
           </h3>
           <p className="text-sm leading-snug">{personalInfo.summary}</p>
@@ -52,7 +61,10 @@ export default function ProfessionalCompact({ data, style }: Props) {
           {/* Experience */}
           {experience.length > 0 && (
             <section>
-              <h3 className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b" style={{ color: colors.primary, borderColor: colors.primary }}>
+              <h3
+                className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b"
+                style={{ color: colors.primary, borderColor: colors.primary }}
+              >
                 Professional Experience
               </h3>
               <div className="space-y-4">
@@ -60,17 +72,30 @@ export default function ProfessionalCompact({ data, style }: Props) {
                   <div key={exp.id}>
                     <div className="flex justify-between items-baseline mb-1">
                       <h4 className="font-bold text-sm">{exp.position}</h4>
-                      <span className="text-xs" style={{ color: colors.secondary }}>
-                        {exp.startDate} - {exp.current ? 'Present' : exp.endDate}
+                      <span
+                        className="text-xs"
+                        style={{ color: colors.secondary }}
+                      >
+                        {exp.startDate} -{" "}
+                        {exp.current ? "Present" : exp.endDate}
                       </span>
                     </div>
-                    <p className="font-semibold text-xs mb-1" style={{ color: colors.primary }}>
+                    <p
+                      className="font-semibold text-xs mb-1"
+                      style={{ color: colors.primary }}
+                    >
                       {exp.company}
                     </p>
                     <ul className="space-y-0.5 text-xs">
                       {exp.description.map((desc, idx) => (
-                        <li key={`description-${idx}`} className="flex items-start gap-1.5 leading-tight">
-                          <span className="mt-1 w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: colors.primary }} />
+                        <li
+                          key={`description-${idx}`}
+                          className="flex items-start gap-1.5 leading-tight"
+                        >
+                          <span
+                            className="mt-1 w-1 h-1 rounded-full flex-shrink-0"
+                            style={{ backgroundColor: colors.primary }}
+                          />
                           <span>{desc}</span>
                         </li>
                       ))}
@@ -87,15 +112,23 @@ export default function ProfessionalCompact({ data, style }: Props) {
           {/* Skills */}
           {skills.length > 0 && (
             <section>
-              <h3 className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b" style={{ color: colors.primary, borderColor: colors.primary }}>
+              <h3
+                className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b"
+                style={{ color: colors.primary, borderColor: colors.primary }}
+              >
                 Skills
               </h3>
               <div className="space-y-2">
                 {skills.map((skillGroup, idx) => (
                   <div key={`skills-${idx}`}>
-                    <h4 className="font-bold text-xs mb-1">{skillGroup.category}</h4>
-                    <p className="text-xs leading-tight" style={{ color: colors.secondary }}>
-                      {skillGroup.items.join(', ')}
+                    <h4 className="font-bold text-xs mb-1">
+                      {skillGroup.category}
+                    </h4>
+                    <p
+                      className="text-xs leading-tight"
+                      style={{ color: colors.secondary }}
+                    >
+                      {skillGroup.items.join(", ")}
                     </p>
                   </div>
                 ))}
@@ -106,7 +139,10 @@ export default function ProfessionalCompact({ data, style }: Props) {
           {/* Education */}
           {education.length > 0 && (
             <section>
-              <h3 className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b" style={{ color: colors.primary, borderColor: colors.primary }}>
+              <h3
+                className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b"
+                style={{ color: colors.primary, borderColor: colors.primary }}
+              >
                 Education
               </h3>
               <div className="space-y-2">
@@ -128,7 +164,10 @@ export default function ProfessionalCompact({ data, style }: Props) {
           {/* Certifications */}
           {certifications && certifications.length > 0 && (
             <section>
-              <h3 className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b" style={{ color: colors.primary, borderColor: colors.primary }}>
+              <h3
+                className="text-xs uppercase tracking-wide font-bold mb-3 pb-1 border-b"
+                style={{ color: colors.primary, borderColor: colors.primary }}
+              >
                 Certifications
               </h3>
               <div className="space-y-2">

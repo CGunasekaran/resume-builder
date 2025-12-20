@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -13,14 +13,20 @@ export default function ProfessionalMinimal({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-16 shadow-lg"
-      style={{ fontFamily: fontFamily, color: '#2d3748' }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Minimal Header */}
       <header className="mb-12">
-        <h1 className="text-6xl font-light mb-3 tracking-tight" style={{ color: colors.primary }}>
+        <h1
+          className="text-6xl font-light mb-3 tracking-tight"
+          style={{ color: colors.primary }}
+        >
           {personalInfo.name}
         </h1>
-        <h2 className="text-xl font-light mb-8 tracking-wide" style={{ color: colors.secondary }}>
+        <h2
+          className="text-xl font-light mb-8 tracking-wide"
+          style={{ color: colors.secondary }}
+        >
           {personalInfo.title}
         </h2>
         <div className="flex gap-8 text-sm">
@@ -42,7 +48,10 @@ export default function ProfessionalMinimal({ data, style }: Props) {
       {/* Experience */}
       {experience.length > 0 && (
         <section className="mb-12">
-          <h3 className="text-xs uppercase tracking-widest mb-8 font-medium" style={{ color: colors.primary }}>
+          <h3
+            className="text-xs uppercase tracking-widest mb-8 font-medium"
+            style={{ color: colors.primary }}
+          >
             Experience
           </h3>
           <div className="space-y-10">
@@ -50,19 +59,34 @@ export default function ProfessionalMinimal({ data, style }: Props) {
               <div key={exp.id}>
                 <div className="grid grid-cols-4 gap-8 mb-4">
                   <div className="col-span-1">
-                    <p className="text-sm font-medium" style={{ color: colors.secondary }}>
-                      {exp.startDate}—<br />{exp.current ? 'Present' : exp.endDate}
+                    <p
+                      className="text-sm font-medium"
+                      style={{ color: colors.secondary }}
+                    >
+                      {exp.startDate}—<br />
+                      {exp.current ? "Present" : exp.endDate}
                     </p>
                   </div>
                   <div className="col-span-3">
                     <h4 className="text-2xl font-light mb-1">{exp.position}</h4>
-                    <p className="text-lg font-medium mb-4" style={{ color: colors.primary }}>
+                    <p
+                      className="text-lg font-medium mb-4"
+                      style={{ color: colors.primary }}
+                    >
                       {exp.company}
                     </p>
                     <ul className="space-y-2">
                       {exp.description.map((desc, idx) => (
-                        <li key={`description-${idx}`} className="leading-relaxed pl-4 relative">
-                          <span className="absolute left-0" style={{ color: colors.primary }}>—</span>
+                        <li
+                          key={`description-${idx}`}
+                          className="leading-relaxed pl-4 relative"
+                        >
+                          <span
+                            className="absolute left-0"
+                            style={{ color: colors.primary }}
+                          >
+                            —
+                          </span>
                           {desc}
                         </li>
                       ))}
@@ -79,7 +103,10 @@ export default function ProfessionalMinimal({ data, style }: Props) {
       <div className="grid grid-cols-2 gap-16">
         {education.length > 0 && (
           <section>
-            <h3 className="text-xs uppercase tracking-widest mb-6 font-medium" style={{ color: colors.primary }}>
+            <h3
+              className="text-xs uppercase tracking-widest mb-6 font-medium"
+              style={{ color: colors.primary }}
+            >
               Education
             </h3>
             <div className="space-y-6">
@@ -98,15 +125,21 @@ export default function ProfessionalMinimal({ data, style }: Props) {
 
         {skills.length > 0 && (
           <section>
-            <h3 className="text-xs uppercase tracking-widest mb-6 font-medium" style={{ color: colors.primary }}>
+            <h3
+              className="text-xs uppercase tracking-widest mb-6 font-medium"
+              style={{ color: colors.primary }}
+            >
               Skills
             </h3>
             <div className="space-y-4">
               {skills.map((skillGroup, idx) => (
                 <div key={`skills-${idx}`}>
                   <h4 className="font-medium mb-2">{skillGroup.category}</h4>
-                  <p className="text-sm leading-relaxed" style={{ color: colors.secondary }}>
-                    {skillGroup.items.join(' · ')}
+                  <p
+                    className="text-sm leading-relaxed"
+                    style={{ color: colors.secondary }}
+                  >
+                    {skillGroup.items.join(" · ")}
                   </p>
                 </div>
               ))}

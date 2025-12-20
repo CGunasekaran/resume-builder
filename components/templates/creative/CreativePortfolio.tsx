@@ -29,7 +29,7 @@ export default function CreativePortfolio({ data, style }: Props) {
       style={{
         fontFamily: fontFamily,
         fontSize: `${fontSize.body}px`,
-        color: colors.text,
+        color: "#000000",
       }}
     >
       {/* Creative Header with Gradient */}
@@ -151,7 +151,14 @@ export default function CreativePortfolio({ data, style }: Props) {
                 borderLeft: `4px solid ${colors.primary}`,
               }}
             >
-              <p className="leading-relaxed text-base italic">
+              <p
+                className="leading-relaxed italic"
+                style={{
+                  fontSize: "16px",
+                  lineHeight: "1.7",
+                  color: colors.text,
+                }}
+              >
                 "{personalInfo.summary}"
               </p>
             </div>
@@ -206,13 +213,17 @@ export default function CreativePortfolio({ data, style }: Props) {
                               <ContrastText
                                 backgroundColor={colors.primary}
                                 as="h4"
-                                className="font-bold text-lg"
+                                className="font-bold"
+                                style={{ fontSize: `${fontSize.subheading}px` }}
                               >
                                 {exp.position}
                               </ContrastText>
                               <p
                                 className="font-semibold"
-                                style={{ color: colors.secondary }}
+                                style={{
+                                  color: colors.secondary,
+                                  fontSize: "15px",
+                                }}
                               >
                                 {exp.company}
                               </p>
@@ -238,7 +249,13 @@ export default function CreativePortfolio({ data, style }: Props) {
                                   className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
                                   style={{ backgroundColor: colors.primary }}
                                 />
-                                <span className="text-sm leading-relaxed">
+                                <span
+                                  style={{
+                                    fontSize: "14px",
+                                    lineHeight: "1.6",
+                                    color: colors.text,
+                                  }}
+                                >
                                   {desc}
                                 </span>
                               </li>

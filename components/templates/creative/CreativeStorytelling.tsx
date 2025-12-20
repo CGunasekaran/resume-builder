@@ -13,7 +13,7 @@ export default function CreativeStorytelling({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg overflow-hidden"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Creative Header */}
       <header
@@ -28,7 +28,10 @@ export default function CreativeStorytelling({ data, style }: Props) {
 
         <div className="relative z-10">
           <div className="inline-block mb-4">
-            <ContrastText backgroundColor={colors.accent} className="px-6 py-2 rounded-full text-sm font-bold">
+            <ContrastText
+              backgroundColor={colors.accent}
+              className="px-6 py-2 rounded-full text-sm font-bold"
+            >
               MY STORY
             </ContrastText>
           </div>
@@ -120,7 +123,10 @@ export default function CreativeStorytelling({ data, style }: Props) {
                     }}
                   >
                     {/* Chapter number decoration */}
-                    <ContrastText backgroundColor={colors.primary} className="absolute -top-6 -right-6 w-32 h-32 rounded-full flex items-center justify-center opacity-10 font-black text-6xl">
+                    <ContrastText
+                      backgroundColor={colors.primary}
+                      className="absolute -top-6 -right-6 w-32 h-32 rounded-full flex items-center justify-center opacity-10 font-black text-6xl"
+                    >
                       {idx + 2}
                     </ContrastText>
 
@@ -177,7 +183,10 @@ export default function CreativeStorytelling({ data, style }: Props) {
                           className="flex items-start gap-4 p-4 rounded-xl"
                           style={{ backgroundColor: "white" }}
                         >
-                          <ContrastText backgroundColor={colors.accent} className="w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0">
+                          <ContrastText
+                            backgroundColor={colors.accent}
+                            className="w-8 h-8 rounded-full flex items-center justify-center font-bold flex-shrink-0"
+                          >
                             {descIdx + 1}
                           </ContrastText>
                           <p className="leading-relaxed pt-1">{desc}</p>
@@ -239,7 +248,11 @@ export default function CreativeStorytelling({ data, style }: Props) {
                 >
                   🎓
                 </div>
-                <ContrastText backgroundColor={colors.primary} as="h3" className="text-2xl font-black">
+                <ContrastText
+                  backgroundColor={colors.primary}
+                  as="h3"
+                  className="text-2xl font-black"
+                >
                   Education
                 </ContrastText>
               </div>

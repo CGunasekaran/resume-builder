@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -15,8 +15,8 @@ export default function ExperienceBlueprint({ data, style }: Props) {
       className="w-[210mm] min-h-[297mm] shadow-lg overflow-hidden"
       style={{
         fontFamily: "'Courier New', monospace",
-        background: '#0a4c7a',
-        color: 'white',
+        background: "#0a4c7a",
+        color: "#000000",
       }}
     >
       {/* Grid background */}
@@ -27,7 +27,7 @@ export default function ExperienceBlueprint({ data, style }: Props) {
             linear-gradient(0deg, rgba(255,255,255,0.1) 1px, transparent 1px),
             linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)
           `,
-          backgroundSize: '20px 20px',
+          backgroundSize: "20px 20px",
         }}
       />
 
@@ -41,7 +41,9 @@ export default function ExperienceBlueprint({ data, style }: Props) {
               <h2 className="text-2xl">{personalInfo.title}</h2>
             </div>
             <div className="text-right text-sm">
-              <div className="mb-2">PROJECT ID: {Date.now().toString().slice(-6)}</div>
+              <div className="mb-2">
+                PROJECT ID: {Date.now().toString().slice(-6)}
+              </div>
               <div>VERSION: 1.0</div>
               <div>STATUS: ACTIVE</div>
             </div>
@@ -74,12 +76,17 @@ export default function ExperienceBlueprint({ data, style }: Props) {
         {experience.length > 0 && (
           <section className="mb-8">
             <div className="border-4 border-white p-4 mb-6">
-              <h3 className="text-3xl font-bold">SECTION 2.0 - CAREER SPECIFICATIONS</h3>
+              <h3 className="text-3xl font-bold">
+                SECTION 2.0 - CAREER SPECIFICATIONS
+              </h3>
             </div>
 
             <div className="space-y-10">
               {experience.map((exp, idx) => (
-                <div key={exp.id} className="border-2 border-white p-8 relative">
+                <div
+                  key={exp.id}
+                  className="border-2 border-white p-8 relative"
+                >
                   {/* Drawing Number */}
                   <div className="absolute top-0 right-0 bg-white text-blue-900 px-4 py-2 font-bold">
                     DWG #{idx + 1}
@@ -88,13 +95,21 @@ export default function ExperienceBlueprint({ data, style }: Props) {
                   {/* Technical Header */}
                   <div className="grid grid-cols-12 gap-4 mb-6">
                     <div className="col-span-8 border-r-2 border-white pr-6">
-                      <div className="text-xs opacity-70 mb-1">POSITION TITLE</div>
-                      <h4 className="text-3xl font-bold mb-2">{exp.position}</h4>
-                      <div className="text-xs opacity-70 mb-1">ORGANIZATION</div>
+                      <div className="text-xs opacity-70 mb-1">
+                        POSITION TITLE
+                      </div>
+                      <h4 className="text-3xl font-bold mb-2">
+                        {exp.position}
+                      </h4>
+                      <div className="text-xs opacity-70 mb-1">
+                        ORGANIZATION
+                      </div>
                       <p className="text-xl font-bold">{exp.company}</p>
                       {exp.location && (
                         <>
-                          <div className="text-xs opacity-70 mb-1 mt-2">LOCATION</div>
+                          <div className="text-xs opacity-70 mb-1 mt-2">
+                            LOCATION
+                          </div>
                           <p>{exp.location}</p>
                         </>
                       )}
@@ -103,12 +118,18 @@ export default function ExperienceBlueprint({ data, style }: Props) {
                     <div className="col-span-4">
                       <div className="space-y-3">
                         <div>
-                          <div className="text-xs opacity-70 mb-1">START DATE</div>
+                          <div className="text-xs opacity-70 mb-1">
+                            START DATE
+                          </div>
                           <div className="font-bold">{exp.startDate}</div>
                         </div>
                         <div>
-                          <div className="text-xs opacity-70 mb-1">END DATE</div>
-                          <div className="font-bold">{exp.current ? 'ONGOING' : exp.endDate}</div>
+                          <div className="text-xs opacity-70 mb-1">
+                            END DATE
+                          </div>
+                          <div className="font-bold">
+                            {exp.current ? "ONGOING" : exp.endDate}
+                          </div>
                         </div>
                         {exp.current && (
                           <div className="bg-white text-blue-900 px-3 py-2 text-center font-bold text-sm">
@@ -121,16 +142,19 @@ export default function ExperienceBlueprint({ data, style }: Props) {
 
                   {/* Specifications Grid */}
                   <div className="border-t-2 border-white pt-6">
-                    <div className="text-xs mb-4 opacity-70">DETAILED SPECIFICATIONS</div>
-                    
+                    <div className="text-xs mb-4 opacity-70">
+                      DETAILED SPECIFICATIONS
+                    </div>
+
                     <div className="space-y-4">
                       {exp.description.map((desc, descIdx) => (
-                        <div key={`${exp.id}-desc-${descIdx}`} className="grid grid-cols-12 gap-4">
+                        <div
+                          key={`${exp.id}-desc-${descIdx}`}
+                          className="grid grid-cols-12 gap-4"
+                        >
                           {/* Spec Number */}
                           <div className="col-span-1">
-                            <div
-                              className="w-12 h-12 border-2 border-white flex items-center justify-center font-bold"
-                            >
+                            <div className="w-12 h-12 border-2 border-white flex items-center justify-center font-bold">
                               {idx + 1}.{descIdx + 1}
                             </div>
                           </div>
@@ -149,11 +173,18 @@ export default function ExperienceBlueprint({ data, style }: Props) {
                     <div className="flex justify-between items-center text-xs">
                       <div>
                         <span className="opacity-70">ACHIEVEMENT COUNT: </span>
-                        <span className="font-bold">{exp.description.length}</span>
+                        <span className="font-bold">
+                          {exp.description.length}
+                        </span>
                       </div>
                       <div>
                         <span className="opacity-70">SKILLS DEPLOYED: </span>
-                        <span className="font-bold">{skills.flatMap(s => s.items).slice(0, 3).join(', ')}</span>
+                        <span className="font-bold">
+                          {skills
+                            .flatMap((s) => s.items)
+                            .slice(0, 3)
+                            .join(", ")}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -177,7 +208,9 @@ export default function ExperienceBlueprint({ data, style }: Props) {
         <div className="grid grid-cols-2 gap-6">
           {education.length > 0 && (
             <section className="border-2 border-white p-6">
-              <div className="text-xs mb-3 opacity-70">SECTION 3.0 - QUALIFICATIONS</div>
+              <div className="text-xs mb-3 opacity-70">
+                SECTION 3.0 - QUALIFICATIONS
+              </div>
               <h3 className="text-xl font-bold mb-4">EDUCATION</h3>
               <div className="space-y-4">
                 {education.map((edu, idx) => (
@@ -194,12 +227,16 @@ export default function ExperienceBlueprint({ data, style }: Props) {
 
           {skills.length > 0 && (
             <section className="border-2 border-white p-6">
-              <div className="text-xs mb-3 opacity-70">SECTION 4.0 - TECHNICAL SPECS</div>
+              <div className="text-xs mb-3 opacity-70">
+                SECTION 4.0 - TECHNICAL SPECS
+              </div>
               <h3 className="text-xl font-bold mb-4">SKILLS</h3>
               <div className="space-y-3">
                 {skills.map((skillGroup, idx) => (
                   <div key={`experience-${idx}`}>
-                    <div className="text-xs opacity-70 mb-1">CAT-{idx + 1}: {skillGroup.category}</div>
+                    <div className="text-xs opacity-70 mb-1">
+                      CAT-{idx + 1}: {skillGroup.category}
+                    </div>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.map((skill, skillIdx) => (
                         <span
@@ -220,7 +257,10 @@ export default function ExperienceBlueprint({ data, style }: Props) {
         {/* Blueprint footer */}
         <footer className="mt-8 border-t-2 border-white pt-4 text-xs opacity-70 text-center">
           <div>CONFIDENTIAL DOCUMENT • FOR PROFESSIONAL USE ONLY</div>
-          <div className="mt-2">© {new Date().getFullYear()} {personalInfo.name} • ALL RIGHTS RESERVED</div>
+          <div className="mt-2">
+            © {new Date().getFullYear()} {personalInfo.name} • ALL RIGHTS
+            RESERVED
+          </div>
         </footer>
       </div>
     </div>

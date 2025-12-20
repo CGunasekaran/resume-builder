@@ -12,8 +12,8 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
 
   return (
     <div
-      className="w-[210mm] min-h-[297mm] bg-white p-14 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      className="w-[210mm] min-h-[297mm] bg-white p-12 shadow-lg"
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Header */}
       <header className="mb-12 text-center">
@@ -28,7 +28,11 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
             className="h-px w-16"
             style={{ backgroundColor: colors.accent }}
           />
-          <ContrastText backgroundColor={colors.accent} as="h2" className="text-2xl">
+          <ContrastText
+            backgroundColor={colors.accent}
+            as="h2"
+            className="text-2xl"
+          >
             {personalInfo.title}
           </ContrastText>
           <div
@@ -127,7 +131,10 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
                     <div className="mb-4">
                       <div className="flex items-baseline gap-3 mb-2">
                         <h4 className="text-xl font-bold">{exp.position}</h4>
-                        <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
+                        <ContrastText
+                          backgroundColor={colors.accent}
+                          className="px-3 py-1 rounded-full text-xs font-bold"
+                        >
                           {exp.current
                             ? "Current"
                             : `${calculateDuration(
@@ -154,7 +161,10 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
 
                     <ul className="space-y-2">
                       {exp.description.map((desc, descIdx) => (
-                        <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
+                        <li
+                          key={`${exp.id}-desc-${descIdx}`}
+                          className="flex items-start gap-3"
+                        >
                           <span
                             className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ backgroundColor: colors.accent }}
@@ -187,7 +197,10 @@ export default function ProfessionalVerticalTimeline({ data, style }: Props) {
                 className="flex items-start gap-6 p-5 rounded-lg"
                 style={{ backgroundColor: `${colors.primary}05` }}
               >
-                <ContrastText backgroundColor={colors.secondary} className="w-16 h-16 rounded-full flex items-center justify-center text-2xl flex-shrink-0">
+                <ContrastText
+                  backgroundColor={colors.secondary}
+                  className="w-16 h-16 rounded-full flex items-center justify-center text-2xl flex-shrink-0"
+                >
                   🎓
                 </ContrastText>
                 <div className="flex-1">

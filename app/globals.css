@@ -24,3 +24,9 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+
+  #builder-main div#template-preview {
+    scale: 0.1 !important;
+}

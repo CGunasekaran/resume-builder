@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -21,7 +21,7 @@ export default function TimelineCreative({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Compact Header */}
       <header className="px-12 pt-12 pb-6">
@@ -98,7 +98,13 @@ export default function TimelineCreative({ data, style }: Props) {
                         }10`,
                       }}
                     >
-                      <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-sm mb-1">{exp.position}</ContrastText>
+                      <ContrastText
+                        backgroundColor={colors.primary}
+                        as="h4"
+                        className="font-bold text-sm mb-1"
+                      >
+                        {exp.position}
+                      </ContrastText>
                       <p
                         className="text-xs mb-2"
                         style={{ color: colors.secondary }}

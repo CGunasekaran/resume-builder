@@ -13,7 +13,7 @@ export default function ModernGeometricPattern({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-10 shadow-lg relative overflow-hidden"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Geometric Background Pattern */}
       <div className="absolute inset-0 opacity-5 pointer-events-none">
@@ -47,7 +47,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         <header className="mb-10">
           <div className="flex items-center gap-6 mb-6">
             <div className="relative">
-              <ContrastText backgroundColor={colors.primary} className="w-24 h-24 flex items-center justify-center text-3xl font-black">
+              <ContrastText
+                backgroundColor={colors.primary}
+                className="w-24 h-24 flex items-center justify-center text-3xl font-black"
+              >
                 {personalInfo.name.charAt(0)}
               </ContrastText>
               <div
@@ -56,7 +59,11 @@ export default function ModernGeometricPattern({ data, style }: Props) {
               />
             </div>
             <div className="flex-1">
-              <ContrastText backgroundColor={colors.accent} as="h1" className="text-5xl font-black mb-2">
+              <ContrastText
+                backgroundColor={colors.accent}
+                as="h1"
+                className="text-5xl font-black mb-2"
+              >
                 {personalInfo.name}
               </ContrastText>
               <h2 className="text-2xl" style={{ color: colors.secondary }}>
@@ -86,7 +93,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                 className="flex items-center gap-3 p-3 rounded-lg"
                 style={{ backgroundColor: `${colors.accent}10` }}
               >
-                <ContrastText backgroundColor={colors.accent} className="w-10 h-10 flex items-center justify-center">
+                <ContrastText
+                  backgroundColor={colors.accent}
+                  className="w-10 h-10 flex items-center justify-center"
+                >
                   ☎
                 </ContrastText>
                 <span className="text-sm">{personalInfo.phone}</span>
@@ -97,7 +107,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                 className="flex items-center gap-3 p-3 rounded-lg"
                 style={{ backgroundColor: `${colors.secondary}10` }}
               >
-                <ContrastText backgroundColor={colors.secondary} className="w-10 h-10 flex items-center justify-center rounded-full">
+                <ContrastText
+                  backgroundColor={colors.secondary}
+                  className="w-10 h-10 flex items-center justify-center rounded-full"
+                >
                   📍
                 </ContrastText>
                 <span className="text-sm">{personalInfo.location}</span>
@@ -110,7 +123,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         {personalInfo.summary && (
           <section className="mb-8">
             <div className="flex items-start gap-4">
-              <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
+              <ContrastText
+                backgroundColor={colors.primary}
+                className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
+              >
                 1
               </ContrastText>
               <div className="flex-1">
@@ -130,7 +146,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
         {experience.length > 0 && (
           <section className="mb-8">
             <div className="flex items-start gap-4 mb-6">
-              <ContrastText backgroundColor={colors.primary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
+              <ContrastText
+                backgroundColor={colors.primary}
+                className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
+              >
                 2
               </ContrastText>
               <h3
@@ -150,7 +169,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                   />
                   <div className="flex justify-between items-baseline mb-2">
                     <h4 className="font-bold text-lg">{exp.position}</h4>
-                    <ContrastText backgroundColor={colors.accent} className="text-xs px-3 py-1 rounded-full">
+                    <ContrastText
+                      backgroundColor={colors.accent}
+                      className="text-xs px-3 py-1 rounded-full"
+                    >
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                     </ContrastText>
                   </div>
@@ -162,7 +184,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
                   </p>
                   <ul className="space-y-1 text-sm">
                     {exp.description.map((desc, descIdx) => (
-                      <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-2">
+                      <li
+                        key={`${exp.id}-desc-${descIdx}`}
+                        className="flex items-start gap-2"
+                      >
                         <span style={{ color: colors.accent }}>▸</span>
                         <span>{desc}</span>
                       </li>
@@ -179,7 +204,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
           {education.length > 0 && (
             <section>
               <div className="flex items-start gap-4 mb-6">
-                <ContrastText backgroundColor={colors.secondary} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
+                <ContrastText
+                  backgroundColor={colors.secondary}
+                  className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
+                >
                   3
                 </ContrastText>
                 <h3
@@ -206,7 +234,10 @@ export default function ModernGeometricPattern({ data, style }: Props) {
           {skills.length > 0 && (
             <section>
               <div className="flex items-start gap-4 mb-6">
-                <ContrastText backgroundColor={colors.accent} className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold">
+                <ContrastText
+                  backgroundColor={colors.accent}
+                  className="w-12 h-12 flex-shrink-0 flex items-center justify-center font-bold"
+                >
                   4
                 </ContrastText>
                 <h3

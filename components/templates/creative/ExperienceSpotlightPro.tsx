@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -11,10 +11,16 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
   const { colors, fontSize, fontFamily } = style;
 
   // Calculate experience duration in months
-  const calculateDuration = (startDate: string, endDate: string, current: boolean) => {
+  const calculateDuration = (
+    startDate: string,
+    endDate: string,
+    current: boolean
+  ) => {
     const start = new Date(startDate);
     const end = current ? new Date() : new Date(endDate);
-    const months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+    const months =
+      (end.getFullYear() - start.getFullYear()) * 12 +
+      (end.getMonth() - start.getMonth());
     const years = Math.floor(months / 12);
     const remainingMonths = months % 12;
     return { years, months: remainingMonths, totalMonths: months };
@@ -23,14 +29,14 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg overflow-hidden"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Compact Header */}
       <header
         className="relative p-8 overflow-hidden"
         style={{
           background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`,
-          color: 'white',
+          color: "white",
         }}
       >
         <div className="relative z-10 flex items-center justify-between">
@@ -66,7 +72,9 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                 background: `linear-gradient(135deg, ${colors.primary}05, ${colors.accent}05)`,
               }}
             >
-              <p className="leading-relaxed text-center">{personalInfo.summary}</p>
+              <p className="leading-relaxed text-center">
+                {personalInfo.summary}
+              </p>
             </div>
           </section>
         )}
@@ -76,7 +84,10 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
           <section className="mb-8">
             <div className="text-center mb-10">
               <div className="inline-block relative">
-                <h3 className="text-5xl font-black" style={{ color: colors.primary }}>
+                <h3
+                  className="text-5xl font-black"
+                  style={{ color: colors.primary }}
+                >
                   EXPERIENCE
                 </h3>
                 <div
@@ -87,30 +98,42 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                 />
               </div>
               <p className="text-lg mt-4" style={{ color: colors.secondary }}>
-                {experience.length} Professional Role{experience.length > 1 ? 's' : ''} • {' '}
+                {experience.length} Professional Role
+                {experience.length > 1 ? "s" : ""} •{" "}
                 {experience.reduce((total, exp) => {
-                  const duration = calculateDuration(exp.startDate, exp.endDate || '', exp.current);
+                  const duration = calculateDuration(
+                    exp.startDate,
+                    exp.endDate || "",
+                    exp.current
+                  );
                   return total + duration.totalMonths;
-                }, 0) / 12} Years Total Experience
+                }, 0) / 12}{" "}
+                Years Total Experience
               </p>
             </div>
 
             <div className="space-y-8">
               {experience.map((exp, idx) => {
-                const duration = calculateDuration(exp.startDate, exp.endDate || '', exp.current);
-                const progressWidth = Math.min((duration.totalMonths / 60) * 100, 100); // Max 5 years = 100%
+                const duration = calculateDuration(
+                  exp.startDate,
+                  exp.endDate || "",
+                  exp.current
+                );
+                const progressWidth = Math.min(
+                  (duration.totalMonths / 60) * 100,
+                  100
+                ); // Max 5 years = 100%
 
                 return (
-                  <div
-                    key={exp.id}
-                    className="relative group"
-                  >
+                  <div key={exp.id} className="relative group">
                     {/* Experience Card with 3D Effect */}
                     <div
                       className="relative rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-2xl hover:scale-[1.02]"
                       style={{
-                        background: 'white',
-                        border: `4px solid ${exp.current ? colors.accent : colors.primary}20`,
+                        background: "white",
+                        border: `4px solid ${
+                          exp.current ? colors.accent : colors.primary
+                        }20`,
                       }}
                     >
                       {/* Top Color Bar */}
@@ -142,11 +165,17 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                                 <h4 className="text-3xl font-black mb-2 leading-tight">
                                   {exp.position}
                                 </h4>
-                                <p className="text-2xl font-bold" style={{ color: colors.primary }}>
+                                <p
+                                  className="text-2xl font-bold"
+                                  style={{ color: colors.primary }}
+                                >
                                   {exp.company}
                                 </p>
                                 {exp.location && (
-                                  <p className="text-base mt-1" style={{ color: colors.secondary }}>
+                                  <p
+                                    className="text-base mt-1"
+                                    style={{ color: colors.secondary }}
+                                  >
                                     📍 {exp.location}
                                   </p>
                                 )}
@@ -158,10 +187,12 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                                   className="px-6 py-3 rounded-2xl shadow-lg animate-pulse"
                                   style={{
                                     background: `linear-gradient(135deg, ${colors.accent}, ${colors.primary})`,
-                                    color: 'white',
+                                    color: "white",
                                   }}
                                 >
-                                  <div className="font-black text-sm">🔥 CURRENT</div>
+                                  <div className="font-black text-sm">
+                                    🔥 CURRENT
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -170,21 +201,36 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                             <div className="flex items-center gap-4 mt-4">
                               <div className="flex-1">
                                 <div className="flex justify-between items-center mb-2">
-                                  <span className="text-sm font-bold" style={{ color: colors.secondary }}>
+                                  <span
+                                    className="text-sm font-bold"
+                                    style={{ color: colors.secondary }}
+                                  >
                                     {exp.startDate}
                                   </span>
-                                  <span className="font-black text-lg" style={{ color: colors.primary }}>
-                                    {duration.years > 0 && `${duration.years} yr`}
-                                    {duration.years > 0 && duration.months > 0 && ' '}
-                                    {duration.months > 0 && `${duration.months} mo`}
+                                  <span
+                                    className="font-black text-lg"
+                                    style={{ color: colors.primary }}
+                                  >
+                                    {duration.years > 0 &&
+                                      `${duration.years} yr`}
+                                    {duration.years > 0 &&
+                                      duration.months > 0 &&
+                                      " "}
+                                    {duration.months > 0 &&
+                                      `${duration.months} mo`}
                                   </span>
-                                  <span className="text-sm font-bold" style={{ color: colors.secondary }}>
-                                    {exp.current ? 'Present' : exp.endDate}
+                                  <span
+                                    className="text-sm font-bold"
+                                    style={{ color: colors.secondary }}
+                                  >
+                                    {exp.current ? "Present" : exp.endDate}
                                   </span>
                                 </div>
                                 <div
                                   className="h-4 rounded-full overflow-hidden relative"
-                                  style={{ backgroundColor: `${colors.primary}20` }}
+                                  style={{
+                                    backgroundColor: `${colors.primary}20`,
+                                  }}
                                 >
                                   <div
                                     className="h-full rounded-full relative overflow-hidden"
@@ -197,8 +243,9 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                                     <div
                                       className="absolute inset-0 opacity-30"
                                       style={{
-                                        background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)',
-                                        animation: 'shine 2s infinite',
+                                        background:
+                                          "linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent)",
+                                        animation: "shine 2s infinite",
                                       }}
                                     />
                                   </div>
@@ -214,7 +261,10 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                           style={{ backgroundColor: `${colors.primary}05` }}
                         >
                           <div className="flex items-center gap-3 mb-5">
-                            <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-xl font-bold text-sm">
+                            <ContrastText
+                              backgroundColor={colors.accent}
+                              className="px-4 py-2 rounded-xl font-bold text-sm"
+                            >
                               ⭐ KEY ACHIEVEMENTS
                             </ContrastText>
                             <div
@@ -246,21 +296,29 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                                   </div>
                                   <div
                                     className="w-1 h-full rounded-full"
-                                    style={{ backgroundColor: `${colors.accent}30` }}
+                                    style={{
+                                      backgroundColor: `${colors.accent}30`,
+                                    }}
                                   />
                                 </div>
 
                                 {/* Achievement Text */}
                                 <div className="flex-1 pt-2">
-                                  <p className="leading-relaxed text-base font-medium">{desc}</p>
+                                  <p className="leading-relaxed text-base font-medium">
+                                    {desc}
+                                  </p>
                                 </div>
 
                                 {/* Check icon */}
                                 <div
                                   className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-2"
-                                  style={{ backgroundColor: `${colors.accent}20` }}
+                                  style={{
+                                    backgroundColor: `${colors.accent}20`,
+                                  }}
                                 >
-                                  <span style={{ color: colors.accent }}>✓</span>
+                                  <span style={{ color: colors.accent }}>
+                                    ✓
+                                  </span>
                                 </div>
                               </div>
                             ))}
@@ -269,22 +327,28 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
 
                         {/* Skills Used Section */}
                         <div className="mt-6 flex items-center gap-3 flex-wrap">
-                          <span className="text-sm font-bold" style={{ color: colors.secondary }}>
+                          <span
+                            className="text-sm font-bold"
+                            style={{ color: colors.secondary }}
+                          >
                             🎯 Skills Applied:
                           </span>
-                          {skills.flatMap(s => s.items).slice(0, 6).map((skill, skillIdx) => (
-                            <span
-                              key={skillIdx}
-                              className="px-4 py-2 rounded-full text-sm font-medium shadow-sm"
-                              style={{
-                                backgroundColor: 'white',
-                                border: `2px solid ${colors.primary}30`,
-                                color: colors.primary,
-                              }}
-                            >
-                              {skill}
-                            </span>
-                          ))}
+                          {skills
+                            .flatMap((s) => s.items)
+                            .slice(0, 6)
+                            .map((skill, skillIdx) => (
+                              <span
+                                key={skillIdx}
+                                className="px-4 py-2 rounded-full text-sm font-medium shadow-sm"
+                                style={{
+                                  backgroundColor: "white",
+                                  border: `2px solid ${colors.primary}30`,
+                                  color: colors.primary,
+                                }}
+                              >
+                                {skill}
+                              </span>
+                            ))}
                         </div>
                       </div>
 
@@ -311,7 +375,7 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                             className="w-12 h-12 rounded-full flex items-center justify-center text-2xl shadow-lg"
                             style={{
                               background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`,
-                              color: 'white',
+                              color: "white",
                             }}
                           >
                             ⬇
@@ -353,7 +417,13 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
                       borderLeft: `4px solid ${colors.primary}`,
                     }}
                   >
-                    <ContrastText backgroundColor={colors.primary} as="h1" className="font-bold text-sm">{edu.degree}</ContrastText>
+                    <ContrastText
+                      backgroundColor={colors.primary}
+                      as="h1"
+                      className="font-bold text-sm"
+                    >
+                      {edu.degree}
+                    </ContrastText>
                     <p className="text-sm" style={{ color: colors.primary }}>
                       {edu.institution}
                     </p>
@@ -378,7 +448,9 @@ export default function ExperienceSpotlightPro({ data, style }: Props) {
               <div className="space-y-3">
                 {skills.map((skillGroup, idx) => (
                   <div key={`skills-${idx}`}>
-                    <h4 className="font-bold text-sm mb-2">{skillGroup.category}</h4>
+                    <h4 className="font-bold text-sm mb-2">
+                      {skillGroup.category}
+                    </h4>
                     <div className="flex flex-wrap gap-2">
                       {skillGroup.items.slice(0, 4).map((skill, skillIdx) => (
                         <span

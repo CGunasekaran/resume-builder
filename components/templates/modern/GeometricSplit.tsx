@@ -20,7 +20,7 @@ export default function GeometricSplit({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg overflow-hidden relative"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Background Geometric Shapes */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -206,10 +206,7 @@ export default function GeometricSplit({ data, style }: Props) {
                       </h4>
                       <div className="space-y-2">
                         {skillGroup.items.map((skill, skillIdx) => (
-                          <div
-                            key={skill}
-                            className="flex items-center gap-2"
-                          >
+                          <div key={skill} className="flex items-center gap-2">
                             <div className="flex-1">
                               <div className="text-xs mb-1 opacity-90">
                                 {skill}
@@ -218,7 +215,7 @@ export default function GeometricSplit({ data, style }: Props) {
                                 <div
                                   className="h-full rounded-full transition-all"
                                   style={{
-                                    width: `${85 + Math.random() * 15}%`,
+                                    width: `${85 + ((skillIdx * 3) % 15)}%`,
                                     backgroundColor: colors.accent,
                                   }}
                                 />
@@ -421,7 +418,10 @@ export default function GeometricSplit({ data, style }: Props) {
 
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
+                          <li
+                            key={`${exp.id}-desc-${descIdx}`}
+                            className="flex items-start gap-3"
+                          >
                             {/* Geometric bullet */}
                             <div
                               className="mt-2 w-2 h-2 flex-shrink-0 transform rotate-45"
