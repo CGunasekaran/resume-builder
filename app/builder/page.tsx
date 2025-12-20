@@ -14,36 +14,15 @@ const TemplateSelector = lazy(
   () => import("@/components/templates/TemplateSelector")
 );
 
-// Dynamic imports for editor components
-const PersonalInfoEditor = dynamic(
-  () => import("@/components/editor/PersonalInfoEditor"),
-  { ssr: false }
-);
-const ExperienceEditor = dynamic(
-  () => import("@/components/editor/ExperienceEditor"),
-  { ssr: false }
-);
-const SkillsEditor = dynamic(() => import("@/components/editor/SkillsEditor"), {
-  ssr: false,
-});
-const EducationEditor = dynamic(
-  () => import("@/components/editor/EducationEditor"),
-  { ssr: false }
-);
-const CertificationsEditor = dynamic(
-  () => import("@/components/editor/CertificationsEditor"),
-  { ssr: false }
-);
-const AwardsEditor = dynamic(() => import("@/components/editor/AwardsEditor"), {
-  ssr: false,
-});
-const HobbiesEditor = dynamic(
-  () => import("@/components/editor/HobbiesEditor"),
-  { ssr: false }
-);
-const FileUploader = dynamic(() => import("@/components/upload/FileUploader"), {
-  ssr: false,
-});
+// Import editor components directly for better reactivity
+import PersonalInfoEditor from "@/components/editor/PersonalInfoEditor";
+import ExperienceEditor from "@/components/editor/ExperienceEditor";
+import SkillsEditor from "@/components/editor/SkillsEditor";
+import EducationEditor from "@/components/editor/EducationEditor";
+import CertificationsEditor from "@/components/editor/CertificationsEditor";
+import AwardsEditor from "@/components/editor/AwardsEditor";
+import HobbiesEditor from "@/components/editor/HobbiesEditor";
+import FileUploader from "@/components/upload/FileUploader";
 import {
   FiLayout,
   FiUpload,
@@ -53,14 +32,20 @@ import {
   FiHome,
 } from "react-icons/fi";
 import { generatePDFFromHTML } from "@/lib/utils/pdfGenerator";
+import { generateDocxFromResumeData } from "@/lib/utils/docxGenerator";
+import { useResumeStore } from "@/lib/store/resumeStore";
 
 function BuilderContent() {
   const searchParams = useSearchParams();
+  const resumeData = useResumeStore((state) => state.resumeData);
   const [activeTab, setActiveTab] = useState<"edit" | "template" | "style">(
     "edit"
   );
   const [showUploader, setShowUploader] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [showImportSuccess, setShowImportSuccess] = useState(false);
+  const [dataImportKey, setDataImportKey] = useState(0); // Key to force re-render
+  const [isDocxLoading, setIsDocxLoading] = useState(false);
 
   // Check if upload parameter is present on page load
   useEffect(() => {
@@ -71,6 +56,25 @@ function BuilderContent() {
     const timer = setTimeout(() => setIsLoading(false), 150);
     return () => clearTimeout(timer);
   }, [searchParams]);
+
+  const handleDataImported = () => {
+    // Close the upload modal first
+    setShowUploader(false);
+
+    // Switch to edit tab
+    setActiveTab("edit");
+
+    // Force re-render of components with new data
+    setDataImportKey((prev) => prev + 1);
+
+    // Show success notification
+    setShowImportSuccess(true);
+
+    // Hide notification after 5 seconds
+    setTimeout(() => {
+      setShowImportSuccess(false);
+    }, 5000);
+  };
 
   if (isLoading) {
     return (
@@ -103,6 +107,24 @@ function BuilderContent() {
       console.error("Failed to generate PDF:", error);
       // Fallback to print dialog if PDF generation fails
       window.print();
+    }
+  };
+
+  const handleDownloadDocx = async () => {
+    setIsDocxLoading(true);
+    try {
+      const filename = resumeData.personalInfo.name
+        ? `${resumeData.personalInfo.name.replace(/\s+/g, "_")}_Resume`
+        : "my-resume";
+
+      await generateDocxFromResumeData(resumeData, {
+        filename: `${filename}.docx`,
+      });
+    } catch (error) {
+      console.error("Failed to generate DOCX:", error);
+      alert("Failed to generate DOCX file. Please try again.");
+    } finally {
+      setIsDocxLoading(false);
     }
   };
 
@@ -146,19 +168,95 @@ function BuilderContent() {
               <span className="hidden sm:inline">Download PDF</span>
             </button>
 
+            <button
+              onClick={handleDownloadDocx}
+              disabled={isDocxLoading}
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 sm:py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-gray-400 disabled:to-gray-500 disabled:cursor-not-allowed text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 disabled:transform-none transition-all duration-200 text-sm"
+            >
+              {isDocxLoading ? (
+                <>
+                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
+                  <span className="hidden sm:inline">Generating...</span>
+                </>
+              ) : (
+                <>
+                  <FiDownload />
+                  <span className="hidden sm:inline">Download DOCX</span>
+                </>
+              )}
+            </button>
+
             {/* User Profile Placeholder */}
             <div className="h-8 w-8 sm:h-10 sm:w-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
               <span className="text-white text-xs sm:text-sm font-semibold">
-                U
+                G
               </span>
             </div>
           </div>
         </div>
       </header>
 
+      {/* Import Success Notification */}
+      {showImportSuccess && (
+        <div className="relative">
+          <div className="absolute inset-x-0 z-40 mx-4 lg:mx-6">
+            <div className="bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg shadow-lg p-4 backdrop-blur-sm border border-green-300/30">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className="flex-shrink-0">
+                    <svg
+                      className="h-6 w-6 text-white"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                      />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-medium text-white">
+                      🎉 Resume Imported Successfully!
+                    </h3>
+                    <p className="text-xs text-green-100 mt-1">
+                      Your resume data has been extracted and populated in the
+                      editor below. All sections are now ready to customize.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={() => setShowImportSuccess(false)}
+                  className="text-green-100 hover:text-white transition-colors"
+                >
+                  <svg
+                    className="h-5 w-5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <div
-        className="relative flex-1 flex flex-col lg:flex-row overflow-hidden"
+        className={`relative flex-1 flex flex-col lg:flex-row overflow-hidden ${
+          showImportSuccess ? "pt-20" : ""
+        }`}
         id="builder-main"
       >
         {/* Left Sidebar - Controls */}
@@ -206,35 +304,27 @@ function BuilderContent() {
           {/* Tab Content */}
           <div className="p-4 sm:p-6">
             {activeTab === "edit" && (
-              <Suspense
-                fallback={
-                  <div className="flex items-center justify-center py-8">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400"></div>
-                  </div>
-                }
-              >
-                <div className="space-y-6">
-                  <div className="mb-6">
-                    <h3 className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
-                      Edit Resume Content
-                    </h3>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      Update your resume information in the sections below.
-                      Changes will be reflected in real-time.
-                    </p>
-                  </div>
-
-                  <div className="space-y-6">
-                    <PersonalInfoEditor />
-                    <ExperienceEditor />
-                    <EducationEditor />
-                    <SkillsEditor />
-                    <CertificationsEditor />
-                    <AwardsEditor />
-                    <HobbiesEditor />
-                  </div>
+              <div className="space-y-6">
+                <div className="mb-6">
+                  <h3 className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
+                    Edit Resume Content
+                  </h3>
+                  <p className="text-gray-300 text-sm leading-relaxed">
+                    Update your resume information in the sections below.
+                    Changes will be reflected in real-time.
+                  </p>
                 </div>
-              </Suspense>
+
+                <div className="space-y-6" key={dataImportKey}>
+                  <PersonalInfoEditor />
+                  <ExperienceEditor />
+                  <EducationEditor />
+                  <SkillsEditor />
+                  <CertificationsEditor />
+                  <AwardsEditor />
+                  <HobbiesEditor />
+                </div>
+              </div>
             )}
 
             {activeTab === "template" && (
@@ -297,7 +387,7 @@ function BuilderContent() {
               }
             >
               <FileUploader
-                onDataImported={() => setActiveTab("edit")}
+                onDataImported={handleDataImported}
                 onClose={() => setShowUploader(false)}
               />
             </Suspense>

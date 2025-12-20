@@ -56,6 +56,22 @@ import ProfessionalSkillsMatrix from "./professional/ProfessionalSkillsMatrix";
 import ProfessionalSkillsRating from "./professional/ProfessionalSkillsRating";
 import ProfessionalSkillsShowcase from "./professional/ProfessionalSkillsShowcase";
 
+// Minimalist Templates
+import MinimalistAlign from "./minimalist/MinimalistAlign";
+import MinimalistAsymmetric from "./minimalist/MinimalistAsymmetric";
+import MinimalistBorder from "./minimalist/MinimalistBorder";
+import MinimalistCircle from "./minimalist/MinimalistCircle";
+import MinimalistDot from "./minimalist/MinimalistDot";
+import MinimalistGrid from "./minimalist/MinimalistGrid";
+import MinimalistLine from "./minimalist/MinimalistLine";
+import MinimalistPure from "./minimalist/MinimalistPure";
+import MinimalistSans from "./minimalist/MinimalistSans";
+import MinimalistSerif from "./minimalist/MinimalistSerif";
+import MinimalistSpace from "./minimalist/MinimalistSpace";
+import MinimalistSquare from "./minimalist/MinimalistSquare";
+import MinimalistType from "./minimalist/MinimalistType";
+import MinimalistWeight from "./minimalist/MinimalistWeight";
+
 export interface TemplateInfo {
   id: string;
   name: string;
@@ -520,6 +536,135 @@ export const TEMPLATES: TemplateInfo[] = [
       "Visual journey format showcasing career progression creatively",
     bestFor: ["Creative Journey", "Visual Arts", "Design", "Brand"],
     features: ["Visual Journey", "Creative Path", "Artistic", "Progressive"],
+  },
+  // Minimalist Templates
+  {
+    id: "minimalist-align",
+    name: "Minimalist Align",
+    category: "minimalist",
+    component: MinimalistAlign,
+    description:
+      "Perfectly aligned elements with clean typography and precise spacing",
+    bestFor: ["Design", "Architecture", "Clean Aesthetics"],
+    features: ["Perfect Alignment", "Clean Typography", "Minimal Design"],
+  },
+  {
+    id: "minimalist-asymmetric",
+    name: "Minimalist Asymmetric",
+    category: "minimalist",
+    component: MinimalistAsymmetric,
+    description: "Modern asymmetrical layout with balanced negative space",
+    bestFor: ["Creative", "Modern Roles", "Design-Focused"],
+    features: ["Asymmetrical", "Modern", "Creative Balance"],
+  },
+  {
+    id: "minimalist-border",
+    name: "Minimalist Border",
+    category: "minimalist",
+    component: MinimalistBorder,
+    description: "Clean design with subtle borders and structured sections",
+    bestFor: ["Traditional", "Professional", "Structured Approach"],
+    features: ["Subtle Borders", "Structured", "Professional"],
+  },
+  {
+    id: "minimalist-circle",
+    name: "Minimalist Circle",
+    category: "minimalist",
+    component: MinimalistCircle,
+    description: "Circular elements and soft geometry for a friendly approach",
+    bestFor: ["People-Focused", "HR", "Customer Relations"],
+    features: ["Circular Design", "Soft Geometry", "Friendly"],
+  },
+  {
+    id: "minimalist-dot",
+    name: "Minimalist Dot",
+    category: "minimalist",
+    component: MinimalistDot,
+    description: "Subtle dot accents for organized and punctuated design",
+    bestFor: ["Detail-Oriented", "Organized", "Systematic"],
+    features: ["Dot Accents", "Organized", "Systematic"],
+  },
+  {
+    id: "minimalist-grid",
+    name: "Minimalist Grid",
+    category: "minimalist",
+    component: MinimalistGrid,
+    description: "Grid-based layout for structured and organized presentation",
+    bestFor: ["Data", "Analytics", "Systematic Roles"],
+    features: ["Grid Layout", "Structured", "Organized"],
+  },
+  {
+    id: "minimalist-line",
+    name: "Minimalist Line",
+    category: "minimalist",
+    component: MinimalistLine,
+    description: "Clean lines and linear elements for modern minimalism",
+    bestFor: ["Engineering", "Architecture", "Linear Thinking"],
+    features: ["Clean Lines", "Linear Design", "Modern"],
+  },
+  {
+    id: "minimalist-pure",
+    name: "Minimalist Pure",
+    category: "minimalist",
+    component: MinimalistPure,
+    description: "Ultra-minimal design with maximum white space and clarity",
+    bestFor: ["Executive", "Premium Roles", "Luxury Brands"],
+    features: ["Ultra-Minimal", "White Space", "Pure Design"],
+  },
+  {
+    id: "minimalist-sans",
+    name: "Minimalist Sans",
+    category: "minimalist",
+    component: MinimalistSans,
+    description: "Sans-serif typography focus with clean, readable design",
+    bestFor: ["Tech", "Modern Companies", "Startups"],
+    features: ["Sans-Serif", "Typography Focus", "Modern"],
+  },
+  {
+    id: "minimalist-serif",
+    name: "Minimalist Serif",
+    category: "minimalist",
+    component: MinimalistSerif,
+    description: "Elegant serif typography for traditional and refined look",
+    bestFor: ["Academia", "Law", "Traditional Industries"],
+    features: ["Serif Typography", "Traditional", "Refined"],
+  },
+  {
+    id: "minimalist-space",
+    name: "Minimalist Space",
+    category: "minimalist",
+    component: MinimalistSpace,
+    description: "Generous white space for breathing room and clarity",
+    bestFor: ["Executive", "Premium", "Spacious Design"],
+    features: ["White Space", "Breathing Room", "Clarity"],
+  },
+  {
+    id: "minimalist-square",
+    name: "Minimalist Square",
+    category: "minimalist",
+    component: MinimalistSquare,
+    description:
+      "Square elements and geometric precision for structured design",
+    bestFor: ["Engineering", "Architecture", "Structured Roles"],
+    features: ["Square Elements", "Geometric", "Structured"],
+  },
+  {
+    id: "minimalist-type",
+    name: "Minimalist Type",
+    category: "minimalist",
+    component: MinimalistType,
+    description: "Typography-centered design with focus on readable content",
+    bestFor: ["Writing", "Content", "Communication"],
+    features: ["Typography-Centered", "Readable", "Content-Focused"],
+  },
+  {
+    id: "minimalist-weight",
+    name: "Minimalist Weight",
+    category: "minimalist",
+    component: MinimalistWeight,
+    description: "Varied font weights for hierarchy and visual interest",
+    bestFor: ["Design", "Typography", "Visual Hierarchy"],
+    features: ["Font Weight Variety", "Visual Hierarchy", "Typography"],
   },
 ];
 
