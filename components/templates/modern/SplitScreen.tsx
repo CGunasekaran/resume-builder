@@ -103,7 +103,9 @@ export default function SplitScreen({ data, style }: Props) {
                           <div className="h-1 bg-white bg-opacity-20 rounded-full overflow-hidden">
                             <div
                               className="h-full bg-white rounded-full"
-                              style={{ width: `${80 + Math.random() * 20}%` }}
+                              style={{
+                                width: `${80 + ((skillIdx * 4) % 20)}%`,
+                              }}
                             />
                           </div>
                         </div>
@@ -139,7 +141,7 @@ export default function SplitScreen({ data, style }: Props) {
       </div>
 
       {/* Right Half - Light */}
-      <div className="w-1/2 p-12" style={{ color: colors.text }}>
+      <div className="w-1/2 p-12" style={{ color: "#000000" }}>
         {/* Summary */}
         {personalInfo.summary && (
           <section className="mb-10">
@@ -181,7 +183,10 @@ export default function SplitScreen({ data, style }: Props) {
                   </div>
                   <ul className="space-y-1.5 text-sm">
                     {exp.description.map((desc, idx) => (
-                      <li key={`description-${idx}`} className="flex items-start gap-2">
+                      <li
+                        key={`description-${idx}`}
+                        className="flex items-start gap-2"
+                      >
                         <span
                           className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0"
                           style={{ backgroundColor: colors.primary }}

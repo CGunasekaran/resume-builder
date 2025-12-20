@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -33,7 +33,7 @@ export default function VisualStoryteller({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Story-style Header */}
       <header
@@ -44,7 +44,10 @@ export default function VisualStoryteller({ data, style }: Props) {
       >
         <div className="flex items-start gap-6">
           {/* Large initial letter */}
-          <ContrastText backgroundColor={colors.primary} className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black">
+          <ContrastText
+            backgroundColor={colors.primary}
+            className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl font-black"
+          >
             {personalInfo.name.charAt(0)}
           </ContrastText>
 
@@ -158,13 +161,19 @@ export default function VisualStoryteller({ data, style }: Props) {
                             {exp.company}
                           </p>
                         </div>
-                        <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-full text-sm font-bold">
+                        <ContrastText
+                          backgroundColor={colors.accent}
+                          className="px-4 py-2 rounded-full text-sm font-bold"
+                        >
                           {exp.startDate} - {exp.current ? "Now" : exp.endDate}
                         </ContrastText>
                       </div>
                       <ul className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-3">
+                          <li
+                            key={`${exp.id}-desc-${descIdx}`}
+                            className="flex items-start gap-3"
+                          >
                             <span
                               className="text-xl"
                               style={{ color: colors.accent }}

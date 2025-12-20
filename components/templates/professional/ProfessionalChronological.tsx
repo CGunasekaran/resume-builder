@@ -13,7 +13,7 @@ export default function ProfessionalChronological({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-12 shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Header */}
       <header
@@ -101,7 +101,13 @@ export default function ProfessionalChronological({ data, style }: Props) {
                   {/* Content Column */}
                   <div className="flex-1 pb-8">
                     <div className="mb-3">
-                      <ContrastText backgroundColor={colors.accent} as="h4" className="text-xl font-bold mb-1">{exp.position}</ContrastText>
+                      <ContrastText
+                        backgroundColor={colors.accent}
+                        as="h4"
+                        className="text-xl font-bold mb-1"
+                      >
+                        {exp.position}
+                      </ContrastText>
                       <p
                         className="text-lg font-semibold"
                         style={{ color: colors.primary }}
@@ -120,7 +126,10 @@ export default function ProfessionalChronological({ data, style }: Props) {
 
                     <ul className="space-y-2">
                       {exp.description.map((desc, descIdx) => (
-                        <li key={`${exp.id}-desc-${descIdx}`} className="flex items-start gap-2">
+                        <li
+                          key={`${exp.id}-desc-${descIdx}`}
+                          className="flex items-start gap-2"
+                        >
                           <span
                             className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ backgroundColor: colors.primary }}
@@ -162,7 +171,10 @@ export default function ProfessionalChronological({ data, style }: Props) {
                     </p>
                   )}
                 </div>
-                <ContrastText backgroundColor={colors.secondary} className="px-4 py-2 rounded-lg font-bold">
+                <ContrastText
+                  backgroundColor={colors.secondary}
+                  className="px-4 py-2 rounded-lg font-bold"
+                >
                   {edu.graduationDate.split("-")[0]}
                 </ContrastText>
               </div>

@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -21,7 +21,7 @@ export default function InfographicStyle({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Top Bar with Stats */}
       <div
@@ -220,7 +220,11 @@ export default function InfographicStyle({ data, style }: Props) {
                         >
                           <div className="flex justify-between items-start mb-2">
                             <div>
-                              <ContrastText backgroundColor={colors.primary} as="h4" className="font-bold text-lg">
+                              <ContrastText
+                                backgroundColor={colors.primary}
+                                as="h4"
+                                className="font-bold text-lg"
+                              >
                                 {exp.position}
                               </ContrastText>
                               <p
@@ -230,7 +234,10 @@ export default function InfographicStyle({ data, style }: Props) {
                                 {exp.company}
                               </p>
                             </div>
-                            <ContrastText backgroundColor={colors.accent} className="px-3 py-1 rounded-full text-xs font-bold">
+                            <ContrastText
+                              backgroundColor={colors.accent}
+                              className="px-3 py-1 rounded-full text-xs font-bold"
+                            >
                               {exp.startDate} -{" "}
                               {exp.current ? "Now" : exp.endDate}
                             </ContrastText>
@@ -289,7 +296,7 @@ export default function InfographicStyle({ data, style }: Props) {
                               <div
                                 className="h-full rounded-full"
                                 style={{
-                                  width: `${85 + Math.random() * 15}%`,
+                                  width: `${85 + ((skillIdx * 3) % 15)}%`,
                                   background: `linear-gradient(90deg, ${colors.primary}, ${colors.accent})`,
                                 }}
                               />

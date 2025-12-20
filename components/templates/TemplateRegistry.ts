@@ -10,7 +10,6 @@ import ColorBlockResume from "./modern/ColorBlockResume";
 import TechMinimal from "./modern/TechMinimal";
 import GradientModern from "./modern/GradientModern";
 import GeometricSplit from "./modern/GeometricSplit";
-import AsymmetricGeometric from "./modern/AsymmetricGeometric";
 import ModernGradientFlow from "./modern/ModernGradientFlow";
 import ModernDotsLines from "./modern/ModernDotsLines";
 import ModernFlatDesign from "./modern/ModernFlatDesign";
@@ -293,15 +292,6 @@ export const TEMPLATES: TemplateInfo[] = [
     description: "Bold geometric shapes with dramatic split-screen design",
     bestFor: ["Creative Tech", "Design", "Modern Startups", "Innovation"],
     features: ["Geometric Shapes", "Split Screen", "Visual Impact", "Modern"],
-  },
-  {
-    id: "asymmetric-geometric",
-    name: "Asymmetric Geometric",
-    category: "modern",
-    component: AsymmetricGeometric,
-    description: "Diagonal split with floating geometric elements",
-    bestFor: ["Creative", "Tech", "Design", "Architecture"],
-    features: ["Asymmetric", "Geometric", "Diagonal", "Bold"],
   },
   {
     id: "modern-gradient-flow",

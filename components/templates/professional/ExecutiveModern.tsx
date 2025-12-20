@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -21,7 +21,7 @@ export default function ExecutiveModern({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Elegant Header */}
       <header
@@ -38,7 +38,10 @@ export default function ExecutiveModern({ data, style }: Props) {
           {personalInfo.title}
         </h2>
 
-        <div className="flex gap-8 text-sm">
+        <div
+          className="flex gap-8"
+          style={{ fontSize: "15px", fontWeight: "500" }}
+        >
           {personalInfo.email && (
             <div className="flex items-center gap-2">
               <div
@@ -73,12 +76,19 @@ export default function ExecutiveModern({ data, style }: Props) {
         {/* Executive Summary */}
         {personalInfo.summary && (
           <section className="mb-12">
-            <ContrastText backgroundColor={colors.primary} as="h3" className="text-sm uppercase tracking-widest mb-4 font-bold">
+            <h3
+              className="text-sm uppercase tracking-widest mb-4 font-bold"
+              style={{ color: "#000000" }}
+            >
               Executive Profile
-            </ContrastText>
+            </h3>
             <p
-              className="text-lg leading-relaxed"
-              style={{ color: colors.text }}
+              className="leading-relaxed"
+              style={{
+                color: "#000000",
+                fontSize: "16px",
+                lineHeight: "1.7",
+              }}
             >
               {personalInfo.summary}
             </p>
@@ -103,7 +113,7 @@ export default function ExecutiveModern({ data, style }: Props) {
                       className="w-1.5 h-1.5 rotate-45"
                       style={{ backgroundColor: colors.primary }}
                     />
-                    <span>{skill}</span>
+                    <span style={{ color: "#000000" }}>{skill}</span>
                   </div>
                 ))}
             </div>
@@ -124,7 +134,12 @@ export default function ExecutiveModern({ data, style }: Props) {
                 <div key={exp.id}>
                   <div className="flex justify-between items-baseline mb-3">
                     <div>
-                      <h4 className="text-xl font-bold mb-1">{exp.position}</h4>
+                      <h4
+                        className="text-xl font-bold mb-1"
+                        style={{ color: "#000000" }}
+                      >
+                        {exp.position}
+                      </h4>
                       <p
                         className="text-lg font-semibold"
                         style={{ color: colors.secondary }}
@@ -152,12 +167,20 @@ export default function ExecutiveModern({ data, style }: Props) {
                   </div>
                   <ul className="space-y-2">
                     {exp.description.map((desc, idx) => (
-                      <li key={`description-${idx}`} className="flex items-start gap-3">
+                      <li
+                        key={`description-${idx}`}
+                        className="flex items-start gap-3"
+                      >
                         <span
                           className="mt-2 w-1.5 h-1.5 rounded-full flex-shrink-0"
                           style={{ backgroundColor: colors.primary }}
                         />
-                        <span className="leading-relaxed">{desc}</span>
+                        <span
+                          className="leading-relaxed"
+                          style={{ color: "#000000" }}
+                        >
+                          {desc}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -179,14 +202,19 @@ export default function ExecutiveModern({ data, style }: Props) {
             <div className="grid grid-cols-2 gap-6">
               {education.map((edu) => (
                 <div key={edu.id}>
-                  <h4 className="font-bold text-lg">{edu.degree}</h4>
+                  <h4
+                    className="font-bold text-lg"
+                    style={{ color: "#000000" }}
+                  >
+                    {edu.degree}
+                  </h4>
                   <p
                     className="font-semibold"
                     style={{ color: colors.secondary }}
                   >
                     {edu.field}
                   </p>
-                  <p style={{ color: colors.secondary }}>{edu.institution}</p>
+                  <p style={{ color: "#000000" }}>{edu.institution}</p>
                   <p className="text-sm" style={{ color: colors.secondary }}>
                     {edu.graduationDate}
                   </p>

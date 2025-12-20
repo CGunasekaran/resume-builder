@@ -106,7 +106,10 @@ function BuilderContent() {
       </header>
 
       {/* Main Content */}
-      <div className="relative flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <div
+        className="relative flex-1 flex flex-col lg:flex-row overflow-hidden"
+        id="builder-main"
+      >
         {/* Left Sidebar - Controls */}
         <aside className="w-full lg:w-96 bg-white/5 backdrop-blur-xl border-b lg:border-b-0 lg:border-r border-white/10 overflow-y-auto max-h-[50vh] lg:max-h-full">
           {/* Tabs */}
@@ -206,11 +209,13 @@ function BuilderContent() {
 
 export default function BuilderPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
-        <div className="text-white text-lg">Loading...</div>
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center">
+          <div className="text-white text-lg">Loading...</div>
+        </div>
+      }
+    >
       <BuilderContent />
     </Suspense>
   );

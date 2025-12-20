@@ -1,5 +1,5 @@
-import { ResumeData, StyleConfig } from '@/lib/types/resume';
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ResumeData, StyleConfig } from "@/lib/types/resume";
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -13,13 +13,16 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-gradient-to-br from-gray-50 to-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Minimal Header */}
       <header className="p-8 pb-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-5xl font-black mb-1" style={{ color: colors.primary }}>
+            <h1
+              className="text-5xl font-black mb-1"
+              style={{ color: colors.primary }}
+            >
               {personalInfo.name}
             </h1>
             <h2 className="text-xl" style={{ color: colors.secondary }}>
@@ -41,7 +44,7 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
             className="p-6 rounded-2xl text-center shadow-md"
             style={{
               background: `linear-gradient(135deg, ${colors.primary}, ${colors.accent})`,
-              color: 'white',
+              color: "white",
             }}
           >
             <p className="text-lg leading-relaxed">{personalInfo.summary}</p>
@@ -80,10 +83,21 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                     {/* Background Pattern */}
                     <div className="absolute inset-0 opacity-5">
                       <svg width="100%" height="100%">
-                        <pattern id={`pattern-${idx}`} x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <pattern
+                          id={`pattern-${idx}`}
+                          x="0"
+                          y="0"
+                          width="40"
+                          height="40"
+                          patternUnits="userSpaceOnUse"
+                        >
                           <circle cx="20" cy="20" r="2" fill={colors.primary} />
                         </pattern>
-                        <rect width="100%" height="100%" fill={`url(#pattern-${idx})`} />
+                        <rect
+                          width="100%"
+                          height="100%"
+                          fill={`url(#pattern-${idx})`}
+                        />
                       </svg>
                     </div>
 
@@ -104,14 +118,24 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                         <div className="flex-1">
                           <div className="flex items-start justify-between mb-4">
                             <div>
-                              <ContrastText backgroundColor={colors.primary} as="h4" className="text-4xl font-black mb-3 leading-tight">
+                              <ContrastText
+                                backgroundColor={colors.primary}
+                                as="h4"
+                                className="text-4xl font-black mb-3 leading-tight"
+                              >
                                 {exp.position}
                               </ContrastText>
-                              <p className="text-3xl font-bold mb-2" style={{ color: colors.primary }}>
+                              <p
+                                className="text-3xl font-bold mb-2"
+                                style={{ color: colors.primary }}
+                              >
                                 {exp.company}
                               </p>
                               {exp.location && (
-                                <p className="text-lg" style={{ color: colors.secondary }}>
+                                <p
+                                  className="text-lg"
+                                  style={{ color: colors.secondary }}
+                                >
                                   📍 {exp.location}
                                 </p>
                               )}
@@ -123,21 +147,23 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                                 className="px-6 py-4 rounded-2xl shadow-xl text-center"
                                 style={{
                                   background: `linear-gradient(135deg, ${colors.accent}, ${colors.primary})`,
-                                  color: 'white',
+                                  color: "white",
                                 }}
                               >
                                 <div className="text-3xl mb-1">🔥</div>
-                                <div className="font-black text-sm">CURRENT</div>
+                                <div className="font-black text-sm">
+                                  CURRENT
+                                </div>
                               </div>
                             )}
                           </div>
 
                           {/* Timeline */}
-                          <div
-                            className="flex items-center gap-4 p-4 rounded-xl bg-white shadow-md"
-                          >
+                          <div className="flex items-center gap-4 p-4 rounded-xl bg-white shadow-md">
                             <div className="flex items-center gap-3 text-sm font-bold">
-                              <span style={{ color: colors.secondary }}>START:</span>
+                              <span style={{ color: colors.secondary }}>
+                                START:
+                              </span>
                               <span
                                 className="px-4 py-2 rounded-lg"
                                 style={{
@@ -148,7 +174,7 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                                 {exp.startDate}
                               </span>
                             </div>
-                            
+
                             <div
                               className="flex-1 h-2 rounded-full"
                               style={{
@@ -158,16 +184,20 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
 
                             <div className="flex items-center gap-3 text-sm font-bold">
                               <span style={{ color: colors.secondary }}>
-                                {exp.current ? 'ONGOING' : 'END'}:
+                                {exp.current ? "ONGOING" : "END"}:
                               </span>
                               <span
                                 className="px-4 py-2 rounded-lg"
                                 style={{
-                                  backgroundColor: exp.current ? `${colors.accent}30` : `${colors.primary}20`,
-                                  color: exp.current ? colors.accent : colors.primary,
+                                  backgroundColor: exp.current
+                                    ? `${colors.accent}30`
+                                    : `${colors.primary}20`,
+                                  color: exp.current
+                                    ? colors.accent
+                                    : colors.primary,
                                 }}
                               >
-                                {exp.current ? 'Present' : exp.endDate}
+                                {exp.current ? "Present" : exp.endDate}
                               </span>
                             </div>
                           </div>
@@ -185,7 +215,10 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                       >
                         ⭐
                       </div>
-                      <h5 className="text-2xl font-black" style={{ color: colors.primary }}>
+                      <h5
+                        className="text-2xl font-black"
+                        style={{ color: colors.primary }}
+                      >
                         Key Achievements & Responsibilities
                       </h5>
                     </div>
@@ -211,7 +244,9 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                           </div>
 
                           {/* Achievement Text */}
-                          <p className="text-lg leading-relaxed font-medium">{desc}</p>
+                          <p className="text-lg leading-relaxed font-medium">
+                            {desc}
+                          </p>
 
                           {/* Success Indicator */}
                           <div className="absolute right-6 top-6">
@@ -227,18 +262,30 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                     </div>
 
                     {/* Impact Metrics */}
-                    <div className="mt-8 p-6 rounded-2xl" style={{ backgroundColor: `${colors.accent}10` }}>
+                    <div
+                      className="mt-8 p-6 rounded-2xl"
+                      style={{ backgroundColor: `${colors.accent}10` }}
+                    >
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-sm font-bold mb-1" style={{ color: colors.secondary }}>
+                          <div
+                            className="text-sm font-bold mb-1"
+                            style={{ color: colors.secondary }}
+                          >
                             TOTAL ACHIEVEMENTS
                           </div>
-                          <div className="text-4xl font-black" style={{ color: colors.primary }}>
+                          <div
+                            className="text-4xl font-black"
+                            style={{ color: colors.primary }}
+                          >
                             {exp.description.length}
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="text-sm font-bold mb-1" style={{ color: colors.secondary }}>
+                          <div
+                            className="text-sm font-bold mb-1"
+                            style={{ color: colors.secondary }}
+                          >
                             IMPACT LEVEL
                           </div>
                           <div className="flex gap-2">
@@ -247,7 +294,10 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
                                 key={star}
                                 className="w-8 h-8 rounded-lg"
                                 style={{
-                                  backgroundColor: star <= 4 ? colors.accent : `${colors.accent}30`,
+                                  backgroundColor:
+                                    star <= 4
+                                      ? colors.accent
+                                      : `${colors.accent}30`,
                                 }}
                               />
                             ))}
@@ -277,7 +327,11 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
       <div className="px-8 pb-8 grid grid-cols-2 gap-6">
         {education.length > 0 && (
           <section>
-            <ContrastText backgroundColor={colors.primary} as="h3" className="text-lg font-black mb-4">
+            <ContrastText
+              backgroundColor={colors.primary}
+              as="h3"
+              className="text-lg font-black mb-4"
+            >
               🎓 Education
             </ContrastText>
             {education.map((edu) => (
@@ -299,22 +353,28 @@ export default function ExperienceShowcasePlus({ data, style }: Props) {
 
         {skills.length > 0 && (
           <section>
-            <h3 className="text-lg font-black mb-4" style={{ color: colors.primary }}>
+            <h3
+              className="text-lg font-black mb-4"
+              style={{ color: colors.primary }}
+            >
               ⚡ Core Skills
             </h3>
             <div className="flex flex-wrap gap-2">
-              {skills.flatMap(s => s.items).slice(0, 12).map((skill, idx) => (
-                <span
-                  key={skill}
-                  className="px-3 py-2 rounded-lg text-sm font-medium bg-white shadow-sm"
-                  style={{
-                    border: `2px solid ${colors.primary}30`,
-                    color: colors.primary,
-                  }}
-                >
-                  {skill}
-                </span>
-              ))}
+              {skills
+                .flatMap((s) => s.items)
+                .slice(0, 12)
+                .map((skill, idx) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-2 rounded-lg text-sm font-medium bg-white shadow-sm"
+                    style={{
+                      border: `2px solid ${colors.primary}30`,
+                      color: colors.primary,
+                    }}
+                  >
+                    {skill}
+                  </span>
+                ))}
             </div>
           </section>
         )}

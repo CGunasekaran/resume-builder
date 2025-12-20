@@ -1,5 +1,5 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -27,9 +27,9 @@ export default function ATSFriendly({ data, style }: Props) {
       className="w-[210mm] min-h-[297mm] bg-white p-16 shadow-lg"
       style={{
         fontFamily: "Arial, sans-serif", // ATS prefers standard fonts
-        fontSize: "11pt",
+        fontSize: "12pt",
         color: "#000000", // Pure black for best ATS scanning
-        lineHeight: "1.5",
+        lineHeight: "1.6",
       }}
     >
       {/* Header - Simple and Clean */}
@@ -105,7 +105,10 @@ export default function ATSFriendly({ data, style }: Props) {
                 {exp.location && (
                   <div className="italic mb-2 text-sm">{exp.location}</div>
                 )}
-                <ul className="list-none space-y-1 ml-0">
+                <ul
+                  className="list-none space-y-1 ml-0"
+                  style={{ fontSize: "12pt", lineHeight: "1.6" }}
+                >
                   {exp.description.map((desc, idx) => (
                     <li key={`description-${idx}`} className="flex">
                       <span className="mr-2">•</span>

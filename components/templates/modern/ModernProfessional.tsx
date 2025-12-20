@@ -1,6 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { format } from "date-fns";
-import { ContrastText, IconBadge } from '@/components/ui/ContrastText';
+import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
 interface Props {
   data: ResumeData;
@@ -24,7 +24,7 @@ export default function ModernProfessional({ data, style }: Props) {
       className="w-[210mm] min-h-[297mm] bg-white p-12 shadow-lg"
       style={{
         fontFamily: fontFamily,
-        color: colors.text,
+        color: "#000000",
         fontSize: `${fontSize.body}px`,
       }}
     >
@@ -46,8 +46,13 @@ export default function ModernProfessional({ data, style }: Props) {
           {personalInfo.title}
         </h2>
         <div
-          className="flex flex-wrap gap-4 text-sm"
-          style={{ color: colors.text, minHeight: "20px" }}
+          className="flex flex-wrap gap-4"
+          style={{
+            color: colors.text,
+            minHeight: "20px",
+            fontSize: "15px",
+            fontWeight: "500",
+          }}
         >
           {personalInfo.email && (
             <span style={{ color: colors.text }}>{personalInfo.email}</span>
@@ -84,7 +89,7 @@ export default function ModernProfessional({ data, style }: Props) {
           </h3>
           <p
             className="leading-relaxed"
-            style={{ color: colors.text, fontSize: "14px", lineHeight: "1.6" }}
+            style={{ color: colors.text, fontSize: "16px", lineHeight: "1.7" }}
           >
             {personalInfo.summary}
           </p>
@@ -132,8 +137,8 @@ export default function ModernProfessional({ data, style }: Props) {
                       className="leading-relaxed"
                       style={{
                         color: colors.text,
-                        fontSize: "13px",
-                        lineHeight: "1.5",
+                        fontSize: "14px",
+                        lineHeight: "1.6",
                       }}
                     >
                       {desc}

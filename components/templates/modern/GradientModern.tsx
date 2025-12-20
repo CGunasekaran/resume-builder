@@ -21,7 +21,7 @@ export default function GradientModern({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Gradient Header */}
       <header
@@ -142,7 +142,10 @@ export default function GradientModern({ data, style }: Props) {
                       </p>
                       <ul className="space-y-1 text-sm">
                         {exp.description.map((desc, descIdx) => (
-                          <li key={`${exp.id}-desc-${descIdx}`} className="flex gap-2">
+                          <li
+                            key={`${exp.id}-desc-${descIdx}`}
+                            className="flex gap-2"
+                          >
                             <span style={{ color: colors.accent }}>●</span>
                             <span>{desc}</span>
                           </li>
@@ -184,7 +187,7 @@ export default function GradientModern({ data, style }: Props) {
                               <div
                                 className="h-full rounded-full"
                                 style={{
-                                  width: `${85 + Math.random() * 15}%`,
+                                  width: `${85 + ((skillIdx * 3) % 15)}%`,
                                   background: `linear-gradient(90deg, ${colors.primary}, ${colors.accent})`,
                                 }}
                               />

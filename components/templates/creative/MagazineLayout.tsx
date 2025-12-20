@@ -21,7 +21,7 @@ export default function MagazineLayout({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Magazine-style Header */}
       <header className="relative overflow-hidden" style={{ height: "220px" }}>
@@ -141,7 +141,10 @@ export default function MagazineLayout({ data, style }: Props) {
 
                       <div className="space-y-2">
                         {exp.description.map((desc, descIdx) => (
-                          <p key={`${exp.id}-desc-${descIdx}`} className="text-sm leading-relaxed">
+                          <p
+                            key={`${exp.id}-desc-${descIdx}`}
+                            className="text-sm leading-relaxed"
+                          >
                             {desc}
                           </p>
                         ))}

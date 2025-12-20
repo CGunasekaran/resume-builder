@@ -13,7 +13,7 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: colors.text }}
+      style={{ fontFamily: fontFamily, color: "#000000" }}
     >
       {/* Bold Header */}
       <header className="bg-gray-900 p-10">
@@ -64,7 +64,10 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
                     className="flex items-center gap-4 mb-5 pb-3 border-b-2"
                     style={{ borderColor: colors.accent }}
                   >
-                    <ContrastText backgroundColor={colors.primary} className="px-4 py-2 rounded-lg font-bold">
+                    <ContrastText
+                      backgroundColor={colors.primary}
+                      className="px-4 py-2 rounded-lg font-bold"
+                    >
                       {skillGroup.category}
                     </ContrastText>
                   </div>
@@ -72,7 +75,7 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
                   {/* Skills with bars */}
                   <div className="space-y-5">
                     {skillGroup.items.map((skill, idx) => {
-                      const percentage = 75 + Math.floor(Math.random() * 25);
+                      const percentage = 75 + ((idx * 5) % 25);
                       return (
                         <div key={idx}>
                           <div className="flex justify-between items-center mb-2">
@@ -152,7 +155,11 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
         {/* Experience */}
         {experience.length > 0 && (
           <section className="mb-10">
-            <ContrastText backgroundColor={colors.primary} as="h1" className="text-3xl font-black mb-8 uppercase">
+            <ContrastText
+              backgroundColor={colors.primary}
+              as="h1"
+              className="text-3xl font-black mb-8 uppercase"
+            >
               Work History
             </ContrastText>
             <div className="space-y-8">
@@ -170,13 +177,19 @@ export default function ProfessionalSkillsFocused({ data, style }: Props) {
                         {exp.company}
                       </p>
                     </div>
-                    <ContrastText backgroundColor={colors.accent} className="px-4 py-2 rounded-lg text-sm font-bold">
+                    <ContrastText
+                      backgroundColor={colors.accent}
+                      className="px-4 py-2 rounded-lg text-sm font-bold"
+                    >
                       {exp.startDate} - {exp.current ? "Present" : exp.endDate}
                     </ContrastText>
                   </div>
                   <ul className="space-y-2">
                     {exp.description.map((desc, idx) => (
-                      <li key={`description-${idx}`} className="flex items-start gap-3">
+                      <li
+                        key={`description-${idx}`}
+                        className="flex items-start gap-3"
+                      >
                         <span
                           className="mt-2 w-2 h-2 rounded-full flex-shrink-0"
                           style={{ backgroundColor: colors.accent }}

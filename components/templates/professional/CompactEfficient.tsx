@@ -25,6 +25,7 @@ export default function CompactEfficient({ data, style }: Props) {
         fontFamily: "Arial, sans-serif",
         fontSize: "10pt",
         lineHeight: "1.4",
+        color: "#000000",
       }}
     >
       {/* Compact Header */}
@@ -166,6 +167,7 @@ export default function CompactEfficient({ data, style }: Props) {
               <div className="flex flex-wrap gap-1 text-xs">
                 {hobbies.map((hobby, idx) => (
                   <ContrastText
+                    key={`hobby-${idx}`}
                     backgroundColor={colors.primary}
                     className="px-2 py-1 rounded"
                   >
