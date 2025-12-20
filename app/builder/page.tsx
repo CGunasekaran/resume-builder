@@ -1,20 +1,49 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, lazy } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 
-import TemplateRenderer from "@/components/templates/TemplateRenderer";
-import TemplateSelector from "@/components/templates/TemplateSelector";
-import FileUploader from "@/components/upload/FileUploader";
-import StyleControls from "@/components/editor/StyleControls";
-import PersonalInfoEditor from "@/components/editor/PersonalInfoEditor";
-import ExperienceEditor from "@/components/editor/ExperienceEditor";
-import SkillsEditor from "@/components/editor/SkillsEditor";
-import EducationEditor from "@/components/editor/EducationEditor";
-import CertificationsEditor from "@/components/editor/CertificationsEditor";
-import AwardsEditor from "@/components/editor/AwardsEditor";
-import HobbiesEditor from "@/components/editor/HobbiesEditor";
+// Lazy load heavy components
+const TemplateRenderer = lazy(
+  () => import("@/components/templates/TemplateRenderer")
+);
+const StyleControls = lazy(() => import("@/components/editor/StyleControls"));
+const TemplateSelector = lazy(
+  () => import("@/components/templates/TemplateSelector")
+);
+
+// Dynamic imports for editor components
+const PersonalInfoEditor = dynamic(
+  () => import("@/components/editor/PersonalInfoEditor"),
+  { ssr: false }
+);
+const ExperienceEditor = dynamic(
+  () => import("@/components/editor/ExperienceEditor"),
+  { ssr: false }
+);
+const SkillsEditor = dynamic(() => import("@/components/editor/SkillsEditor"), {
+  ssr: false,
+});
+const EducationEditor = dynamic(
+  () => import("@/components/editor/EducationEditor"),
+  { ssr: false }
+);
+const CertificationsEditor = dynamic(
+  () => import("@/components/editor/CertificationsEditor"),
+  { ssr: false }
+);
+const AwardsEditor = dynamic(() => import("@/components/editor/AwardsEditor"), {
+  ssr: false,
+});
+const HobbiesEditor = dynamic(
+  () => import("@/components/editor/HobbiesEditor"),
+  { ssr: false }
+);
+const FileUploader = dynamic(() => import("@/components/upload/FileUploader"), {
+  ssr: false,
+});
 import {
   FiLayout,
   FiUpload,
@@ -31,14 +60,36 @@ function BuilderContent() {
     "edit"
   );
   const [showUploader, setShowUploader] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Check if upload parameter is present on page load
   useEffect(() => {
     const shouldShowUpload = searchParams.get("upload") === "true";
-    if (shouldShowUpload) {
-      setShowUploader(true);
-    }
+    setShowUploader(shouldShowUpload);
+
+    // Reduce loading time for better perceived performance
+    const timer = setTimeout(() => setIsLoading(false), 150);
+    return () => clearTimeout(timer);
   }, [searchParams]);
+
+  if (isLoading) {
+    return (
+      <div className="h-screen flex flex-col bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:60px_60px]" />
+        <div className="relative flex-1 flex items-center justify-center">
+          <div className="text-center">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-400 mx-auto mb-4"></div>
+            <div className="text-white text-lg font-medium">
+              Loading Resume Builder...
+            </div>
+            <div className="text-gray-300 text-sm mt-2">
+              Setting up your workspace
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleDownloadPDF = async () => {
     try {
@@ -155,39 +206,80 @@ function BuilderContent() {
           {/* Tab Content */}
           <div className="p-4 sm:p-6">
             {activeTab === "edit" && (
-              <div className="space-y-6">
-                <div className="mb-6">
-                  <h3 className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
-                    Edit Resume Content
-                  </h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Update your resume information in the sections below.
-                    Changes will be reflected in real-time.
-                  </p>
-                </div>
-
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400"></div>
+                  </div>
+                }
+              >
                 <div className="space-y-6">
-                  <PersonalInfoEditor />
-                  <ExperienceEditor />
-                  <EducationEditor />
-                  <SkillsEditor />
-                  <CertificationsEditor />
-                  <AwardsEditor />
-                  <HobbiesEditor />
+                  <div className="mb-6">
+                    <h3 className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent mb-2">
+                      Edit Resume Content
+                    </h3>
+                    <p className="text-gray-300 text-sm leading-relaxed">
+                      Update your resume information in the sections below.
+                      Changes will be reflected in real-time.
+                    </p>
+                  </div>
+
+                  <div className="space-y-6">
+                    <PersonalInfoEditor />
+                    <ExperienceEditor />
+                    <EducationEditor />
+                    <SkillsEditor />
+                    <CertificationsEditor />
+                    <AwardsEditor />
+                    <HobbiesEditor />
+                  </div>
                 </div>
-              </div>
+              </Suspense>
             )}
 
-            {activeTab === "template" && <TemplateSelector />}
+            {activeTab === "template" && (
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400"></div>
+                  </div>
+                }
+              >
+                <TemplateSelector />
+              </Suspense>
+            )}
 
-            {activeTab === "style" && <StyleControls />}
+            {activeTab === "style" && (
+              <Suspense
+                fallback={
+                  <div className="flex items-center justify-center py-8">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400"></div>
+                  </div>
+                }
+              >
+                <StyleControls />
+              </Suspense>
+            )}
           </div>
         </aside>
 
         {/* Right Side - Preview */}
         <main className="flex-1 overflow-hidden lg:overflow-auto">
           <div className="h-full w-full">
-            <TemplateRenderer />
+            <Suspense
+              fallback={
+                <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                  <div className="text-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-400 mx-auto mb-4"></div>
+                    <div className="text-gray-600 text-lg">
+                      Loading Preview...
+                    </div>
+                  </div>
+                </div>
+              }
+            >
+              <TemplateRenderer />
+            </Suspense>
           </div>
         </main>
       </div>
@@ -196,10 +288,19 @@ function BuilderContent() {
       {showUploader && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
           <div className="max-w-2xl w-full mx-4">
-            <FileUploader
-              onDataImported={() => setActiveTab("edit")}
-              onClose={() => setShowUploader(false)}
-            />
+            <Suspense
+              fallback={
+                <div className="bg-white rounded-lg p-8 text-center">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-400 mx-auto mb-4"></div>
+                  <div className="text-gray-600">Loading file uploader...</div>
+                </div>
+              }
+            >
+              <FileUploader
+                onDataImported={() => setActiveTab("edit")}
+                onClose={() => setShowUploader(false)}
+              />
+            </Suspense>
           </div>
         </div>
       )}

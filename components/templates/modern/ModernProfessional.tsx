@@ -1,6 +1,7 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { format } from "date-fns";
 import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
+import { getFontFamily } from "@/lib/utils/fontUtils";
 
 interface Props {
   data: ResumeData;
@@ -19,11 +20,13 @@ export default function ModernProfessional({ data, style }: Props) {
   } = data;
   const { colors, fontSize, fontFamily } = style;
 
+  const fontFamilyCSS = getFontFamily(fontFamily);
+
   return (
     <div
       className="w-[210mm] min-h-[297mm] bg-white p-12 shadow-lg"
       style={{
-        fontFamily: fontFamily,
+        fontFamily: fontFamilyCSS,
         color: "#000000",
         fontSize: `${fontSize.body}px`,
       }}
@@ -50,7 +53,7 @@ export default function ModernProfessional({ data, style }: Props) {
           style={{
             color: colors.text,
             minHeight: "20px",
-            fontSize: "15px",
+            fontSize: `${fontSize.body}px`,
             fontWeight: "500",
           }}
         >
@@ -89,7 +92,11 @@ export default function ModernProfessional({ data, style }: Props) {
           </h3>
           <p
             className="leading-relaxed"
-            style={{ color: colors.text, fontSize: "16px", lineHeight: "1.7" }}
+            style={{
+              color: colors.text,
+              fontSize: `${fontSize.body}px`,
+              lineHeight: "1.7",
+            }}
           >
             {personalInfo.summary}
           </p>
@@ -137,7 +144,7 @@ export default function ModernProfessional({ data, style }: Props) {
                       className="leading-relaxed"
                       style={{
                         color: colors.text,
-                        fontSize: "14px",
+                        fontSize: `${fontSize.body}px`,
                         lineHeight: "1.6",
                       }}
                     >

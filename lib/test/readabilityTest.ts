@@ -1,8 +1,8 @@
 // Test script to verify text readability across all resume templates
 // Run this to ensure all templates meet readability standards
 
-import { TEMPLATES } from "../components/templates/TemplateRegistry";
-import { ResumeData, StyleConfig } from "./types/resume";
+import { TEMPLATES } from "../../components/templates/TemplateRegistry";
+import { ResumeData, StyleConfig } from "../types/resume";
 
 // Mock data for testing
 const mockResumeData: ResumeData = {
@@ -39,6 +39,7 @@ const mockResumeData: ResumeData = {
       degree: "Bachelor of Science",
       field: "Computer Science",
       institution: "University of Technology",
+      startDate: "2015",
       graduationDate: "2019",
       location: "San Francisco, CA",
       gpa: "3.8",
@@ -65,11 +66,9 @@ const mockResumeData: ResumeData = {
   projects: [],
   awards: [
     {
-      id: "1",
       title: "Employee of the Year",
       issuer: "Tech Corp",
       date: "2023",
-      description: "Recognized for outstanding performance and leadership",
     },
   ],
   hobbies: ["Photography", "Hiking", "Open Source Contributing"],
@@ -80,8 +79,8 @@ const mockStyleConfig: StyleConfig = {
   colors: {
     primary: "#2563eb",
     secondary: "#64748b",
-    accent: "#7c3aed",
-    text: "#1e293b",
+    accent: "#f59e0b",
+    text: "#1f2937",
     background: "#ffffff",
   },
   fontSize: {
@@ -90,7 +89,9 @@ const mockStyleConfig: StyleConfig = {
     subheading: 16,
     body: 14,
   },
-  fontFamily: "'Inter', 'Segoe UI', sans-serif",
+  fontFamily: "inter",
+  spacing: "normal",
+  layout: "single-column",
 };
 
 // Readability standards

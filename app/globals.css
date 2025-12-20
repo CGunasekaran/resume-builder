@@ -25,8 +25,53 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Custom Range Slider Styles */
+.range-slider::-webkit-slider-thumb {
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
+  transition: all 0.2s ease;
+}
 
+.range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(139, 92, 246, 0.4);
+}
 
-  #builder-main div#template-preview {
+.range-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
+  transition: all 0.2s ease;
+}
+
+.range-slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(139, 92, 246, 0.4);
+}
+
+.range-slider::-webkit-slider-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  height: 8px;
+}
+
+.range-slider::-moz-range-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  height: 8px;
+}
+
+/* Resume Builder specific styles */
+#builder-main div#template-preview {
     scale: 0.1 !important;
 }

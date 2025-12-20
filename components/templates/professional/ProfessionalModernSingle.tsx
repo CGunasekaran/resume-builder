@@ -1,5 +1,6 @@
 import { ResumeData, StyleConfig } from "@/lib/types/resume";
 import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
+import { getFontFamily } from "@/lib/utils/fontUtils";
 
 interface Props {
   data: ResumeData;
@@ -9,11 +10,12 @@ interface Props {
 export default function ProfessionalModernSingle({ data, style }: Props) {
   const { personalInfo, experience, education, skills } = data;
   const { colors, fontSize, fontFamily } = style;
+  const fontFamilyCSS = getFontFamily(fontFamily);
 
   return (
     <div
-      className="w-[210mm] min-h-[297mm] bg-white shadow-lg"
-      style={{ fontFamily: fontFamily, color: "#000000" }}
+      className="w-[210mm] min-h-[297mm] bg-white p-12"
+      style={{ fontFamily: fontFamilyCSS, color: "#000000" }}
     >
       {/* Modern Header with Background */}
       <header

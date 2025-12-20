@@ -1,12 +1,24 @@
 "use client";
 
+import React from "react";
 import { useResumeStore } from "@/lib/store/resumeStore";
 import { TEMPLATES } from "./TemplateRegistry";
 import { ContrastText, IconBadge } from "@/components/ui/ContrastText";
 
-export default function TemplateRenderer() {
+const TemplateRenderer = React.memo(() => {
   const resumeData = useResumeStore((state) => state.resumeData);
   const styleConfig = useResumeStore((state) => state.styleConfig);
+
+  // Memoize CSS variables to prevent unnecessary recalculations
+  const cssVariables = React.useMemo(
+    () => ({
+      "--font-size-name": `${styleConfig.fontSize.name}px`,
+      "--font-size-heading": `${styleConfig.fontSize.heading}px`,
+      "--font-size-subheading": `${styleConfig.fontSize.subheading}px`,
+      "--font-size-body": `${styleConfig.fontSize.body}px`,
+    }),
+    [styleConfig.fontSize]
+  );
 
   const template = TEMPLATES.find((t) => t.id === styleConfig.templateId);
 
@@ -23,6 +35,37 @@ export default function TemplateRenderer() {
   return (
     <>
       <style jsx global>{`
+        #resume-preview {
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+          text-rendering: optimizeSpeed;
+          font-display: swap;
+        }
+
+        #resume-preview h1 {
+          font-size: var(--font-size-name) !important;
+          line-height: 1.2 !important;
+          font-weight: 700 !important;
+        }
+
+        #resume-preview h2 {
+          font-size: var(--font-size-heading) !important;
+          line-height: 1.3 !important;
+          font-weight: 600 !important;
+        }
+
+        #resume-preview h3 {
+          font-size: var(--font-size-subheading) !important;
+          line-height: 1.3 !important;
+          font-weight: 600 !important;
+        }
+
+        #resume-preview p,
+        #resume-preview span,
+        #resume-preview div {
+          font-size: var(--font-size-body) !important;
+        }
+
         @media print {
           .page-break {
             page-break-before: always;
@@ -30,123 +73,17 @@ export default function TemplateRenderer() {
           .avoid-break {
             page-break-inside: avoid;
           }
-          .break-after {
-            page-break-after: always;
-          }
-        }
-
-        /* PDF-specific styles */
-        #resume-preview {
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
-          zoom: 1;
-          transform-origin: top left;
-        }
-
-        #resume-preview * {
-          box-sizing: border-box;
-        }
-
-        /* Ensure minimum font sizes for readability - removed global override to allow template customization */
-        #resume-preview {
-          /* Removed font-size and line-height !important overrides */
-        }
-
-        #resume-preview h1 {
-          font-size: 32px !important;
-          line-height: 1.2 !important;
-          font-weight: 700 !important;
-        }
-
-        #resume-preview h2 {
-          font-size: 22px !important;
-          line-height: 1.3 !important;
-          font-weight: 600 !important;
-        }
-
-        #resume-preview h3 {
-          font-size: 18px !important;
-          line-height: 1.3 !important;
-          font-weight: 600 !important;
-        }
-
-        #resume-preview h4 {
-          font-size: 16px !important;
-          line-height: 1.3 !important;
-          font-weight: 500 !important;
-        }
-
-        /* Removed global overrides - let templates control their own typography */
-        #resume-preview p,
-        #resume-preview span,
-        #resume-preview div {
-          /* Removed font-size and line-height !important overrides */
-        }
-
-        #resume-preview .text-xs {
-          font-size: 12px !important;
-        }
-
-        #resume-preview .text-sm {
-          font-size: 14px !important;
-        }
-
-        #resume-preview .text-base {
-          font-size: 16px !important;
-        }
-
-        #resume-preview .text-lg {
-          font-size: 18px !important;
-        }
-
-        #resume-preview .text-xl {
-          font-size: 20px !important;
-        }
-
-        #resume-preview .text-2xl {
-          font-size: 24px !important;
-        }
-
-        #resume-preview .text-3xl {
-          font-size: 30px !important;
-        }
-
-        #resume-preview .text-4xl {
-          font-size: 36px !important;
-        }
-
-        /* Improve text contrast for better readability */
-        #resume-preview {
-          text-rendering: optimizeLegibility;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-
-        #resume-preview section {
-          page-break-inside: avoid;
-          break-inside: avoid;
-          margin-bottom: 1rem;
-        }
-
-        #resume-preview h1,
-        #resume-preview h2,
-        #resume-preview h3 {
-          page-break-after: avoid;
-          break-after: avoid;
-        }
-
-        /* Ensure white backgrounds are visible */
-        #resume-preview .bg-white {
-          background-color: #ffffff !important;
         }
       `}</style>
       <div className="w-full h-full overflow-auto bg-gray-100 p-8">
         <div className="max-w-[210mm] mx-auto">
-          {/* This ID is crucial for PDF generation */}
           <div
             id="resume-preview"
             className="print:shadow-none bg-white rounded-lg overflow-hidden"
-            style={{ minHeight: "297mm" }}
+            style={{
+              minHeight: "297mm",
+              ...cssVariables,
+            }}
           >
             <TemplateComponent
               data={resumeData}
@@ -154,7 +91,7 @@ export default function TemplateRenderer() {
                 ...styleConfig,
                 fontSize: {
                   ...styleConfig.fontSize,
-                  body: Math.max(styleConfig.fontSize.body, 14),
+                  body: Math.max(styleConfig.fontSize.body, 9),
                 },
               }}
             />
@@ -163,4 +100,8 @@ export default function TemplateRenderer() {
       </div>
     </>
   );
-}
+});
+
+TemplateRenderer.displayName = "TemplateRenderer";
+
+export default TemplateRenderer;
