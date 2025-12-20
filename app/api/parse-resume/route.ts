@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { parsePDFResume } from "@/lib/parsers/pdfParser";
 import { parseDOCXResume } from "@/lib/parsers/docxParser";
 import { parseResumeWithAI } from "@/lib/parsers/aiParser";
+import { parseResumeWithFallback } from "@/lib/parsers/fallbackParser";
 
 export async function POST(request: NextRequest) {
   try {
@@ -40,16 +41,31 @@ export async function POST(request: NextRequest) {
         success: true,
         data: structuredData,
         rawText: extractedText,
+        method: "ai",
       });
     } catch (aiError) {
-      // If AI parsing fails, return just the raw text
-      console.warn("AI parsing not available:", aiError);
-      return NextResponse.json({
-        success: true,
-        data: null,
-        rawText: extractedText,
-        message: "File parsed successfully. AI structuring not available.",
-      });
+      // If AI parsing fails, use fallback parser
+      try {
+        const structuredData = parseResumeWithFallback(extractedText);
+        return NextResponse.json({
+          success: true,
+          data: structuredData,
+          rawText: extractedText,
+          method: "fallback",
+          message: "AI parsing unavailable. Using basic text parsing.",
+        });
+      } catch (fallbackError) {
+        // If even fallback fails, return raw text
+        console.error("Fallback parsing failed:", fallbackError);
+        return NextResponse.json({
+          success: true,
+          data: null,
+          rawText: extractedText,
+          method: "raw",
+          message:
+            "File parsed successfully. Structured parsing not available.",
+        });
+      }
     }
   } catch (error) {
     console.error("Resume parsing error:", error);

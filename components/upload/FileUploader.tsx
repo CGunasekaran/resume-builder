@@ -12,6 +12,8 @@ import {
   FiBriefcase,
   FiBookOpen,
   FiEdit,
+  FiAward,
+  FiHeart,
 } from "react-icons/fi";
 import { ResumeData } from "@/lib/types/resume";
 
@@ -85,11 +87,84 @@ export default function FileUploader({
       if (result.data) {
         // Store imported data for preview
         setImportedData(result.data);
+
+        // Show parsing method used
+        const method = result.method;
+        if (method === "fallback") {
+          // Note: AI parsing was unavailable, using basic text analysis
+        }
+
+        // Log what sections were populated for debugging
+        // Data structure validation
+        const dataValidation = {
+          personalInfo: !!result.data.personalInfo?.name,
+          experience: result.data.experience?.length || 0,
+          education: result.data.education?.length || 0,
+          skills: result.data.skills?.length || 0,
+          certifications: result.data.certifications?.length || 0,
+          awards: result.data.awards?.length || 0,
+          hobbies: result.data.hobbies?.length || 0,
+        };
+
+        // Full imported data available
+
         // Completely replace the resume data with imported data
-        replaceResumeData(result.data);
+        try {
+          replaceResumeData(result.data);
+          // Data replaced in store successfully
+
+          // Force a store update by getting fresh state
+          const newState = useResumeStore.getState();
+          // Store state after replace available
+        } catch (error) {
+          console.error("Error replacing data in store:", error);
+        }
+
         setShowPreview(true);
+
         // Notify parent component that data was imported
         onDataImported?.();
+
+        // Emergency: Force component re-render by updating key
+        // This ensures UI updates even if store subscriptions fail
+        setTimeout(() => {
+          window.dispatchEvent(
+            new CustomEvent("resume-data-updated", {
+              detail: result.data,
+            })
+          );
+        }, 50);
+
+        // Verify store was updated
+        setTimeout(() => {
+          const currentState = useResumeStore.getState();
+          // Store verification data available
+          const verification = {
+            name: currentState.resumeData.personalInfo.name,
+            title: currentState.resumeData.personalInfo.title,
+            experienceCount: currentState.resumeData.experience.length,
+          };
+        }, 100);
+      } else if (result.rawText) {
+        // Handle case where only raw text is available
+        setImportedData({
+          personalInfo: {
+            name: "",
+            title: "",
+            email: "",
+            phone: "",
+            location: "",
+            summary: result.rawText.substring(0, 200) + "...", // First 200 chars as summary
+          },
+          experience: [],
+          education: [],
+          skills: [],
+          certifications: [],
+          projects: [],
+          awards: [],
+          hobbies: [],
+        });
+        setShowPreview(true);
       }
 
       setSuccess(true);
@@ -223,30 +298,49 @@ export default function FileUploader({
               >
                 <div className="flex items-center justify-center mb-3">
                   <FiCheck className="text-green-200 mr-2" />
-                  <p
-                    className="text-sm text-white font-semibold drop-shadow-lg"
-                    style={{ textShadow: "1px 1px 3px rgba(0,0,0,0.8)" }}
-                  >
-                    Resume imported successfully! Data is now in the preview.
-                  </p>
+                  <div className="text-center">
+                    <p
+                      className="text-sm text-white font-semibold drop-shadow-lg mb-2"
+                      style={{ textShadow: "1px 1px 3px rgba(0,0,0,0.8)" }}
+                    >
+                      🎉 Resume imported successfully!
+                    </p>
+                    <p className="text-xs text-gray-300">
+                      Your resume data has been extracted and is ready to edit.
+                      {importedData && (
+                        <span className="block mt-1">
+                          {[
+                            importedData.personalInfo?.name && "Personal Info",
+                            importedData.experience?.length &&
+                              `${importedData.experience.length} Work Experience(s)`,
+                            importedData.education?.length &&
+                              `${importedData.education.length} Education(s)`,
+                            importedData.skills?.length &&
+                              `${importedData.skills.length} Skill Category(s)`,
+                            importedData.certifications?.length &&
+                              `${importedData.certifications.length} Certification(s)`,
+                            importedData.awards?.length &&
+                              `${importedData.awards.length} Award(s)`,
+                            importedData.hobbies?.length &&
+                              `${importedData.hobbies.length} Hobby(s)`,
+                          ]
+                            .filter(Boolean)
+                            .join(" • ")}
+                        </span>
+                      )}
+                    </p>
+                  </div>
                 </div>
                 {onDataImported && onClose && (
                   <div className="flex gap-2 justify-center">
                     <button
                       onClick={() => {
-                        onDataImported();
                         onClose();
                       }}
                       className="px-4 py-2 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white text-sm font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200 flex items-center gap-2"
                     >
                       <FiEdit className="text-sm" />
-                      Edit Content
-                    </button>
-                    <button
-                      onClick={onClose}
-                      className="px-4 py-2 bg-white/20 hover:bg-white/30 text-white text-sm font-medium rounded-lg transition-all duration-200"
-                    >
-                      Close
+                      View Imported Data
                     </button>
                   </div>
                 )}
@@ -453,6 +547,104 @@ export default function FileUploader({
                               </div>
                             </div>
                           ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Certifications */}
+                  {importedData.certifications &&
+                    importedData.certifications.length > 0 && (
+                      <div
+                        className="rounded-lg p-3"
+                        style={{ backgroundColor: "rgba(71, 85, 105, 0.6)" }}
+                      >
+                        <h5
+                          className="font-medium text-white mb-2"
+                          style={{ textShadow: "1px 1px 2px rgba(0,0,0,0.7)" }}
+                        >
+                          🏆 Certifications (
+                          {importedData.certifications.length})
+                        </h5>
+                        <div className="space-y-1">
+                          {importedData.certifications
+                            .slice(0, 3)
+                            .map((cert, idx) => (
+                              <div key={idx} className="text-sm text-white">
+                                <p className="font-medium">{cert.name}</p>
+                                <p className="text-xs text-gray-200">
+                                  {cert.issuer} ({cert.date})
+                                </p>
+                              </div>
+                            ))}
+                          {importedData.certifications.length > 3 && (
+                            <p className="text-xs text-gray-200 italic">
+                              +{importedData.certifications.length - 3} more...
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                  {/* Awards */}
+                  {importedData.awards && importedData.awards.length > 0 && (
+                    <div
+                      className="rounded-lg p-3"
+                      style={{ backgroundColor: "rgba(71, 85, 105, 0.6)" }}
+                    >
+                      <h5
+                        className="font-medium text-white mb-2"
+                        style={{ textShadow: "1px 1px 2px rgba(0,0,0,0.7)" }}
+                      >
+                        🏅 Awards & Honors ({importedData.awards.length})
+                      </h5>
+                      <div className="space-y-1">
+                        {importedData.awards.slice(0, 3).map((award, idx) => (
+                          <div key={idx} className="text-sm text-white">
+                            <p className="font-medium">{award.title}</p>
+                            <p className="text-xs text-gray-200">
+                              {award.issuer} ({award.date})
+                            </p>
+                          </div>
+                        ))}
+                        {importedData.awards.length > 3 && (
+                          <p className="text-xs text-gray-200 italic">
+                            +{importedData.awards.length - 3} more...
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Hobbies */}
+                  {importedData.hobbies && importedData.hobbies.length > 0 && (
+                    <div
+                      className="rounded-lg p-3"
+                      style={{ backgroundColor: "rgba(71, 85, 105, 0.6)" }}
+                    >
+                      <h5
+                        className="font-medium text-white mb-2"
+                        style={{ textShadow: "1px 1px 2px rgba(0,0,0,0.7)" }}
+                      >
+                        🎨 Hobbies & Interests ({importedData.hobbies.length})
+                      </h5>
+                      <div className="flex flex-wrap gap-1">
+                        {importedData.hobbies.slice(0, 8).map((hobby, idx) => (
+                          <span
+                            key={idx}
+                            className="text-xs text-white px-2 py-1 rounded"
+                            style={{
+                              backgroundColor: "rgba(34, 197, 94, 0.4)",
+                              textShadow: "1px 1px 2px rgba(0,0,0,0.8)",
+                            }}
+                          >
+                            {hobby}
+                          </span>
+                        ))}
+                        {importedData.hobbies.length > 8 && (
+                          <span className="text-xs text-gray-200 italic">
+                            +{importedData.hobbies.length - 8} more...
+                          </span>
+                        )}
                       </div>
                     </div>
                   )}

@@ -5,6 +5,7 @@ import { ResumeData, StyleConfig } from "../types/resume";
 interface ResumeStore {
   resumeData: ResumeData;
   styleConfig: StyleConfig;
+  forceUpdateKey: number;
   setResumeData: (data: Partial<ResumeData>) => void;
   replaceResumeData: (data: ResumeData) => void;
   setStyleConfig: (config: Partial<StyleConfig>) => void;
@@ -154,16 +155,20 @@ export const useResumeStore = create<ResumeStore>()(
     (set) => ({
       resumeData: defaultResumeData,
       styleConfig: defaultStyleConfig,
+      forceUpdateKey: 0,
 
       setResumeData: (data) =>
         set((state) => ({
           resumeData: { ...state.resumeData, ...data },
         })),
 
-      replaceResumeData: (data) =>
-        set(() => ({
+      replaceResumeData: (data) => {
+        const result = set((state) => ({
           resumeData: data,
-        })),
+          forceUpdateKey: state.forceUpdateKey + 1,
+        }));
+        return result;
+      },
 
       setStyleConfig: (config) =>
         set((state) => ({

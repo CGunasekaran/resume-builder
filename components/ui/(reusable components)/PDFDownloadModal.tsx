@@ -1,9 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { generatePDFFromHTML } from '@/lib/utils/pdfGenerator';
-import { useResumeStore } from '@/lib/store/resumeStore';
-import { FiX, FiDownload, FiSettings } from 'react-icons/fi';
+import { useState } from "react";
+import { generatePDFFromHTML } from "@/lib/utils/pdfGenerator";
+import { generateDocxFromResumeData } from "@/lib/utils/docxGenerator";
+import { generateExcelFromResumeData } from "@/lib/utils/excelGenerator";
+import { useResumeStore } from "@/lib/store/resumeStore";
+import { FiX, FiDownload, FiSettings, FiFileText } from "react-icons/fi";
 
 interface Props {
   elementId: string;
@@ -11,14 +13,20 @@ interface Props {
   onClose: () => void;
 }
 
-export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) {
+export default function PDFDownloadModal({
+  elementId,
+  isOpen,
+  onClose,
+}: Props) {
   const resumeData = useResumeStore((state) => state.resumeData);
   const [filename, setFilename] = useState(
-    `${resumeData.personalInfo.name.replace(/\s+/g, '_')}_Resume.pdf`
+    `${resumeData.personalInfo.name.replace(/\s+/g, "_")}_Resume.pdf`
   );
   const [quality, setQuality] = useState(0.95);
-  const [format, setFormat] = useState<'a4' | 'letter'>('a4');
+  const [format, setFormat] = useState<"a4" | "letter">("a4");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isDocxLoading, setIsDocxLoading] = useState(false);
+  const [isExcelLoading, setIsExcelLoading] = useState(false);
 
   if (!isOpen) return null;
 
@@ -32,10 +40,42 @@ export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) 
       });
       onClose();
     } catch (error) {
-      console.error('PDF generation error:', error);
-      alert('Failed to generate PDF. Please try again.');
+      console.error("PDF generation error:", error);
+      alert("Failed to generate PDF. Please try again.");
     } finally {
       setIsGenerating(false);
+    }
+  };
+
+  const handleDocxDownload = async () => {
+    setIsDocxLoading(true);
+    try {
+      const docxFilename = filename.replace(".pdf", "") || "resume";
+      await generateDocxFromResumeData(resumeData, {
+        filename: `${docxFilename}.docx`,
+      });
+      onClose();
+    } catch (error) {
+      console.error("DOCX generation error:", error);
+      alert("Failed to generate DOCX file. Please try again.");
+    } finally {
+      setIsDocxLoading(false);
+    }
+  };
+
+  const handleExcelDownload = async () => {
+    setIsExcelLoading(true);
+    try {
+      const excelFilename = filename.replace(".pdf", "") || "resume";
+      await generateExcelFromResumeData(resumeData, {
+        filename: `${excelFilename}.xlsx`,
+      });
+      onClose();
+    } catch (error) {
+      console.error("Excel generation error:", error);
+      alert("Failed to generate Excel file. Please try again.");
+    } finally {
+      setIsExcelLoading(false);
     }
   };
 
@@ -60,9 +100,7 @@ export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) 
         <div className="p-6 space-y-6">
           {/* Filename */}
           <div>
-            <label className="block text-sm font-medium mb-2">
-              File Name
-            </label>
+            <label className="block text-sm font-medium mb-2">File Name</label>
             <input
               type="text"
               value={filename}
@@ -79,22 +117,22 @@ export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) 
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
-                onClick={() => setFormat('a4')}
+                onClick={() => setFormat("a4")}
                 className={`px-4 py-3 border-2 rounded-lg font-medium transition-colors ${
-                  format === 'a4'
-                    ? 'border-blue-600 bg-blue-50 text-blue-600'
-                    : 'border-gray-200 hover:border-gray-300'
+                  format === "a4"
+                    ? "border-blue-600 bg-blue-50 text-blue-600"
+                    : "border-gray-200 hover:border-gray-300"
                 }`}
               >
                 A4
                 <div className="text-xs opacity-60">210 × 297 mm</div>
               </button>
               <button
-                onClick={() => setFormat('letter')}
+                onClick={() => setFormat("letter")}
                 className={`px-4 py-3 border-2 rounded-lg font-medium transition-colors ${
-                  format === 'letter'
-                    ? 'border-blue-600 bg-blue-50 text-blue-600'
-                    : 'border-gray-200 hover:border-gray-300'
+                  format === "letter"
+                    ? "border-blue-600 bg-blue-50 text-blue-600"
+                    : "border-gray-200 hover:border-gray-300"
                 }`}
               >
                 Letter
@@ -126,24 +164,24 @@ export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) 
           {/* Info */}
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <p className="text-sm text-blue-800">
-              <strong>💡 Tip:</strong> Higher quality produces larger files but better
-              print results. 95% is recommended for most uses.
+              <strong>💡 Tip:</strong> Higher quality produces larger files but
+              better print results. 95% is recommended for most uses.
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 p-6 border-t bg-gray-50">
+        <div className="flex gap-2 p-6 border-t bg-gray-50 flex-wrap">
           <button
             onClick={onClose}
-            disabled={isGenerating}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors font-medium disabled:opacity-50"
+            disabled={isGenerating || isDocxLoading || isExcelLoading}
+            className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors font-medium disabled:opacity-50"
           >
             Cancel
           </button>
           <button
             onClick={handleDownload}
-            disabled={isGenerating}
+            disabled={isGenerating || isDocxLoading || isExcelLoading}
             className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium disabled:bg-gray-400 flex items-center justify-center gap-2"
           >
             {isGenerating ? (
@@ -154,7 +192,41 @@ export default function PDFDownloadModal({ elementId, isOpen, onClose }: Props) 
             ) : (
               <>
                 <FiDownload />
-                Download PDF
+                PDF
+              </>
+            )}
+          </button>
+          <button
+            onClick={handleDocxDownload}
+            disabled={isGenerating || isDocxLoading || isExcelLoading}
+            className="flex-1 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium disabled:bg-gray-400 flex items-center justify-center gap-2"
+          >
+            {isDocxLoading ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Generating...
+              </>
+            ) : (
+              <>
+                <FiFileText />
+                DOCX
+              </>
+            )}
+          </button>
+          <button
+            onClick={handleExcelDownload}
+            disabled={isGenerating || isDocxLoading || isExcelLoading}
+            className="flex-1 px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors font-medium disabled:bg-gray-400 flex items-center justify-center gap-2"
+          >
+            {isExcelLoading ? (
+              <>
+                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Generating...
+              </>
+            ) : (
+              <>
+                <FiFileText />
+                Excel
               </>
             )}
           </button>

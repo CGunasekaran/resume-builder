@@ -87,12 +87,24 @@ Extract structured resume information from the following text. Return a JSON obj
 }
 
 Important instructions:
-- Generate unique IDs for each experience, education, certification, and project entry
-- Extract ALL available information from the resume
+- Generate unique IDs using format: "exp_1", "edu_1", "cert_1", "proj_1" for each entry
+- Extract ALL available information from the resume - be thorough and comprehensive
 - For dates, use YYYY-MM format or "Present" for current positions
-- Group skills into logical categories (Technical, Programming Languages, Tools, etc.)
-- Extract awards, honors, achievements into the awards array
-- Extract hobbies, interests, personal activities into the hobbies array
+- Look for various section headers like:
+  * Experience: "Work Experience", "Professional Experience", "Employment", "Career History"
+  * Skills: "Technical Skills", "Core Competencies", "Skills & Abilities", "Proficiencies"
+  * Education: "Academic Background", "Education & Training", "Academic Qualifications"
+  * Awards: "Awards & Honors", "Achievements", "Recognition", "Honors & Awards"
+  * Hobbies: "Interests", "Personal Interests", "Activities", "Hobbies & Interests"
+  * Certifications: "Licenses & Certifications", "Professional Certifications", "Credentials"
+- Group skills into logical categories (Programming Languages, Frameworks, Tools, Software, etc.)
+- Extract achievements, honors, awards into the awards array
+- Extract personal interests, hobbies, activities into the hobbies array
+- Include ALL work experience, internships, freelance work, volunteer experience
+- Extract projects from any section mentioning personal projects, side projects, or portfolio work
+- If information is missing or unclear, leave fields empty (not null)
+- For summary/objective, extract the professional summary or career objective
+- Look for contact information throughout the document (email, phone, LinkedIn, websites)
 - If a section is not found, return an empty array or object as appropriate
 
 Resume Text:
@@ -124,7 +136,28 @@ Return ONLY the JSON object, no additional text.
       throw new Error("No response from AI");
     }
 
-    return JSON.parse(content) as ResumeData;
+    const parsedData = JSON.parse(content) as ResumeData;
+
+    // Ensure all required arrays exist even if empty
+    const sanitizedData: ResumeData = {
+      personalInfo: parsedData.personalInfo || {
+        name: "",
+        title: "",
+        email: "",
+        phone: "",
+        location: "",
+        summary: "",
+      },
+      experience: parsedData.experience || [],
+      education: parsedData.education || [],
+      skills: parsedData.skills || [],
+      certifications: parsedData.certifications || [],
+      projects: parsedData.projects || [],
+      awards: parsedData.awards || [],
+      hobbies: parsedData.hobbies || [],
+    };
+
+    return sanitizedData;
   } catch (error) {
     console.error("AI parsing error:", error);
     throw new Error("Failed to parse resume with AI");
