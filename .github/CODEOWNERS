@@ -1,0 +1,33 @@
+# Global code ownership
+# This file defines code ownership for the resume-builder repository
+# All files and directories in this repository require approval from CGunasekaran
+
+# Root level and all subdirectories
+* @CGunasekaran
+
+# Specific important directories (explicit ownership)
+/.github/ @CGunasekaran
+/app/ @CGunasekaran
+/components/ @CGunasekaran
+/lib/ @CGunasekaran
+/public/ @CGunasekaran
+
+# Configuration files
+package.json @CGunasekaran
+package-lock.json @CGunasekaran
+tsconfig.json @CGunasekaran
+next.config.ts @CGunasekaran
+eslint.config.mjs @CGunasekaran
+postcss.config.mjs @CGunasekaran
+README.md @CGunasekaran
+
+# Environment and deployment files
+.env* @CGunasekaran
+Dockerfile* @CGunasekaran
+docker-compose* @CGunasekaran
+vercel.json @CGunasekaran
+
+# GitHub workflows and templates
+/.github/workflows/ @CGunasekaran
+/.github/ISSUE_TEMPLATE/ @CGunasekaran
+/.github/PULL_REQUEST_TEMPLATE/ @CGunasekaran
